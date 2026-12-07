@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "lh": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
