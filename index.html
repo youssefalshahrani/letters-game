@@ -129,7 +129,7 @@ body[data-pg=t] #rs{width:100%;margin-top:6px}
 :root[data-theme="dark"]{color-scheme:dark}
 select option{background:var(--bg);color:var(--tx)}
 body[data-pg=h] #go,body[data-pg=h] #jn{width:100%;margin-top:6px}
-body[data-pg=h] #app>a[href="#q"]{display:block}body[data-pg=h] #app>a[href="#q"] .b{width:100%}
+body[data-pg=h] #app>a[href="#m"]{display:block}body[data-pg=h] #app>a[href="#m"] .b{width:100%}
 /* ===== لوحة الحكم / عرض صفحة اللعبة ===== */
 .pgrid{grid-template-columns:1fr 1fr!important}.pgrid .span2{grid-column:1/-1}
 .wd .hr+.row>.b,.wd .hr+.row>a{flex:1 1 100%}.wd .hr+.row>a .b{width:100%}
@@ -347,6 +347,12 @@ body[data-role=p] #app>a:first-child{margin-bottom:8px}
 .lgc{max-width:460px;margin:0 auto 14px;text-align:center}.lgav{width:76px;height:76px;border-radius:50%;margin:4px auto 8px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 14px 30px -12px var(--g1)}.lgn{font-size:24px;font-weight:900}
 .lgi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.lgi>div{border:1px solid var(--bd);border-radius:14px;padding:10px;display:flex;flex-direction:column}.lgi b{font-size:26px}
 .auid{flex:1;min-width:0;overflow:auto;background:rgba(127,127,127,.12);padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap}
+@media(min-width:701px){body[data-pg=""] .hero3 h1{font-size:clamp(36px,min(6.4vw,9vh),76px)}body[data-pg=""] .hg3{--tz:min(295px,calc((100vh - 230px)/2));max-width:calc(var(--tz)*3 + 36px)}body[data-pg=""] .hg3>.mt3{flex:0 0 calc((100% - 36px)/3);gap:min(10px,1.2vh)}body[data-pg=""] .mt3 .mtile{width:min(96px,11vh);height:min(96px,11vh);font-size:min(44px,5vh);border-radius:min(28px,3.2vh)}body[data-pg=""] .mt3 h2{font-size:clamp(15px,min(2vw,3vh),24px)}body[data-pg=""] .mt3 .mut{font-size:clamp(11px,1.8vh,14px)}}
+@media(min-width:701px) and (max-height:560px){body[data-pg=""] .mt3 .mut{display:none}}
+.cdl{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}.cdl .cdq{font-size:clamp(44px,5.5vw,80px);line-height:1;color:var(--g1);font-variant-numeric:tabular-nums}
+.qmh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0 10px}.qmb{text-decoration:none;padding:7px 14px;font-size:13px;border-radius:12px;box-shadow:none}
+.mut a:not(.b),a.lnk{color:var(--g1);font-weight:800;text-decoration:none}.mut a:not(.b):hover{text-decoration:underline}
+.lgc10{direction:ltr;text-align:left;font-size:12px;margin:-6px 0 8px}.lgc10.ok{color:var(--g1);font-weight:800}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -3038,7 +3044,7 @@ async function game(code,role,t){document.body.dataset.role=role||'';
    const barsN=`<rect x=110 y=30 width=580 height=480 rx=50 fill="none" stroke="#1b1b1b" stroke-width=14 />`;const bars=H3?hb(S):H2?bars2:barsN;const tc=i=>{const T=S.teams[i],trd=isBlk(S,i),qi=(S.queue||[]).indexOf(i);return`<div class=tbx style="border:3px solid ${T.c}"><div class=pill style="background:${T.c}">${esc(T.n)}</div><div class=big>${S.sc[i]}</div><div class=mut>النقاط</div><div class=st>${trd?'⛔ بلوك <span class=blk5>10</span>':S.buzzBy==i&&S.buzz&&S.q&&!S.ph?'🔔 يجاوب الآن':qi>=0?'⏳ في الطابور':S.turn==i&&!S.buzz&&!W?'◀ الدور':''}</div></div>`};const tm=S.teams.map((T,i)=>{const bl=Math.ceil(((S.block[i]||0)-SNOW())/1000);return`<span class=pill style="background:${T.c}">${T.n}${S.turn==i&&!S.buzz?' ◀':''}${bl>0?' ⛔'+bl:''}${S.buzzBy==i?' 🔔':''}</span>`}).join(' ');
    const tr0=(S.tried||[]).length,bT=S.buzz&&S.buzzBy!=null&&S.q&&S.win==null&&!S.ph?S.teams[S.buzzBy]:null,
     banner=bT?`<div style="background:${bT.c};color:#fff;border-radius:12px;padding:6px 10px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800"><span style="font-size:clamp(15px,1.7vw,22px)">${S.pass?'⚡ دور '+esc(bT.n)+' للإجابة':'🔔 '+esc(bT.n)+' ضغط!'}</span><span style="font-size:clamp(28px,3.4vw,44px);line-height:1"><span class=cd5></span></span></div>${(S.queue||[]).length?'<div class=mut style="margin-bottom:4px">⏳ بالطابور: '+S.queue.map(j=>esc(S.teams[j].n)).join('، ')+'</div>':''}`:'',
-     phm=S.ph=='pick'?(S.picker!=null?esc(S.teams[S.picker].n)+' يختار الحرف':'الحكم يختار الخلية'):S.ph=='ready'?'هل أنتم جاهزون؟<div style="font-size:20px;margin-top:8px">'+S.teams.map((T,i)=>esc(T.n)+(S.rdy&&S.rdy[i]=='y'?' ✅':S.rdy&&S.rdy[i]=='n'?' ❌':' ⏳')).join(' · ')+'</div>':S.ph=='cd'?'السؤال بعد<div class=cdq style="font-size:clamp(56px,7vw,96px);line-height:1;margin-top:6px;color:var(--g1)">3</div>':'',
+     phm=S.ph=='pick'?(S.picker!=null?esc(S.teams[S.picker].n)+' يختار الحرف':'الحكم يختار الخلية'):S.ph=='ready'?'هل أنتم جاهزون؟<div style="font-size:20px;margin-top:8px">'+S.teams.map((T,i)=>esc(T.n)+(S.rdy&&S.rdy[i]=='y'?' ✅':S.rdy&&S.rdy[i]=='n'?' ❌':' ⏳')).join(' · ')+'</div>':S.ph=='cd'?'<span class=cdl>السؤال بعد <b class=cdq>3</b></span>':'',
     hintH=S.hint&&S.q&&!S.ph?`<div style="font-size:24px;margin-top:10px">💡 ${esc(hintOf(S.q))}</div>`:'';
    const qrCh={},qrSvg=u=>qrCh[u]||(qrCh[u]=(()=>{try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag(4,0)}catch(e){return''}})()),
     qrBox=()=>{const rm=isRef?myRoom():(FOL&&FOL.r),it=S.teams.map((T,i)=>({n:T.n,c:T.c,u:rm?`${BASE}#r-${rm}-${tid(T.n)}`:`${BASE}#g-${code}-p-${i}`}));if(isRef)it.push({n:'شاشة العرض',c:'#555',u:`${BASE}#r-${rm}-display`,d:1});
@@ -3265,15 +3271,16 @@ function loginPage(){let msg='',ok='',F={p:'',n:''};
    $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}ok='✅ انحفظ الاسم';draw()};
    $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{doLogout();location.hash=''});return}
   app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.</p>
-   رقم الجوال<input id=lgp type=tel inputmode=tel dir=ltr placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}">
+   رقم الجوال<input id=lgp type=tel inputmode=numeric dir=ltr placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}"><div class="mut lgc10" id=lgpc>${F.p.length}/10</div>
    الاسم<input id=lgn maxlength=30 autocomplete=nickname placeholder="اسمك" value="${esc(F.n)}">
    ${msg?`<div class=mqw>${msg}</div>`:''}<button class=b id=lgb style="width:100%">دخول</button>
    <p class=mut style="font-size:12px;margin:12px 0 0">لو سجّلت قبل بنفس الرقم، يرجع لك حسابك. وأي أسئلة أو جلسات على هذا الجهاز تنتقل لحسابك.</p></div>`;
   const go=async()=>{F={p:$('#lgp').value,n:$('#lgn').value};const ph=normPhone(F.p),n=F.n.trim();
-   if(!ph){msg='اكتب رقم جوال صحيح، مثل 05xxxxxxxx';return draw()}if(!n){msg='اكتب اسمك';return draw()}if(!db){msg='قاعدة البيانات مو مربوطة، تأكد من النت';return draw()}
+   if(!/^05\d{8}$/.test(F.p.trim())||!ph){msg='رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05';return draw()}if(!n){msg='اكتب اسمك';return draw()}if(!db){msg='قاعدة البيانات مو مربوطة، تأكد من النت';return draw()}
    $('#lgb').disabled=true;$('#lgb').textContent='جارٍ الدخول…';
    try{const r=await doLogin(ph,n);msg='';ok=(r.back?'✅ أهلاً فيك من جديد يا '+esc(ME.n):'✅ أهلاً '+esc(ME.n)+'، انسوى حسابك')+(r.mq||r.ms?`<div class=mut style="font-weight:400">نقلت لحسابك ${r.mq?r.mq+' سؤال':''}${r.mq&&r.ms?' و':''}${r.ms?r.ms+' جلسة':''} من هذا الجهاز</div>`:'');draw()}
    catch(e){msg='ما قدرت أسجّل دخولك. تأكد من النت وجرّب مرة ثانية';draw()}};
+  const pf=$('#lgp');pf.oninput=()=>{let v=pf.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');if(/^(00)?9665/.test(v))v='0'+v.replace(/^(00)?966/,'');else if(/^5/.test(v))v='0'+v;v=v.slice(0,10);if(pf.value!==v)pf.value=v;$('#lgpc').textContent=v.length+'/10';$('#lgpc').classList.toggle('ok',/^05\d{8}$/.test(v))};
   $('#lgb').onclick=go;['#lgp','#lgn'].forEach(s=>$(s).onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}})};
  draw()}
 /* ===== أسئلتي: أسئلة مخصصة (على الجهاز الحين، وبعدين بالحساب) ===== */
@@ -3286,7 +3293,7 @@ function gqFrom(qm){if(!qm||qm=='off')return null;const cq=myQ().map(x=>({id:x.i
 async function putGQ(code,g){try{await db.doc('gq/'+code).set(g||null)}catch(e){}}
 async function loadGQ(code){try{const d=await db.doc('gq/'+code).get();GQ=d.exists?d.data():null}catch(e){GQ=null}}
 function qmPick(cur,cell){const n=cell?myQL():myQ().length,o=[['off','أسئلة اللعبة'],['mix','اللعبة + أسئلتي'],['only','أسئلتي بس']];
- return `<div style="margin:12px 0 6px">الأسئلة</div><div class=cq id=qmp>${o.map(([k,t])=>`<button type=button data-qm=${k} class="${cur==k?'on':''}" ${k!='off'&&!n?'disabled':''}>${t}${k!='off'&&n?' ('+n+')':''}</button>`).join('')}</div><div class=mut style="font-size:12px;margin:4px 0 8px">${n?(cell?'تحدي الخلية ياخذ من أسئلتك اللي لها حرف بس':'تقدر تعدّلها من <a href="#m">«أسئلتي»</a>'):'ما عندك أسئلة مخصصة للحين · <a href="#m">أضفها من «أسئلتي»</a>'}</div>`}
+ return `<div style="margin:12px 0 6px">الأسئلة</div><div class=cq id=qmp>${o.map(([k,t])=>`<button type=button data-qm=${k} class="${cur==k?'on':''}" ${k!='off'&&!n?'disabled':''}>${t}${k!='off'&&n?' ('+n+')':''}</button>`).join('')}</div><div class="mut qmh">${n?(cell?'تحدي الخلية ياخذ من أسئلتك اللي لها حرف بس':'<a href="#m" class="b g sm qmb">📝 تعديل أسئلتي</a>'):'<span>ما عندك أسئلة مخصصة للحين</span><a href="#m" class="b g sm qmb">📝 أضف أسئلتك</a>'}</div>`}
 function qmBind(set){document.querySelectorAll('#qmp [data-qm]').forEach(b=>b.onclick=()=>{set(b.dataset.qm);document.querySelectorAll('#qmp button').forEach(x=>x.classList.toggle('on',x===b))})}
 const normL=l=>{l=String(l||'').trim().replace(/[أإآ]/g,'ا').replace(/^حرف\s*/,'').replace(/^ال(?=.)/,'');return l.length==1&&LET.includes(l)?l:''};
 const startsL=(a,l)=>!l||a.some(x=>nm(x)[0]===nm(l));
@@ -3297,7 +3304,7 @@ function parseMyJson(data){const out=[];
  else if(data&&typeof data=='object'){if(Array.isArray(data.questions))data.questions.forEach(it=>push(it,''));else Object.entries(data).forEach(([l,qs])=>Array.isArray(qs)&&qs.forEach(it=>push(it,l)))}
  return out}
 const dlJson=(name,obj)=>{const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
-const MYQ_EX=[{l:'ب',q:'ما الحشرة التي تمتص الدم؟',a:['بعوضة','بعوض'],h:'تطير بالليل وتزعجك'},{l:'ن',q:'ما أطول نهر في العالم؟',a:['النيل','نيل']},{q:'كم عدد أيام الأسبوع؟',a:['سبعة','7']}];
+const MYQ_EX=[{id:'s0_1',l:'ا',q:'ما الحيوان الذي يُلقّب بملك الغابة؟',a:['أسد','اسد','الأسد','الاسد'],h:'تشبه: جسد'},{id:'s1_1',l:'ب',q:'ما الحشرة التي تمتص الدم؟',a:['بعوضة','بعوض','البعوضة'],h:'تطير بالليل'},{q:'كم عدد أيام الأسبوع؟',a:['سبعة','7']}];
 function dblTap(b,label,fn){if(!b.dataset.c){b.dataset.c=1;const o=b.innerHTML;b.textContent=label;setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.innerHTML=o}},3000);return}fn()}
 function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=null;
  const rd=()=>({l:$('#ml').value,q:$('#mq').value,a:$('#ma').value,h:$('#mh').value});
@@ -3315,7 +3322,7 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
    <div class=row><button class=b id=msv style="flex:1">${E?'حفظ التعديل':'إضافة'}</button>${E?'<button class="b g" id=mcx>إلغاء</button>':''}</div></div>
   <div class=card><h2>📂 رفع ملف JSON</h2><div class=mut style="margin-bottom:8px">الأسئلة اللي في الملف تنضاف على أسئلتك، والمكرر ما ينضاف.</div><input type=file id=mjf accept=".json,application/json">${rep?`<div class=mqr>${rep}</div>`:''}
    <div class=row style="margin-top:6px"><button class="b g sm" id=mtut>📖 ${tut?'إخفاء الشرح':'طريقة كتابة الملف'}</button><button class="b g sm" id=mex>⬇ نزّل مثال</button>${L.length?'<button class="b g sm" id=mexp>⬇ تصدير أسئلتي</button>':''}</div>
-   ${tut?`<div class=mtut><p>الملف قائمة أسئلة، وكل سؤال فيه:</p><ul><li><code>q</code> السؤال</li><li><code>a</code> الإجابات المقبولة، أكثر من وحدة عشان الكتابات المختلفة</li><li><code>l</code> الحرف اللي تبدأ فيه الإجابة <span class=mut>(اختياري، بدونه يطلع في تحدي الأسئلة بس)</span></li><li><code>h</code> تلميح <span class=mut>(اختياري)</span></li></ul><pre dir=ltr>${esc(JSON.stringify(MYQ_EX,null,2))}</pre><p class=mut>ونقبل بعد نفس صيغة ملف اللعبة: <code dir=ltr>{"ب": [{"q": "...", "a": ["..."]}]}</code></p></div>`:''}</div></div>
+   ${tut?`<div class=mtut><p>الملف قائمة أسئلة، وكل سؤال فيه:</p><ul><li><code>id</code> رقم السؤال <span class=mut>(اختياري)</span></li><li><code>q</code> السؤال</li><li><code>a</code> الإجابات المقبولة، أكثر من وحدة عشان الكتابات المختلفة</li><li><code>l</code> الحرف اللي تبدأ فيه الإجابة <span class=mut>(اختياري، بدونه يطلع في تحدي الأسئلة بس)</span></li><li><code>h</code> تلميح <span class=mut>(اختياري)</span></li></ul><pre dir=ltr>${esc(JSON.stringify(MYQ_EX,null,1))}</pre><p class=mut>هذي نفس صيغة ملف <code>questions.json</code> حق اللعبة، فتقدر تنسخ منه وتعدّل. و<code>id</code> اختياري، ولو كتبت «سؤال تبدأ إجابته بحرف الـ(…):» في بداية السؤال تنشال لحالها لأن اللعبة تضيفها.</p></div>`:''}</div></div>
   <div class=card><div class="row mqh"><h2 style="margin:0;flex:1">أسئلتي (${L.length})</h2>${L.length?`<input id=mfl placeholder="بحث" autocomplete=off><button class="b g sm" id=msa>💡 اقترح الكل للعبة</button><button class="b g sm" id=mda>حذف الكل</button>`:''}</div>
    ${L.length?keys.map(l=>`<div class=mqk><span class=l>${l||'بدون حرف'}</span>${by[l].map(x=>`<div class="ql mqi" data-t="${esc(nm(x.q+' '+x.a.join(' ')))}"><div style="min-width:0"><div>${esc(x.q)}</div><div class=mut>${esc(x.a.join('، '))}${x.h?' · 💡 '+esc(x.h):''}</div></div><div class=mqa><button class="b g sm" data-me="${x.id}" title="تعديل">✏️</button><button class="b g sm" data-ms="${x.id}" ${x.sg?'disabled':''}>${x.sg?'✓ انقترح':'💡 اقترح'}</button><button class="b g sm" data-md="${x.id}" title="حذف">✕</button></div></div>`).join('')}</div>`).join(''):'<p class=mut style="margin:10px 0 0">ما أضفت أسئلة للحين. ابدأ من النموذج فوق أو ارفع ملف.</p>'}</div>
   ${adm?'<p style="text-align:center"><a href="#adm" class=mut>🛡 لوحة المراجعة</a></p>':''}`;
@@ -3330,7 +3337,7 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
   $('#mq').onkeydown=$('#ma').onkeydown=$('#mh').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#msv').click()}};
   const cx=$('#mcx');if(cx)cx.onclick=()=>{ed=null;fd=null;warn=null;draw()};
   $('#mtut').onclick=()=>{fd=rd();tut=!tut;draw()};$('#mex').onclick=()=>dlJson('example-questions.json',MYQ_EX);
-  const ex=$('#mexp');if(ex)ex.onclick=()=>dlJson('my-questions.json',myQ().map(x=>{const o={q:x.q,a:x.a};if(x.l)o.l=x.l;if(x.h)o.h=x.h;return o}));
+  const ex=$('#mexp');if(ex)ex.onclick=()=>dlJson('my-questions.json',myQ().map((x,i)=>{const o={id:'m'+(i+1)};if(x.l)o.l=x.l;o.q=x.q;o.a=x.a;if(x.h)o.h=x.h;return o}));
   $('#mjf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{fd=rd();let P;try{P=parseMyJson(JSON.parse(r.result))}catch(err){rep='❌ الملف مو JSON صحيح. افتح «طريقة كتابة الملف» وقارنه بالمثال';return draw()}
     if(!P.length){rep='❌ ما لقيت أسئلة صالحة في الملف. كل سؤال لازم يكون فيه q و a';return draw()}
     const L=myQ(),seen=new Set(L.map(x=>nm(x.q)));let add=0,dup=0;P.forEach(x=>{const k=nm(x.q);if(seen.has(k)){dup++;return}seen.add(k);L.push({id:qid(),...x});add++});
