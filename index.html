@@ -399,6 +399,17 @@ body.mpick .addt{border-style:solid;background:color-mix(in srgb,var(--g1) 16%,t
 .frb{flex:none;padding:0 14px!important;width:auto!important;margin:0!important}
 .frc{margin-top:14px}
 .ntp a.b,.fpk a.b,.frc a.b{text-decoration:none}.ntp .row{flex-wrap:nowrap}
+.hlc{margin-top:14px}.hlhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.hlhd .mut{font-size:12px}
+.hle{border:1px solid var(--bd);border-radius:14px;margin-top:8px;overflow:hidden}.hle.won{border-color:color-mix(in srgb,var(--g1) 45%,var(--bd))}
+.hlh{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer}.hlh:hover{background:rgba(127,127,127,.06)}.hll{margin:0!important;flex:none;min-width:34px;text-align:center}.hlq{font-weight:700}.hla{font-size:12px;flex:none}
+.hlb{padding:4px 12px 10px;border-top:1px dashed var(--bd);display:flex;flex-direction:column;gap:4px}
+.hlr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;padding:3px 0}.hlr.ok{color:var(--g1)}.hlr.no{color:#d9534f}.hlr.ok b,.hlr.no b{color:var(--tx)}
+.hln{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:rgba(127,127,127,.15);font-size:11px;color:var(--tx)}
+.hlt{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:13px}.hls{font-size:12px;font-variant-numeric:tabular-nums}.hlp{color:var(--g1);font-weight:800}
+@media(min-width:701px){body[data-pg=""] .w{max-width:1440px}body[data-pg=""] .hg3{--tz:min(250px,calc((100vw - 140px)/5),calc(100vh - 330px));max-width:calc(var(--tz)*5 + 72px);flex-wrap:nowrap}body[data-pg=""] .hg3>.mt3{flex:0 0 calc((100% - 72px)/5);padding:12px}body[data-pg=""] .mt3 .mtile{width:min(88px,13vh,calc(var(--tz)*.38));height:min(88px,13vh,calc(var(--tz)*.38));font-size:min(40px,6vh);border-radius:min(26px,4vh)}body[data-pg=""] .mt3 h2{font-size:clamp(15px,min(1.5vw,2.8vh),22px)}}
+@media(max-width:700px){body[data-pg=""] .hg3{flex-direction:column;flex-wrap:nowrap;gap:10px}body[data-pg=""] .hg3>.mt3{flex:none;width:100%;aspect-ratio:auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;justify-items:start;text-align:start;padding:12px 14px}
+ body[data-pg=""] .mt3 .mtile{grid-row:1/3;width:52px;height:52px;border-radius:15px;font-size:24px;margin:0}body[data-pg=""] .mt3 h2{font-size:17px;justify-content:flex-start;align-self:end}body[data-pg=""] .mt3 .mut{display:block;font-size:13px;align-self:start;grid-column:2}
+ body[data-pg=""] .mt3::after{content:"‹";grid-column:3;grid-row:1/3;font-size:26px;color:var(--mut);line-height:1}}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -2757,7 +2768,14 @@ const QPRE=/^\s*سؤال تبدأ إجابته بحرف الـ?\s*\(?[^)]*\)?\s*
 function qTxt(S){if(!S||!S.q)return'';const i=S.sel!=null?S.sel:S.psel,L=(i!=null&&S.cells[i]?S.cells[i].l:S.q.l)||'';return qWithL(S.q.q,L)}
 function hintOf(q){if(!q)return'';if(q.h)return q.h;const c=[...String(q.a[0]||'').replace(/\s+/g,'')];if(!c.length)return'';return 'عدد حروف الإجابة: '+c.length+(c.length>2?' · وتنتهي بحرف «'+c[c.length-1]+'»':'')}
 const isBlk=(S,i)=>!!(S&&S.blk&&S.blk.t===i&&SNOW()<S.blk.u);
-function setQ(S,i,q){S.sel=i;S.ans=null;S.rel=true;S.q={...q,k:SNOW()};S.show=false;S.vh=[];S.vc=[];S.hint=false;S.tried=[];S.queue=[];S.pass=false;S.dur=3500;S.buzzAt=null;S.ph=null;S.psel=null;S.blkUsed=false;S.fxEnd=0;S.cdEx=null;S.buzzBy=S.buzz?null:S.turn}
+function hlog(S,e){if(!S||!S.q)return;S.hl=S.hl||[];let h=S.hl[S.hl.length-1];if(!h||h.k!==S.q.k){const i=S.sel!=null?S.sel:S.psel,L=(i!=null&&S.cells[i]?S.cells[i].l:S.q.l)||'';h={k:S.q.k,l:L,q:qStrip(S.q.q),a:(S.q.a||[])[0]||'',t0:S.q.k,ev:[]};S.hl.push(h);if(S.hl.length>60)S.hl.shift()}
+ if(e){e.at=e.at||SNOW();if(e.e=='bz'&&h.ev.some(x=>x.e=='bz'&&x.t===e.t&&Math.abs(x.at-e.at)<50))return h;h.ev.push(e)}return h}
+function hlogCard(S){const H=(S.hl||[]).slice().reverse();if(!H.length)return'';const op=window._hlo||(window._hlo={}),tn=t=>S.teams[t]?`<span class=hlt style="--c:${S.teams[t].c}">${esc(S.teams[t].n)}</span>`:'',f=(h,at)=>'<span class="mut hls">بعد '+Math.max(0,(at-h.t0)/1000).toFixed(1)+' ث</span>';
+ return `<div class="card hlc"><div class=hlhd><b>📜 سجل الأسئلة</b><span class=mut>${H.length} سؤال · الوقت من لحظة ظهور السؤال</span></div>${H.map((h,ix)=>{const o=op[h.k]!=null?op[h.k]:ix==0,ev=h.ev.slice().sort((a,b)=>a.at-b.at).filter((e,j,A)=>!(e.e=='jd'&&A.slice(0,j).some(p=>p.e=='an'&&p.t===e.t&&p.ok===e.ok&&e.at-p.at<2500)));let n=0;
+  const rows=ev.map(e=>e.e=='bz'?`<div class=hlr><b class=hln>${++n}</b>🔔 ${tn(e.t)} ضغط ${f(h,e.at)}</div>`:e.e=='an'?`<div class="hlr ${e.ok?'ok':'no'}">${e.ok?'✅':'❌'} ${tn(e.t)} جاوب «${esc(e.x)}» ${f(h,e.at)}</div>`:e.e=='to'?`<div class="hlr no">⏰ ${tn(e.t)} خلص وقته ${f(h,e.at)}</div>`:e.e=='jd'?`<div class="hlr ${e.ok?'ok':'no'}">⚖️ الحكم اعتبرها ${e.ok?'صح':'غلط'} لـ ${tn(e.t)} ${f(h,e.at)}</div>`:e.e=='chg'?`<div class=hlr>🔄 انغيّر السؤال ${f(h,e.at)}</div>`:e.e=='skip'?`<div class=hlr>⏭ تخطي ${f(h,e.at)}</div>`:'').join(''),w=ev.find(e=>(e.e=='an'||e.e=='jd')&&e.ok);
+  return `<div class="hle${w?' won':''}"><div class=hlh data-hk="${h.k}"><span class="l hll">${h.l=='ا'?'أ':esc(h.l||'—')}</span><div style="flex:1;min-width:0"><div class=hlq>${esc(h.q)}</div><div class=mut>الإجابة: <b>${esc(h.a)}</b>${w?' · أخذها '+tn(w.t):''}</div></div><span class="mut hla">${o?'إخفاء':'التفاصيل'}</span></div>${o?`<div class=hlb>${rows||'<div class=mut>ما أحد ضغط</div>'}</div>`:''}</div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.hlh');if(!h)return;const o=window._hlo||(window._hlo={});o[h.dataset.hk]=!h.parentNode.querySelector('.hlb');window._hlR&&window._hlR()});
+function setQ(S,i,q){S.sel=i;S.ans=null;S.rel=true;S.q={...q,k:SNOW()};S.show=false;S.vh=[];S.vc=[];S.hint=false;S.tried=[];S.queue=[];S.pass=false;S.dur=3500;S.buzzAt=null;S.ph=null;S.psel=null;S.blkUsed=false;S.fxEnd=0;S.cdEx=null;S.buzzBy=S.buzz?null:S.turn;hlog(S)}
 function startCd(S,i,ex){S.ph='cd';S.psel=i;S.cdAt=SNOW();S.rk=SNOW();S.cdEx=ex||null;S.q=null;S.sel=null;S.buzzBy=null;S.buzzAt=null;S.show=false;S.ans=null;S.hint=false;S.vh=[];S.vc=[];S.tried=[];S.queue=[];S.picker=null}
 function toReady(S,i){S.ph='ready';S.psel=i;S.rk=SNOW();S.rdy=S.teams.map(()=>null);S.q=null;S.sel=null;S.buzzBy=null;S.buzzAt=null;S.show=false;S.ans=null;S.go=null;S.picker=null;S.hint=false;S.vh=[];S.vc=[];S.tried=[];S.queue=[]}
 function boardSvg(S,fn){const H3=S.teams.length==3,H2=S.teams.length==2;
@@ -3164,11 +3182,11 @@ async function game(code,role,t){document.body.dataset.role=role||'';
   const indices=[0,1,2,3,4,5,6,7,8,9];
   const bs=indices.map(i=>db.doc('buzz/'+code+'-'+i));
   const done=new Set;if(!headless)fxWatch(gr,role);const HS=[],bsub=(r,fn)=>{HS.push({r,fn});sub(r,d=>{if(LEAD())fn(d)})};window._rescan=()=>HS.forEach(h=>h.r.get().then(x=>{if(LEAD())h.fn(x.exists?JSON.parse(JSON.stringify(x.data())):null)}).catch(()=>{}));
-  indices.forEach(i=>bsub(db.doc('ans/'+code+'-'+i),d=>{if(!d||!S||!S.q||S.ph||S.win!=null||S.buzzBy!==i||d.q!=S.q.k)return;const key=i+'_'+d.ts;if(done.has(key))return;done.add(key);const tx=String(d.text||'').slice(0,80),ok=nm(tx)!==''&&S.q.a.some(x=>nm(x)==nm(tx));S.ans={t:i,text:tx,ok,q:d.q,ts:d.ts};S.fx={k:SNOW(),ok,t:i,text:tx};window._jud(i,ok?1:0)}));
+  indices.forEach(i=>bsub(db.doc('ans/'+code+'-'+i),d=>{if(!d||!S||!S.q||S.ph||S.win!=null||S.buzzBy!==i||d.q!=S.q.k)return;const key=i+'_'+d.ts;if(done.has(key))return;done.add(key);const tx=String(d.text||'').slice(0,80),ok=nm(tx)!==''&&S.q.a.some(x=>nm(x)==nm(tx));S.ans={t:i,text:tx,ok,q:d.q,ts:d.ts};hlog(S,{e:'an',t:i,x:tx,ok});S.fx={k:SNOW(),ok,t:i,text:tx};window._jud(i,ok?1:0)}));
   bs.forEach((b,i)=>bsub(b,d=>{if(!(d&&S&&S.q&&!S.ph&&S.win==null&&S.buzz&&d.q==S.q.k&&(d.r||0)==(S.rd||0)&&!isBlk(S,i)&&i<S.teams.length))return;
    if(S.buzzBy==i)return;
-   if(S.buzzBy!=null){S.queue=S.queue||[];if(S.queue.includes(i))return;S.queue.push(i);save(code,S);return}
-   const os=indices.filter(j=>j!=i&&j<S.teams.length);Promise.all(os.map(j=>bs[j].get())).then(xs=>{const qs=[];xs.forEach((x,k)=>{const od=x.exists?x.data():null;if(od&&od.q==d.q&&(od.r||0)==(S.rd||0)&&!isBlk(S,os[k]))qs.push({t:od.t,i:os[k]})});if(qs.some(z=>z.t<d.t))return;if(S.buzzBy!=null||!S.q||S.q.k!=d.q||S.ph)return;S.buzzBy=i;S.buzzAt=Math.max(SNOW(),S.fxEnd||0);S.ack=false;S.pass=!!S.blkUsed;S.dur=3500;S.queue=qs.sort((x,y)=>x.t-y.t).map(z=>z.i);save(code,S)})}));
+   if(S.buzzBy!=null){S.queue=S.queue||[];if(S.queue.includes(i))return;S.queue.push(i);hlog(S,{e:'bz',t:i,at:d.t});save(code,S);return}
+   const os=indices.filter(j=>j!=i&&j<S.teams.length);Promise.all(os.map(j=>bs[j].get())).then(xs=>{const qs=[];xs.forEach((x,k)=>{const od=x.exists?x.data():null;if(od&&od.q==d.q&&(od.r||0)==(S.rd||0)&&!isBlk(S,os[k]))qs.push({t:od.t,i:os[k]})});if(qs.some(z=>z.t<d.t))return;if(S.buzzBy!=null||!S.q||S.q.k!=d.q||S.ph)return;S.buzzBy=i;S.buzzAt=Math.max(SNOW(),S.fxEnd||0);S.ack=false;S.pass=!!S.blkUsed;S.dur=3500;S.queue=qs.sort((x,y)=>x.t-y.t).map(z=>z.i);hlog(S,{e:'bz',t:i,at:d.t});qs.forEach(z=>hlog(S,{e:'bz',t:z.i,at:z.t}));save(code,S)})}));
   {
    indices.forEach(i=>bsub(db.doc('nx/'+code+'-'+i),d=>{if(!d||!S||S.win==null||d.k!=(S.ek||0)||i>=S.teams.length)return;const key='n'+i+'_'+d.ts;if(done.has(key))return;done.add(key);S.nx=S.nx||{};S.nx[i]=d.v;const vs=S.teams.map((_,j)=>S.nx[j]);if(vs.every(v=>v=='same')){window._same();return}if(vs.every(v=>v=='list')){save(code,S);if(isRef&&!tref)window._toT();return}save(code,S)}));
    indices.forEach(i=>bsub(db.doc('end/'+code+'-'+i),d=>{if(!d||!S||S.win!=null||d.k!=(S.ek||0)||i>=S.teams.length)return;const key='e'+i+'_'+d.ts;if(done.has(key))return;done.add(key);S.ve=S.ve||[];if(d.v){if(!S.ve.includes(i))S.ve.push(i)}else S.ve=S.ve.filter(x=>x!==i);if(S.ve.length>=S.teams.length&&!forceEnd(S,'vote')){S.ve=[];S.etie=SNOW()}save(code,S)}));
@@ -3204,7 +3222,7 @@ async function game(code,role,t){document.body.dataset.role=role||'';
    ${manC?'<p class=mut>🎨 اضغط أي خلية: يطلع تنبيه «تبون هذا الحرف؟» — سؤال جديد بالحرف، أو لون أي فريق، أو بدون لون</p>':''}
    <p class=mut>✅ = صح وتصير الخلية له · ❌ = غلط أو خلص وقته: أول غلط في السؤال ياخذ بلوك 7 ثواني، والدور ينتقل لأول فريق في الطابور بعد ما تختفي الشاشة الحمراء (ثانيتين) وعنده 3.5 ثواني · أي فريق يقدر يضغط ويدخل الطابور حتى لو جاوب قبل، إلا اللي عليه بلوك</p>
    <div class=hr></div><div class=row><button class="b g" onclick="if(this.dataset.c){rst()}else{this.dataset.c=1;this.textContent='اضغط للتأكيد';setTimeout(()=>{this.dataset.c='';this.textContent='مباراة جديدة'},3000)}">مباراة جديدة</button>${S.tm?'<a href="#t"><button class="b g">↩ إنهاء بدون احتساب والرجوع للجدول</button></a>':''}</div>
-   </div>`:''}</div>`;window._qr=qrBox;window.qrSync&&qrSync();
+   </div>`+hlogCard(S):''}</div>`;window._hlR=()=>render();window._qr=qrBox;window.qrSync&&qrSync();
    const old=$('.card');}
   window.who=i=>{S.buzzBy=i;S.buzzAt=SNOW();save(code,S)};
   window.mcClose=()=>{if(window._mcO){window._mcO.remove();window._mcO=null}};
@@ -3225,11 +3243,11 @@ async function game(code,role,t){document.body.dataset.role=role||'';
    if(!q)return alert('لا توجد أسئلة لهذا الحرف، أضفها من «أسئلتي»');
    toReady(S,i);save(code,S)};
   window.hdA=()=>{hideA=!hideA;try{localStorage.setItem('lh_hideA',hideA?'1':'0')}catch(e){}render()};window.mnC=()=>{manC=!manC;render()};window.shw=()=>{S.show=true;save(code,S)};window.rel=()=>{S.rel=true;save(code,S)};window.tgl=()=>{S.pre=S.pre===false;if(S.pre===false&&S.q)S.rel=true;save(code,S)};
-  window.chg=()=>{if(S.sel==null)return;startCd(S,S.sel,S.q&&S.q.id);save(code,S)};
-  window.skp=()=>{S.ans=null;S.sel=null;S.q=null;S.buzzBy=null;S.buzzAt=null;S.show=false;S.ph='pick';S.picker=null;S.pk=SNOW();save(code,S)};
+  window.chg=()=>{if(S.sel==null)return;hlog(S,{e:'chg'});startCd(S,S.sel,S.q&&S.q.id);save(code,S)};
+  window.skp=()=>{hlog(S,{e:'skip'});S.ans=null;S.sel=null;S.q=null;S.buzzBy=null;S.buzzAt=null;S.show=false;S.ph='pick';S.picker=null;S.pk=SNOW();save(code,S)};
   window.goNow=()=>{if(S.ph=='ready'){startCd(S,S.psel);save(code,S)}else if(S.ph=='cd')window.revealQ()};
   window.revealQ=()=>{if(!S||S.ph!='cd'||S.psel==null)return;const q=qFor(S.cells[S.psel].l,S.cdEx);if(!q){S.ph='pick';S.picker=null;S.pk=SNOW();save(code,S);return alert('لا توجد أسئلة لهذا الحرف، أضفها من «أسئلتي»')}setQ(S,S.psel,q);save(code,S)};
-  window.jud=(t,ok,to)=>{if(S.sel==null)return;const n=S.teams.length;
+  window.jud=(t,ok,to)=>{if(S.sel==null)return;const n=S.teams.length;hlog(S,to&&!ok?{e:'to',t}:{e:'jd',t,ok:!!ok});
    if(!(S.fx&&S.fx.k>SNOW()-300))S.fx={k:SNOW(),ok:!!ok,t,text:''};if(!ok&&to)S.fx.to=1;
    if(ok){S.cells[S.sel].o=t;
      decide(S,t);
@@ -3287,7 +3305,8 @@ async function xgame(code,role){
  const startQ=()=>{S.ph='q';S.qAt=SNOW();S.A={};S.bz={q:[],cur:null,at:0,ack:false,judge:false,att:0,seen:{}};S.base={};players().forEach(x=>S.base[x.p]=x.sc||0)};
  const scoreTyped=()=>{const ok=Object.entries(S.A).filter(([,a])=>a.ok&&!a.sur).sort((x,y)=>x[1].at-y[1].at),qp={};ok.forEach(([p],i)=>qp[p]=XPTS(i));
   players().forEach(x=>{S.P[x.p].sc=(S.base&&S.base[x.p]!=null?S.base[x.p]:(x.sc||0))+(qp[x.p]||0)});Object.keys(S.A).forEach(p=>S.A[p].pts=qp[p]||0)};
- const toRev=()=>{S.ph='rev';S.revAt=SNOW();S.hold=false;if(!S.bell)scoreTyped();S.bz=S.bz&&{...S.bz,judge:false}};
+ const hsnap=()=>{S.H=S.H||[];const e={qi:S.qi,q:S.qs&&S.qs[S.qi]?qStrip(S.qs[S.qi].q):'',l:S.qs&&S.qs[S.qi]?S.qs[S.qi].l:'',a:(qAns()||[])[0]||'',bell:!!S.bell,A:Object.entries(S.A||{}).map(([p,a])=>({n:nmOf(p),t:a.t||'',ok:!!a.ok,sur:!!a.sur,pts:a.pts||0,dt:a.at&&S.qAt?Math.max(0,a.at-S.qAt):null})).sort((x,y)=>(x.dt??1e12)-(y.dt??1e12))};const i=S.H.findIndex(h=>h.qi===S.qi&&h.k===qkey());e.k=qkey();if(i>=0)S.H[i]=e;else S.H.push(e);if(S.H.length>80)S.H.shift()};
+ const toRev=()=>{S.ph='rev';S.revAt=SNOW();S.hold=false;if(!S.bell)scoreTyped();S.bz=S.bz&&{...S.bz,judge:false};hsnap()};
  const next=()=>{if(S.qi+1>=total()){S.ph='end';statFin()}else toReady(S.qi+1)};
  const nextBz=()=>{const b=S.bz;b.judge=false;b.ack=false;b.cur=b.q.shift()||null;b.at=b.cur?SNOW():0};
  const proc=()=>{if(!S||!isRef)return;let ch=false;const now=SNOW(),presses=[];
@@ -3312,7 +3331,7 @@ async function xgame(code,role){
   skip:()=>{if(S.ph=='q'){toRev();save()}},
   hold:()=>{S.hold=!S.hold;if(!S.hold)S.revAt=SNOW();save()},
   nxt:()=>{if(S.ph=='rev'){next();save()}},
-  flip:p=>{if(S.ph!='rev'||S.bell||!S.A[p])return;S.A[p].ok=!S.A[p].ok;if(S.A[p].ok)S.A[p].sur=false;scoreTyped();S.hold=true;save()},
+  flip:p=>{if(S.ph!='rev'||S.bell||!S.A[p])return;S.A[p].ok=!S.A[p].ok;if(S.A[p].ok)S.A[p].sur=false;scoreTyped();hsnap();S.hold=true;save()},
   adj:(p,d)=>{if(!S.P[p])return;S.P[p].sc=(S.P[p].sc||0)+d;if(S.base&&S.base[p]!=null)S.base[p]+=d;save()},
   kick:(p,b)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد؟';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='✕'}},3000);return}S.kick=S.kick||{};S.kick[p]=1;save()},
   bell:()=>{if(S.mode!='quiz'||S.ph=='q')return;S.bell=!S.bell;save()},
@@ -3344,7 +3363,10 @@ async function xgame(code,role){
  function draw(){if(!S)return app.innerHTML='<div class=card>جارٍ الاتصال…</div>';
   if(isP)return drawP();
   window._qr=isRef?qrCard:null;window.qrSync&&qrSync();
-  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xgrid"><div><div class="card xst"><div class=xnm>${esc(S.name)}</div>${stage(isRef)}</div>${isRef?refCtl():''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(null,isRef)}</div></div>`}
+  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xgrid"><div><div class="card xst"><div class=xnm>${esc(S.name)}</div>${stage(isRef)}</div>${isRef?refCtl():''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(null,isRef)}</div></div>${isRef?xhCard():''}`;window._hlR=draw}
+ function xhCard(){const H=(S.H||[]).slice().reverse();if(!H.length)return'';const op=window._hlo||(window._hlo={});
+  return `<div class="card wd hlc"><div class=hlhd><b>📜 سجل الأسئلة</b><span class=mut>${H.length} سؤال · الوقت من لحظة ظهور السؤال</span></div>${H.map((h,ix)=>{const k='x'+h.k,o=op[k]!=null?op[k]:ix==0,nOk=h.A.filter(a=>a.ok).length;
+   return `<div class=hle><div class=hlh data-hk="${k}"><span class="l hll">${h.qi+1}</span><div style="flex:1;min-width:0"><div class=hlq>${h.q?esc(h.q):'سؤال من الحكم بصوته'}</div><div class=mut>${h.a?'الإجابة: <b>'+esc(h.a)+'</b> · ':''}${nOk} من ${h.A.length} صح</div></div><span class="mut hla">${o?'إخفاء':'التفاصيل'}</span></div>${o?`<div class=hlb>${h.A.length?h.A.map((a,i)=>`<div class="hlr ${a.ok?'ok':'no'}"><b class=hln>${i+1}</b>${a.ok?'✅':a.sur?'🏳':'❌'} <b>${esc(a.n)}</b> ${h.bell?(a.ok?'جاوب صح':'جاوب غلط'):a.sur?'استسلم':'«'+esc(a.t)+'»'}${a.pts?` <span class=hlp>+${a.pts}</span>`:''}${a.dt!=null?` <span class="mut hls">بعد ${(a.dt/1000).toFixed(1)} ث</span>`:''}</div>`).join(''):'<div class=mut>ما أحد جاوب</div>'}</div>`:''}</div>`}).join('')}</div>`}
  /* ---- جوال المتسابق ---- */
  let me=null,inbox=null;try{me=JSON.parse(localStorage.getItem('lh_xp_'+code)||'null')}catch(e){}
  const IN=()=>db.doc('xin/'+code+'/'+me.p);
@@ -3627,3 +3649,5 @@ for(var i=0;i<n;i++){var e=document.createElement('span'),d=rn(16,38);
  host.appendChild(e)}
 })()</script>
 </body></html>
+
+
