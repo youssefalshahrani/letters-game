@@ -414,6 +414,7 @@ body.mpick .addt{border-style:solid;background:color-mix(in srgb,var(--g1) 16%,t
 .wab{display:flex;gap:8px}body[data-pg=w] #app .wab .b{flex:1 1 0;width:auto;margin:0;padding:11px 10px;font-size:15px}
 .phin{direction:ltr;text-align:right;unicode-bidi:plaintext}.phin::placeholder{text-align:right}
 @media(min-width:701px){body[data-pg=w]{--s:min(39.5vw,calc(100vh - 132px),800px)}body[data-pg=w] .wcol .seg button{padding:6px 12px}body[data-pg=w] .wcol .wmx{margin:3px 2px 6px}body[data-pg=w] .wcol .wsty{margin:0 0 8px}body[data-pg=w] .wcol .hr{margin:8px 0}body[data-pg=w] .wadd textarea{min-height:42px;height:42px;padding:9px 12px}body[data-pg=w] #app .wab .b{padding:9px 10px}body[data-pg=w] .wcol h2{margin:0 0 6px}}
+a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--bd);border-radius:14px}.lgph span{color:var(--mut);font-size:13px}.lgph b{flex:1;text-align:right}.lgph .b{flex:none;width:auto}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -3433,7 +3434,7 @@ async function doLogin(ph,name){const id=await phId(ph);let prof=null;try{const 
 function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSave();SID='';try{localStorage.removeItem('lh_sid')}catch(e){}TS=blankTS();tsLocal();notifStart()}
 async function acctPull(){if(!ME||!db)return;try{const d=await db.doc('uq/'+ME.id).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list))localStorage.setItem(myqKey(),JSON.stringify(o.list))}catch(e){}
  try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}}catch(e){}}
-function loginPage(){let msg='',ok='',F={p:'',n:''};
+function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
   if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>•••• ${esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
    <div style="text-align:start;margin-top:16px">الاسم<div class=row style="flex-wrap:nowrap"><input id=lgn value="${esc(ME.n)}" maxlength=30 style="margin:0;flex:1"><button class="b g" id=lgs style="flex:none">حفظ</button></div></div>
@@ -3443,18 +3444,24 @@ function loginPage(){let msg='',ok='',F={p:'',n:''};
    idxGet(IDXP()).then(a=>{const e=$('#lgsn');if(e)e.textContent=a.length});
    $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}ok='✅ انحفظ الاسم';draw()};
    $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{doLogout();location.hash=''});return}
-  app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.</p>
-   رقم الجوال<input id=lgp type=tel inputmode=numeric class=phin placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}"><div class="mut lgc10" id=lgpc>${F.p.length}/10</div>
-   الاسم<input id=lgn maxlength=30 autocomplete=nickname placeholder="اسمك" value="${esc(F.n)}">
-   ${msg?`<div class=mqw>${msg}</div>`:''}<button class=b id=lgb style="width:100%">دخول</button>
-   <p class=mut style="font-size:12px;margin:12px 0 0">لو سجّلت قبل بنفس الرقم، يرجع لك حسابك. وأي أسئلة أو جلسات على هذا الجهاز تنتقل لحسابك.</p></div>`;
-  const go=async()=>{F={p:$('#lgp').value,n:$('#lgn').value};const ph=normPhone(F.p),n=F.n.trim();
-   if(!/^05\d{8}$/.test(F.p.trim())||!ph){msg='رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05';return draw()}if(!n){msg='اكتب اسمك';return draw()}if(!db){msg='قاعدة البيانات مو مربوطة، تأكد من النت';return draw()}
-   $('#lgb').disabled=true;$('#lgb').textContent='جارٍ الدخول…';
-   try{const r=await doLogin(ph,n);msg='';ok=(r.back?'✅ أهلاً فيك من جديد يا '+esc(ME.n):'✅ أهلاً '+esc(ME.n)+'، انسوى حسابك')+(r.mq||r.ms?`<div class=mut style="font-weight:400">نقلت لحسابك ${r.mq?r.mq+' سؤال':''}${r.mq&&r.ms?' و':''}${r.ms?r.ms+' جلسة':''} من هذا الجهاز</div>`:'');draw()}
+  const nm=stp=='nm';
+  app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">${nm?'ما لقينا حساب بهذا الرقم. اكتب اسمك وننشئ لك حساب جديد.':'اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.'}</p>
+   ${nm?`<div class=lgph><span>رقم الجوال</span><b dir=ltr>${esc(F.p)}</b><button class="b g sm" id=lgch>تغيير</button></div>
+   الاسم<input id=lgn maxlength=30 autocomplete=nickname placeholder="اسمك" value="${esc(F.n)}">`:`رقم الجوال<input id=lgp type=tel inputmode=numeric class=phin placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}"><div class="mut lgc10" id=lgpc>${F.p.length}/10</div>`}
+   ${msg?`<div class=mqw>${msg}</div>`:''}<button class=b id=lgb style="width:100%">${nm?'إنشاء الحساب':'متابعة'}</button>
+   ${nm?'':'<p class=mut style="font-size:12px;margin:12px 0 0">لو عندك حساب بنفس الرقم يدخلك على طول. وأي أسئلة أو جلسات على هذا الجهاز تنتقل لحسابك.</p>'}</div>`;
+  const fin=async(ph,n)=>{$('#lgb').disabled=true;$('#lgb').textContent='جارٍ الدخول…';
+   try{const r=await doLogin(ph,n);msg='';ok=(r.back?'✅ أهلاً فيك من جديد يا '+esc(ME.n):'✅ أهلاً '+esc(ME.n)+'، انسوى حسابك')+(r.mq||r.ms?`<div class=mut style="font-weight:400">نقلت لحسابك ${r.mq?r.mq+' سؤال':''}${r.mq&&r.ms?' و':''}${r.ms?r.ms+' جلسة':''} من هذا الجهاز</div>`:'');stp='ph';draw()}
    catch(e){msg='ما قدرت أسجّل دخولك. تأكد من النت وجرّب مرة ثانية';draw()}};
-  const pf=$('#lgp');pf.oninput=()=>{let v=pf.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');if(/^(00)?9665/.test(v))v='0'+v.replace(/^(00)?966/,'');else if(/^5/.test(v))v='0'+v;v=v.slice(0,10);if(pf.value!==v)pf.value=v;$('#lgpc').textContent=v.length+'/10';$('#lgpc').classList.toggle('ok',/^05\d{8}$/.test(v))};
-  $('#lgb').onclick=go;['#lgp','#lgn'].forEach(s=>$(s).onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}})};
+  const go=async()=>{if(!db){msg='قاعدة البيانات مو مربوطة، تأكد من النت';return draw()}
+   if(nm){F.n=$('#lgn').value;const n=F.n.trim();if(!n){msg='اكتب اسمك';return draw()}return fin(normPhone(F.p),n)}
+   F.p=$('#lgp').value.trim();const ph=normPhone(F.p);if(!/^05\d{8}$/.test(F.p)||!ph){msg='رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05';return draw()}
+   $('#lgb').disabled=true;$('#lgb').textContent='لحظة…';let prof=null;
+   try{const d=await db.doc('u/'+(await phId(ph))).get();prof=d.exists?d.data():null}catch(e){msg='ما قدرت أتأكد من الرقم. تأكد من النت وجرّب مرة ثانية';return draw()}
+   if(prof&&prof.n)return fin(ph,prof.n);msg='';stp='nm';draw();const e=$('#lgn');e&&e.focus()};
+  const pf=$('#lgp');if(pf){pf.oninput=()=>{let v=pf.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');if(/^(00)?9665/.test(v))v='0'+v.replace(/^(00)?966/,'');else if(/^5/.test(v))v='0'+v;v=v.slice(0,10);if(pf.value!==v)pf.value=v;$('#lgpc').textContent=v.length+'/10';$('#lgpc').classList.toggle('ok',/^05\d{8}$/.test(v))};pf.oninput()}
+  const ch=$('#lgch');if(ch)ch.onclick=()=>{stp='ph';msg='';draw()};
+  $('#lgb').onclick=go;['#lgp','#lgn'].forEach(s=>{const e=$(s);if(e)e.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();go()}}})};
  draw()}
 /* ===== أسئلتي: أسئلة مخصصة (على الجهاز الحين، وبعدين بالحساب) ===== */
 const MYQ_K='lh_myq';
