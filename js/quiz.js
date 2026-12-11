@@ -1,0 +1,175 @@
+/* لعبة الحروف — تحدي الأسئلة + الجرس + التحدي الفردي */
+/* ===== تحدي الأسئلة + الجرس ===== */
+const XB=[3,2,1],XPTS=i=>10+(XB[i]||0);
+/* ===== تحدي الأسئلة: لعب فردي + ترتيب الموقع ===== */
+const SOLO_N=10,SOLO_T=10;
+const soloPid=()=>ME?ME.id:'g_'+DEVK;
+const soloBetter=(a,b)=>!b||a.c>b.c||(a.c==b.c&&a.t<b.t);
+const soloSort=E=>Object.entries(E||{}).map(([id,v])=>Object.assign({id},v)).filter(v=>v&&typeof v.c=='number'&&typeof v.t=='number').sort((a,b)=>b.c-a.c||a.t-b.t);
+const fmtT=ms=>(ms/1000).toFixed(1)+' ث';
+function soloBoard(E,hi){const L=soloSort(E),me=soloPid(),ri=L.findIndex(v=>v.id===me),top=L.slice(0,10);
+ const row=(v,i)=>`<div class="slr${v.id===me?' me':''}"><b class=slk>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span class=sln>${esc(v.n||'لاعب')}${v.id===me?' <small>(أنت)</small>':''}</span><span class=slc>${v.c}/${SOLO_N}</span><span class="mut slt">${fmtT(v.t)}</span></div>`;
+ return `<div class="card slb"><div class=slh><b>🏆 ترتيب الموقع</b><span class=mut>${L.length} لاعب · الأكثر صح، وبعدها الأسرع</span></div>${top.length?top.map(row).join(''):'<p class=mut style="margin:6px 0">ما أحد لعب للحين، كن الأول!</p>'}${ri>=10?`<div class=sldots>⋯</div>`+row(L[ri],ri):''}${ri>=0?`<div class=slme>ترتيبك <b>#${ri+1}</b> من ${L.length}</div>`:hi?'':'<div class=slme>العب عشان يطلع ترتيبك</div>'}</div>`}
+function soloPage(){let E=null,st='home',qs=[],qi=0,res=[],t0=0,tick=null,fb=null,saved=null,nmv=ME?ME.n:(()=>{try{return localStorage.getItem('lh_solon')||''}catch(e){return''}})();
+ unsub.push(db.col('lb/solo').on(o=>{E=o||{};if(st!='q')draw()}));
+ const stop=()=>{clearInterval(tick);tick=null};unsub.push(stop);
+ const hd=`<div class=hd><a href="#x"><button class="b g">← تحدي الأسئلة</button></a><h1>🙋 العب لوحدك</h1></div>`;
+ function draw(){if(st=='home'){app.innerHTML=hd+`<div class="card xset"><h2>تحدي فردي</h2><p class=mut style="line-height:1.9;margin:0 0 12px">${SOLO_N} أسئلة، وكل سؤال عندك ${SOLO_T} ثانية. ترتيبك بين كل اللي لعبوا لوحدهم: الأكثر إجابات صح، وإذا تعادلتوا الأسرع. تنحفظ أفضل نتيجة لك بس.</p>${ME?`<div class=mut style="margin-bottom:10px">تلعب باسم <b>${esc(ME.n)}</b></div>`:`اسمك في الترتيب<input id=son maxlength=24 value="${esc(nmv)}" placeholder="اكتب اسمك">`}<button class=b id=sgo style="width:100%;font-size:20px;padding:16px">▶ ابدأ</button></div>`+(E?soloBoard(E):'<div class=card>جاري تحميل الترتيب…</div>');
+   $('#sgo').onclick=async()=>{if(!ME){nmv=($('#son').value||'').trim();if(!nmv){$('#son').focus();return}try{localStorage.setItem('lh_solon',nmv)}catch(e){}}$('#sgo').disabled=true;$('#sgo').textContent='جاري التجهيز…';GQ=null;qs=await xPickQs(SOLO_N);if(!qs.length){alert('ما لقيت أسئلة');return draw()}qi=0;res=[];next()};return}
+  if(st=='q'){const q=qs[qi],left=Math.max(0,SOLO_T-(SNOW()-t0)/1000);
+   app.innerHTML=hd+`<div class="card xset sq1"><div class=sqh><span class=mut>سؤال ${qi+1} من ${qs.length}</span><span class="sqt${left<=5?' lo':''}" id=sqt>${Math.ceil(left)}</span></div><div class=sqbar><i style="width:${qi/qs.length*100}%"></i></div><div class=q style="font-size:22px;line-height:1.7;margin:14px 0">${esc(qWithL(q.q,q.l))}</div>${fb?`<div class="sfb ${fb.ok?'ok':'no'}">${fb.ok?'✅ صح!':fb.to?'⏰ خلص الوقت':fb.sk?'⏭ تخطيت':'❌ غلط'}<div>الإجابة: <b>${esc(q.a.join('، '))}</b></div></div>`:`<input id=sai autocomplete=off placeholder="اكتب الإجابة"><div class=sqbt><button class=b id=sas>إرسال</button><button class="b g" id=ssk>تخطي</button></div>`}</div>`;
+   if(!fb){const i=$('#sai');i.focus();const sb=()=>answer(i.value,0);$('#sas').onclick=sb;i.onkeydown=e=>{if(e.key=='Enter')sb()};$('#ssk').onclick=()=>answer('',1)}return}
+  if(st=='end'){const c=res.filter(r=>r.ok).length,t=res.reduce((a,r)=>a+r.dt,0),old=saved&&saved.old;
+   app.innerHTML=hd+`<div class="card xset" style="text-align:center"><div style="font-size:60px;line-height:1">${c>=8?'🏆':c>=5?'👏':'💪'}</div><h2 style="justify-content:center;margin:10px 0 4px">${c} من ${qs.length} صح</h2><div class=mut style="font-size:17px">الوقت: <b>${fmtT(t)}</b></div><div style="margin:12px 0;font-size:16px">${saved==null?'جاري الحفظ…':saved.err?'⚠️ ما قدرنا نحفظ النتيجة، تأكد من النت':saved.best?'🎉 هذي أفضل نتيجة لك وانحفظت في الترتيب':'أفضل نتيجة لك للحين: '+old.c+'/'+SOLO_N+' بـ '+fmtT(old.t)}</div><div class=pcol><button class=b id=sag>🔁 العب مرة ثانية</button><a href="#x" class="b g">رجوع</a></div></div>`+(E?soloBoard(E,1):'')+`<div class="card hlc"><div class=hlhd><b>📜 أسئلتك</b></div>${res.map((r,i)=>`<div class="hlr ${r.ok?'ok':'no'}"><b class=hln>${i+1}</b>${r.ok?'✅':'❌'} <span style="flex:1;min-width:0">${esc(qStrip(qs[i].q))} · <b>${esc(qs[i].a[0])}</b>${r.x&&!r.ok?` <span class=mut>(كتبت «${esc(r.x)}»)</span>`:''}</span><span class="mut hls">${fmtT(r.dt)}</span></div>`).join('')}</div>`;
+   $('#sag').onclick=()=>{st='home';saved=null;draw()}}}
+ function next(){if(qi>=qs.length)return finish();st='q';fb=null;t0=SNOW();draw();stop();tick=setInterval(()=>{const l=SOLO_T-(SNOW()-t0)/1000,e=$('#sqt');if(e){e.textContent=Math.max(0,Math.ceil(l));e.classList.toggle('lo',l<=5)}if(l<=0&&!fb)answer('',0,1)},250)}
+ function answer(x,sk,to){if(fb)return;stop();const q=qs[qi],tx=String(x||'').trim(),ok=!sk&&!to&&nm(tx)!==''&&q.a.some(a=>nm(a)==nm(tx)),dt=Math.min(SOLO_T*1000,SNOW()-t0);res.push({ok,dt,x:tx});fb={ok,sk,to};draw();setTimeout(()=>{qi++;next()},ok?900:1800)}
+ async function finish(){st='end';saved=null;draw();const c=res.filter(r=>r.ok).length,t=Math.round(res.reduce((a,r)=>a+r.dt,0)),me={n:ME?ME.n:nmv,c,t,ts:SNOW()},id=soloPid();
+  try{const d=await db.doc('lb/solo/'+id).get(),old=d.exists?d.data():null;if(soloBetter(me,old)){await db.doc('lb/solo/'+id).set(me);saved={best:1}}else{if(old&&old.n!==me.n)await db.doc('lb/solo/'+id).set(Object.assign({},old,{n:me.n}));saved={old}}}catch(e){saved={err:1}}if(st=='end')draw()}
+ draw()}
+function xsetup(mode){
+ const bell=mode=='bell';
+ app.innerHTML=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>${bell?'🔔 الجرس':'💡 تحدي الأسئلة'}</h1></div>
+ ${bell?'':`<a href="#xs" class="card xset sopn"><span class=sopi>🙋</span><span style="flex:1"><b>العب لوحدك</b><small>${SOLO_N} أسئلة وتدخل ترتيب الموقع كله</small></span><span class=sopa>←</span></a>`}<div class="card xset"><h2>${bell?'جولة جديدة':'جولة مع أصحابك'}</h2>اسم الجولة<input id=xn value="${bell?'الجرس':'تحدي الأسئلة'}">
+ ${bell?'<p class=mut>الحكم يسأل بصوته، والمتسابقين يضغطون الجرس بس. أول واحد عنده 5 ثواني يجاوب، وبعدها الحكم يقرر صح ولا غلط.</p>':`<div style="margin:4px 0 6px">عدد الأسئلة</div><div class=cq id=xc>${[5,10,15,20].map(k=>`<button type=button data-k=${k} class="${k==10?'on':''}">${k}</button>`).join('')}</div><div style="margin:12px 0 6px">وقت كل سؤال</div><div class=cq id=xt><button type=button data-t=0 class=on>بدون وقت</button><button type=button data-t=10>10 ثواني</button></div><div id=qmw></div>`}
+ <div class="mut xrule">النقاط: الإجابة الصح 10 · وأسرع ثلاثة يجاوبون صح ياخذون +3 / +2 / +1 · الغلط صفر</div>
+ <button class=b id=xgo style="width:100%">إنشاء الجولة</button></div>`;
+ let cnt=10,tl=0,qm='off';if($('#qmw')){$('#qmw').innerHTML=qmPick(qm,0);qmBind(v=>qm=v)}document.querySelectorAll('#xt [data-t]').forEach(b=>b.onclick=()=>{tl=+b.dataset.t;document.querySelectorAll('#xt button').forEach(x=>x.classList.toggle('on',x===b))});document.querySelectorAll('#xc [data-k]').forEach(b=>b.onclick=()=>{cnt=+b.dataset.k;document.querySelectorAll('#xc button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#xgo').onclick=async()=>{$('#xgo').disabled=true;GQ=bell?null:gqFrom(qm);const qs=bell?[]:await xPickQs(cnt);GQ=null;if(!bell&&!qs.length){$('#xgo').disabled=false;return alert('ما لقيت أسئلة')}
+  const code=Math.random().toString(36).slice(2,7).toUpperCase();
+  const S={mode,name:($('#xn').value||'').trim()||(bell?'الجرس':'تحدي الأسئلة'),qs,n:bell?0:qs.length,bell,tl:bell?0:tl,ph:'lobby',qi:-1,P:{},A:{},rdy:{},kick:{},v:1,ts:SNOW()};
+  await db.doc('xg/'+code).set(S);try{localStorage.setItem('lh_xlast',code)}catch(e){}location.hash='x-'+code+'-ref'}}
+async function xPickQs(cnt){await loadExtQuestions();try{const bd=await db.doc('bank/main').get();setBK(bd.exists?JSON.parse(JSON.stringify(bd.data())):null)}catch(e){}
+ const all=allQ().slice().sort(()=>R()-.5),qs=[],used=new Set;
+ for(const q of all){if(qs.length>=cnt)break;if(used.has(q.l))continue;used.add(q.l);qs.push({q:q.q,a:q.a,l:q.l})}
+ for(const q of all){if(qs.length>=cnt)break;if(!qs.some(x=>x.q===q.q))qs.push({q:q.q,a:q.a,l:q.l})}return qs}
+
+async function xgame(code,role){
+ const gr=db.doc('xg/'+code),isRef=role=='ref',isP=role=='p';let S=null,I={},hideA=true,showLb=false,lastFx=null,ackK=null,lock=null,lastRk=null;
+ document.body.dataset.role=isP?'p':'';
+ const link=`${BASE}#x-${code}-p`,dlink=`${BASE}#x-${code}-display`;
+ const save=()=>{S.v=(S.v||0)+1;return gr.set(S)};
+ const players=()=>Object.entries(S.P||{}).filter(([p])=>!(S.kick||{})[p]).map(([p,x])=>({p,...x}));
+ const rank=()=>players().sort((a,b)=>(b.sc||0)-(a.sc||0)||(a.j||0)-(b.j||0));
+ const qkey=()=>S.qi+':'+(S.qAt||0),total=()=>S.mode=='quiz'?S.n:Infinity;
+ const qText=()=>S.qs&&S.qs[S.qi]?qWithL(S.qs[S.qi].q,S.qs[S.qi].l):'السؤال رقم '+(S.qi+1)+' · اسمعوا الحكم';
+ const qAns=()=>S.qs&&S.qs[S.qi]?S.qs[S.qi].a:null;
+ const nmOf=p=>S.P[p]?S.P[p].n:'';
+ const medal=i=>i==0?'🥇':i==1?'🥈':i==2?'🥉':(i+1);
+ const qrSvgX=u=>{try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag(4,0)}catch(e){return''}};
+ const qrCard=()=>`<div class="card wd"><div class=qrg>${[{n:'المتسابقين',c:'var(--g1)',u:link},{n:'شاشة العرض',c:'#555',u:dlink}].map(x=>`<div class=qri><div class=pill style="background:${x.c}">${x.n}</div><div class=qrimg>${qrSvgX(x.u)}</div><button class="b g" data-u="${x.u}" onclick="cp(this.dataset.u,this)">نسخ الرابط</button><div class=qra><button class="b g" data-u="${x.u}" data-n="${x.n}" onclick="shr(this.dataset.u,this.dataset.n)">↗ مشاركة</button><a class="b g" href="${x.u}" target=_blank rel=noopener>⧉ فتح</a></div></div>`).join('')}</div></div>`;
+ /* ---- قرارات الحكم ---- */
+ const toReady=qi=>{S.ph='ready';S.qi=qi;S.rk=SNOW();S.rdy={};S.A={};S.bz=null;S.hold=false};
+ const startQ=()=>{S.ph='q';S.qAt=SNOW();S.A={};S.bz={q:[],cur:null,at:0,ack:false,judge:false,att:0,seen:{}};S.base={};players().forEach(x=>S.base[x.p]=x.sc||0)};
+ const scoreTyped=()=>{const ok=Object.entries(S.A).filter(([,a])=>a.ok&&!a.sur).sort((x,y)=>x[1].at-y[1].at),qp={};ok.forEach(([p],i)=>qp[p]=XPTS(i));
+  players().forEach(x=>{S.P[x.p].sc=(S.base&&S.base[x.p]!=null?S.base[x.p]:(x.sc||0))+(qp[x.p]||0)});Object.keys(S.A).forEach(p=>S.A[p].pts=qp[p]||0)};
+ const hsnap=()=>{S.H=S.H||[];const e={qi:S.qi,q:S.qs&&S.qs[S.qi]?qStrip(S.qs[S.qi].q):'',l:S.qs&&S.qs[S.qi]?S.qs[S.qi].l:'',a:(qAns()||[])[0]||'',bell:!!S.bell,A:Object.entries(S.A||{}).map(([p,a])=>({n:nmOf(p),t:a.t||'',ok:!!a.ok,sur:!!a.sur,pts:a.pts||0,dt:a.at&&S.qAt?Math.max(0,a.at-S.qAt):null})).sort((x,y)=>(x.dt??1e12)-(y.dt??1e12))};const i=S.H.findIndex(h=>h.qi===S.qi&&h.k===qkey());e.k=qkey();if(i>=0)S.H[i]=e;else S.H.push(e);if(S.H.length>80)S.H.shift()};
+ const toRev=()=>{S.ph='rev';S.revAt=SNOW();S.hold=false;if(!S.bell)scoreTyped();S.bz=S.bz&&{...S.bz,judge:false};hsnap()};
+ const next=()=>{if(S.qi+1>=total()){S.ph='end';statFin()}else toReady(S.qi+1)};
+ const nextBz=()=>{const b=S.bz;b.judge=false;b.ack=false;b.cur=b.q.shift()||null;b.at=b.cur?SNOW():0};
+ const proc=()=>{if(!S||!isRef)return;let ch=false;const now=SNOW(),presses=[];
+  Object.entries(I).forEach(([p,d])=>{if(!d||(S.kick||{})[p])return;
+   if(!S.P[p]&&d.n){S.P[p]={n:String(d.n).slice(0,30),sc:0,j:d.ts||now};ch=true}
+   else if(S.P[p]&&d.n&&S.P[p].n!==String(d.n).slice(0,30)){S.P[p].n=String(d.n).slice(0,30);ch=true}
+   if(!S.P[p])return;
+   if(S.ph=='ready'&&d.r===S.rk&&!S.rdy[p]){S.rdy[p]=1;ch=true}
+   if(S.ph=='q'&&!S.bell&&d.a&&d.a.k===qkey()&&!S.A[p]){const t=String(d.a.t||'').slice(0,80),sur=!!d.a.sur,ans=qAns()||[];S.A[p]={t,at:d.a.at||now,sur,ok:!sur&&nm(t)!==''&&ans.some(x=>nm(x)==nm(t))};ch=true}
+   if(S.ph=='q'&&S.bell&&S.bz&&d.b&&d.b.k===qkey()&&S.bz.seen[p]!==d.b.n){S.bz.seen[p]=d.b.n;presses.push({p,at:d.b.at||now});ch=true}
+   if(S.ph=='q'&&S.bell&&S.bz&&S.bz.cur===p&&!S.bz.ack&&d.k===S.bz.at){S.bz.ack=true;S.bz.at=now;ch=true}});
+  presses.sort((a,b)=>a.at-b.at).forEach(({p})=>{const b=S.bz;if(b.cur===p||b.q.includes(p))return;if(!b.cur){b.cur=p;b.at=now;b.ack=false;b.judge=false}else b.q.push(p)});
+  const ps=players();
+  if(S.ph=='ready'&&ps.length&&ps.every(x=>S.rdy[x.p])){startQ();ch=true}
+  if(S.ph=='q'&&!S.bell&&ps.length&&ps.every(x=>S.A[x.p])){toRev();ch=true}
+  if(ch)save()};
+ window.xF={
+  start:()=>{if(!players().length)return alert('ما فيه متسابقين للحين');toReady(0);save()},
+  go:()=>{if(S.ph=='ready'){startQ();save()}},
+  endQ:()=>{if(S.ph=='q'){toRev();save()}},
+  ok:v=>{const b=S.bz;if(!b||!b.cur||S.ph!='q')return;const p=b.cur;if(v){const pts=XPTS(b.att);S.A[p]={ok:true,at:b.at,pts};S.P[p].sc=(S.base[p]!=null?S.base[p]:S.P[p].sc||0)+pts;b.cur=null;b.q=[];toRev()}else{S.A[p]={ok:false,pts:0};b.att++;nextBz()}save()},
+  skip:()=>{if(S.ph=='q'){toRev();save()}},
+  hold:()=>{S.hold=!S.hold;if(!S.hold)S.revAt=SNOW();save()},
+  rauto:()=>{S.rauto=S.rauto===false;S.hold=false;if(S.ph=='rev')S.revAt=SNOW();save()},
+  nxt:()=>{if(S.ph=='rev'){next();save()}},
+  flip:p=>{if(S.ph!='rev'||S.bell||!S.A[p])return;S.A[p].ok=!S.A[p].ok;if(S.A[p].ok)S.A[p].sur=false;scoreTyped();hsnap();S.hold=true;save()},
+  adj:(p,d)=>{if(!S.P[p])return;S.P[p].sc=(S.P[p].sc||0)+d;if(S.base&&S.base[p]!=null)S.base[p]+=d;save()},
+  kick:(p,b)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد؟';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='✕'}},3000);return}S.kick=S.kick||{};S.kick[p]=1;save()},
+  bell:()=>{if(S.mode!='quiz'||S.ph=='q')return;S.bell=!S.bell;save()},
+  tl:()=>{if(S.mode!='quiz'||S.ph=='q')return;S.tl=S.tl?0:10;save()},
+  hideA:()=>{hideA=!hideA;draw()},
+  endAll:b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='اضغط مرة ثانية لإنهاء الجولة';setTimeout(()=>{if(b.isConnected){b.dataset.c='';draw()}},3000);return}if(S.ph!='end')statFin();S.ph='end';save()},
+  again:async keep=>{if(!keep)players().forEach(x=>S.P[x.p].sc=0);if(S.mode=='quiz'){S.qs=await xPickQs(S.n||10);S.n=S.qs.length}S.hist=[];toReady(0);save()}};
+ /* ---- الرسم ---- */
+ const lb=(me,edit)=>{const r=rank();return r.length?`<div class=xlb>${r.map((x,i)=>`<div class="xrow${x.p===me?' me':''}"><b class=xk>${medal(i)}</b><span class=xn>${esc(x.n)}</span>${edit?`<span class=pts><button onclick="xF.adj('${x.p}',-1)">−</button><b>${x.sc||0}</b><button onclick="xF.adj('${x.p}',1)">+</button></span><button class=rx onclick="xF.kick('${x.p}',this)" title="حذف المتسابق">✕</button>`:`<b class=xs>${x.sc||0}</b>`}</div>`).join('')}</div>`:'<p class=mut style="margin:0">ما فيه متسابقين للحين</p>'};
+ const resTable=(edit)=>{const ps=players(),A=S.A||{};const rows=ps.map(x=>({x,a:A[x.p]})).sort((u,v)=>((v.a&&v.a.ok)?1:0)-((u.a&&u.a.ok)?1:0)||((u.a&&u.a.at)||9e15)-((v.a&&v.a.at)||9e15));
+  return `<div class=xlb>${rows.map(({x,a})=>`<div class="xrow ${a&&a.ok?'ok':a?'no':''}"><b class=xk>${a?(a.ok?'✅':a.sur?'🏳':'❌'):'—'}</b><span class=xn>${esc(x.n)}${a&&a.t?` <span class=mut>«${esc(a.t)}»</span>`:''}</span><b class=xs>${a&&a.pts?'+'+a.pts:''}</b>${edit&&!S.bell&&a?`<button class="b g sm" onclick="xF.flip('${x.p}')">${a.ok?'اعتبرها غلط':'اعتبرها صح'}</button>`:''}</div>`).join('')}</div>`};
+ const stage=(ref)=>{const ps=players(),nT=total(),qn=`السؤال ${S.qi+1}${nT<Infinity?' من '+nT:''}`;
+  if(S.ph=='lobby')return`<div class=q>انضموا من الباركود</div><div class=xqr>${qrSvgX(link)}</div><div class=mut style="direction:ltr;word-break:break-all">${esc(link)}</div><div class=q style="font-size:22px">${ps.length} متسابق</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class=pill style="background:var(--g1)">${esc(x.n)}</span>`).join('')}</div>`;
+  if(S.ph=='ready')return`<div class=mut>${qn}</div><div class=q>هل أنتم جاهزين؟</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class="pill" style="background:${S.rdy[x.p]?'var(--g1)':'#667'}">${S.rdy[x.p]?'✅':'⏳'} ${esc(x.n)}</span>`).join('')}</div><div class=mut>${ps.filter(x=>S.rdy[x.p]).length}/${ps.length} جاهزين</div>`;
+  if(S.ph=='q'){let h=`${ref?`<div class=mut>${qn}${S.bell?' · 🔔 وضع الجرس':''}</div>`:''}<div class="q xqt">${esc(qText())}</div>`;
+   if(ref&&qAns())h+=`<div class=xans>${hideA?'••••':esc(qAns().join('، '))} <button class="b g sm" onclick="xF.hideA()">${hideA?'👁 إظهار':'🙈 إخفاء'}</button></div>`;
+   if(!S.bell){const n=Object.keys(S.A||{}).length;if(S.tl)h+=`<div class="big xcd xtl" data-cd=tl>${S.tl}</div>`;if(ref)h+=`<div class=q style="font-size:22px">${n}/${ps.length} جاوبوا</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class=pill style="background:${S.A[x.p]?'var(--g1)':'#667'}">${S.A[x.p]?'✓':'…'} ${esc(x.n)}</span>`).join('')}</div>`;if(ref)h+=`<div class=xlb style="margin-top:10px">${ps.filter(x=>S.A[x.p]).map(x=>{const a=S.A[x.p];return`<div class="xrow ${a.ok?'ok':'no'}"><b class=xk>${a.ok?'✅':a.sur?'🏳':'❌'}</b><span class=xn>${esc(x.n)} <span class=mut>${a.sur?'استسلم':'«'+esc(a.t)+'»'}</span></span></div>`}).join('')}</div>`}
+   else{const b=S.bz||{};if(b.cur){h+=`<div class="xbz"><div class=q>🔔 ${esc(nmOf(b.cur))} يجاوب</div><div class="big xcd" data-cd=bz>5</div>${b.q.length?`<div class=mut>بالطابور: ${b.q.map(p=>esc(nmOf(p))).join('، ')}</div>`:''}</div>`;if(ref)h+=`<div class=xjg>${b.judge?'<div class=q style="font-size:20px">جاوب صح؟</div>':''}<div class=rpj><button class=b onclick="xF.ok(1)">✅ صح لـ ${esc(nmOf(b.cur))}</button><button class="b r" onclick="xF.ok(0)">❌ غلط</button></div></div>`}else h+=`<div class=q style="font-size:24px">🔔 اضغطوا الجرس!</div>`}
+   return h}
+  if(S.ph=='rev'){const a=qAns();return`${ref?`<div class=mut>${qn}</div>`:''}<div class="q xqt">${esc(qText())}</div>${a?`<div class=xans>الإجابة: <b>${esc(a[0])}</b></div>`:''}${ref?resTable(ref):''}<div class=mut style="margin-top:10px">${S.hold||S.rauto===false?'⏸ بانتظار الحكم':`${S.qi+1>=nT?'النتيجة النهائية':'السؤال الجاي'} بعد <b class=xcd data-cd=rev>5</b>`}</div>`}
+  if(S.ph=='end')return`<div class=big>🏆</div><div class=q>النتيجة النهائية</div>${lb(null,false)}`;return''};
+ const refCtl=()=>{const ps=players();let b='';
+  if(S.ph=='lobby')b+=`<button class=b onclick="xF.start()" ${ps.length?'':'disabled'}>▶ ابدأ الجولة (${ps.length})</button>`;
+  if(S.ph=='ready')b+=`<button class=b onclick="xF.go()">▶ ابدأ السؤال الآن</button>`;
+  if(S.ph=='q')b+=S.bell?`<button class="b g" onclick="xF.skip()">تخطي السؤال (بدون نقاط)</button>`:`<button class="b g" onclick="xF.endQ()">⏹ إنهاء السؤال وعرض النتيجة</button>`;
+  if(S.ph=='rev')b+=`<button class=b onclick="xF.nxt()">🏆 إخفاء الترتيب والتالي</button>${S.rauto===false?'':`<button class="b g" onclick="xF.hold()">${S.hold?'▶ كمّل العد':'⏸ وقّف العد'}</button>`}`;
+  if(S.ph!='end')b+=`<button class="b g" onclick="xF.rauto()">⏱ إخفاء الترتيب: ${S.rauto===false?'بأمر الحكم':'تلقائي بعد 5 ثواني'}</button>`;
+  if(S.ph=='end')b+=`<button class=b onclick="xF.again(1)">جولة جديدة (نكمل النقاط)</button><button class="b g" onclick="xF.again(0)">جولة جديدة (من الصفر)</button>`;
+  return`<div class=card><b>لوحة الحكم</b><div class=xctl>${b}${S.mode=='quiz'?`<button class="b g" onclick="xF.bell()" ${S.ph=='q'?'disabled':''}>🔔 وضع الجرس: ${S.bell?'مفعّل':'متوقف'}</button>${S.bell?'':`<button class="b g" onclick="xF.tl()" ${S.ph=='q'?'disabled':''}>⏱ وقت السؤال: ${S.tl?'10 ثواني':'بدون'}</button>`}`:''}${S.ph!='end'&&S.ph!='lobby'?'<button class="b g" onclick="xF.endAll(this)">🏁 إنهاء الجولة</button>':''}</div><p class=mut style="margin:8px 0 0">${S.bell?'الجرس: أول من يضغط عنده 5 ثواني يجاوب بصوته، وبعدها تختار صح أو غلط. الغلط ينقل الدور للي بعده في الطابور.':'الإجابات تنصحح تلقائياً، وتقدر تقلب أي إجابة في شاشة النتيجة.'+(S.tl?' كل سؤال له 10 ثواني.':'')} النقاط: الصح 10، وأسرع ثلاثة +3 / +2 / +1.</p></div>`};
+ const rkOv=()=>{const r=rank(),A=S.A||{},B=S.base||{},nT=total(),prev=players().sort((a,b)=>((B[b.p]!=null?B[b.p]:b.sc||0)-(B[a.p]!=null?B[a.p]:a.sc||0))||(a.j||0)-(b.j||0)),pr={};prev.forEach((x,i)=>pr[x.p]=i);
+  const k=S.qi+':'+S.revAt,an=k!==lastRk;lastRk=k;const man=S.hold||S.rauto===false,el=Math.min(5,Math.max(0,(SNOW()-S.revAt)/1000)),a0=qAns();
+  return`<div class="xrk${an?'':' noan'}" role=dialog aria-label="الترتيب"><div class="card xrkc"><div class=xrkh><span class=xrkt>🏆 الترتيب</span><span class=mut>بعد السؤال ${S.qi+1}${nT<Infinity?' من '+nT:''}</span></div>${a0?`<div class=xrka>الإجابة: <b>${esc(a0[0])}</b></div>`:''}<div class=xrkl>${r.map((x,i)=>{const a=A[x.p],d=(pr[x.p]!=null?pr[x.p]:i)-i;return`<div class="xrkr${i==0?' top':''}" style="--i:${i}"><b class=xrkn>${medal(i)}</b><span class=xrkp>${esc(x.n)}</span>${d>0?`<span class="xrkm up">▲ ${d}</span>`:d<0?`<span class="xrkm dn">▼ ${-d}</span>`:''}${a&&a.pts?`<span class=xrkg>+${a.pts}</span>`:''}<b class=xrks>${x.sc||0}</b></div>`}).join('')}</div><div class=xrkf>${man?'⏸ بانتظار الحكم':`يختفي بعد <b class=xcd data-cd=rev>5</b> ثواني`}</div>${man?'':`<div class=xrkbar><i style="animation-delay:-${el.toFixed(2)}s"></i></div>`}</div></div>`};
+ function draw(){if(!S)return app.innerHTML='<div class=card>جارٍ الاتصال…</div>';
+  if(isP)return drawP();
+  if(!isRef){window._qr=null;window.qrSync&&qrSync();app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xdsp"><div class="card xst xstD">${stage(false)}</div></div>${S.ph=='rev'?rkOv():''}`;window._hlR=draw;return}
+  window._qr=isRef?qrCard:null;window.qrSync&&qrSync();
+  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xgrid"><div><div class="card xst"><div class=xnm>${esc(S.name)}</div>${stage(isRef)}</div>${isRef?refCtl():''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(null,isRef)}</div></div>${isRef?xhCard():''}`;window._hlR=draw}
+ function xhCard(){const H=(S.H||[]).slice().reverse();if(!H.length)return'';const op=window._hlo||(window._hlo={});
+  return `<div class="card wd hlc"><div class=hlhd><b>📜 سجل الأسئلة</b><span class=mut>${H.length} سؤال · الوقت من لحظة ظهور السؤال</span></div>${H.map((h,ix)=>{const k='x'+h.k,o=op[k]!=null?op[k]:ix==0,nOk=h.A.filter(a=>a.ok).length;
+   return `<div class=hle><div class=hlh data-hk="${k}"><span class="l hll">${h.qi+1}</span><div style="flex:1;min-width:0"><div class=hlq>${h.q?esc(h.q):'سؤال من الحكم بصوته'}</div><div class=mut>${h.a?'الإجابة: <b>'+esc(h.a)+'</b> · ':''}${nOk} من ${h.A.length} صح</div></div><span class="mut hla">${o?'إخفاء':'التفاصيل'}</span></div>${o?`<div class=hlb>${h.A.length?h.A.map((a,i)=>`<div class="hlr ${a.ok?'ok':'no'}"><b class=hln>${i+1}</b>${a.ok?'✅':a.sur?'🏳':'❌'} <b>${esc(a.n)}</b> ${h.bell?(a.ok?'جاوب صح':'جاوب غلط'):a.sur?'استسلم':'«'+esc(a.t)+'»'}${a.pts?` <span class=hlp>+${a.pts}</span>`:''}${a.dt!=null?` <span class="mut hls">بعد ${(a.dt/1000).toFixed(1)} ث</span>`:''}</div>`).join(''):'<div class=mut>ما أحد جاوب</div>'}</div>`:''}</div>`}).join('')}</div>`}
+ /* ---- جوال المتسابق ---- */
+ let me=null,inbox=null;try{me=JSON.parse(localStorage.getItem('lh_xp_'+code)||'null')}catch(e){}
+ const IN=()=>db.doc('xin/'+code+'/'+me.p);
+ const put=o=>{inbox=Object.assign({},inbox||{n:me.n,ts:SNOW()},o);IN().set(inbox)};
+ function joinForm(){app.innerHTML=`<a href="#"><button class="b g">← القائمة</button></a><div class=card style="text-align:center"><div class=big>👋</div><div class=q>${S?esc(S.name):'الجولة'}</div><div class=mut>اكتب اسمك أو اسم فريقك</div><input id=xjn maxlength=30 placeholder="الاسم" autocomplete=off><button class=b id=xjb style="width:100%">دخول</button></div>`;
+  const go=()=>{const n=$('#xjn').value.trim();if(!n)return;me={p:Math.random().toString(36).slice(2,10),n};try{localStorage.setItem('lh_xp_'+code,JSON.stringify(me))}catch(e){}inbox=null;put({n,ts:SNOW()});draw()};$('#xjb').onclick=go;$('#xjn').onkeydown=e=>{if(e.key=='Enter')go()}}
+ let draft='',surC=null;
+ function fxShow(ok,t1,t2){const d=document.createElement('div');d.className='fx '+(ok?'ok':'no');d.innerHTML=`<div class=e>${ok?'🎉':'❌'}</div><div class=t>${t1}</div>${t2?`<div class=t>${t2}</div>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+ function drawP(){if(!me)return joinForm();const P=S.P[me.p];window._qr=null;window.qrSync&&qrSync();
+  if((S.kick||{})[me.p])return app.innerHTML=`<a href="#"><button class="b g">← القائمة</button></a><div class=card style="text-align:center"><div class=q>انحذفت من الجولة</div><button class="b g" onclick="localStorage.removeItem('lh_xp_${code}');location.reload()">دخول باسم جديد</button></div>`;
+  const r=rank(),ri=r.findIndex(x=>x.p===me.p),A=(S.A||{})[me.p],ps=players();let body='';
+  if(S.ph=='rev'&&lastFx!==S.qi+':'+S.revAt){lastFx=S.qi+':'+S.revAt;fxShow(!!(A&&A.ok),A?(A.ok?'إجابة صحيحة!':A.sur?'استسلمت':'إجابة خاطئة'):'ما جاوبت',A&&A.ok?'+'+(A.pts||0)+' نقطة':'')}
+  if(!P)body=`<div class=card><div class=big>⏳</div><div class=q>جاري التسجيل…</div></div>`;
+  else if(showLb&&S.ph!='end')body=`<div class=card><h2>🏆 الترتيب</h2>${lb(me.p,false)}<button class="b g" id=xlb style="width:100%;margin-top:10px">↩ رجوع</button></div>`;
+  else if(S.ph=='lobby')body=`<div class=card><div class=big>✅</div><div class=q>دخلت! انتظر الحكم يبدأ</div><div class=mut>${ps.length} متسابق</div></div>`;
+  else if(S.ph=='ready'){const rd=S.rdy[me.p];body=`<div class=card><div class=mut>السؤال ${S.qi+1}${total()<Infinity?' من '+total():''}</div><div class=q>${rd?'✅ بانتظار الباقين…':'جاهز؟'}</div>${rd?`<div class=mut>${ps.filter(x=>S.rdy[x.p]).length}/${ps.length} جاهزين</div>`:`<button class=b id=xry style="width:100%;background:#35A875;color:#fff;font-size:30px;padding:20px">✅ موافق</button>`}</div><button class="b g" id=xlb style="width:100%;margin-top:12px">📋 عرض الترتيب</button>`}
+  else if(S.ph=='q'){body=`<div class="card pq"><div class=q>${esc(qText())}</div></div>`;
+   if(!S.bell){const sent=A||(inbox&&inbox.a&&inbox.a.k===qkey());const tlx=S.tl?`<div class="big xcd xtl" data-cd=tl>${Math.max(0,Math.ceil((S.qAt+S.tl*1000-SNOW())/1000))}</div>`:'';body+=tlx+(sent?`<div class=card><div class=q>📨 تم الإرسال</div><div class=mut>بانتظار الباقين · ${Object.keys(S.A||{}).length}/${ps.length}</div></div>`:`<div class=card><input id=xai autocomplete=off placeholder="اكتب الإجابة"><button class=b id=xas style="width:100%;font-size:26px;padding:20px">إرسال ✅</button><button class="b ${surC===qkey()?'r':'g'}" id=xsu style="width:100%;margin-top:10px">${surC===qkey()?'متأكد؟ اضغط مرة ثانية':'🏳 نستسلم'}</button></div>`)}
+   else{const b=S.bz||{},qi=(b.q||[]).indexOf(me.p);
+    if(b.cur===me.p){if(!b.ack&&ackK!==b.at){ackK=b.at;put({k:b.at})}body+=`<div class=card><div class=q>🎤 دورك! جاوب بصوتك</div><div class="big xcd" data-cd=bz style="color:var(--g1)">5</div>${b.judge?'<div class=mut>الحكم يقرر…</div>':''}</div>`}
+    else if(qi>=0)body+=`<div class=card><div class=q>⏳ أنت في الطابور</div><div class=mut>ترتيبك: ${qi+1}${b.cur?' · '+esc(nmOf(b.cur))+' يجاوب الحين':''}</div></div>`;
+    else{const lk=lock===qkey()+':'+S.v;body+=`${b.cur?`<div class=mut style="margin-bottom:6px">${esc(nmOf(b.cur))} يجاوب الحين · اضغط تدخل الطابور</div>`:''}<button class=buz id=xbz style="background:var(--g1);height:${b.cur?'26vh':'40vh'};opacity:${lk?.5:1}" ${lk?'disabled':''}>${lk?'⏳':'🔔 اضغط!'}</button>`}}}
+  else if(S.ph=='rev')body=`<div class="card ${A&&A.ok?'xok':'xno'}"><div class=q>${A?(A.ok?'✅ صح · +'+(A.pts||0):A.sur?'🏳 استسلمت':'❌ غلط'):'— ما جاوبت'}</div>${qAns()?`<div class=mut>الإجابة: ${esc(qAns()[0])}</div>`:''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(me.p,false)}<div class=mut style="margin-top:8px">${S.hold||S.rauto===false?'⏸ بانتظار الحكم':'التالي بعد <b class=xcd data-cd=rev>5</b>'}</div></div>`;
+  else if(S.ph=='end')body=`<div class=card><div class=big>🏆</div><div class=q>انتهت الجولة · ترتيبك ${ri+1} من ${r.length}</div>${lb(me.p,false)}</div>`;
+  app.innerHTML=`<a href="#"><button class="b g">← القائمة</button></a><div style="text-align:center"><div class=pill style="background:var(--g1);display:inline-block;margin-top:6px">${esc(me.n)} · ${P?P.sc||0:0} نقطة${ri>=0?' · #'+(ri+1):''}</div><br><br>${body}<div class=mut style="margin-top:18px;font-size:13px">${esc(S.name)}</div></div>`;
+  const ai=$('#xai');if(ai){ai.value=draft;ai.oninput=()=>{draft=ai.value};const send=()=>{const t=ai.value.trim();if(!t)return;draft='';put({a:{k:qkey(),t,at:SNOW()}});drawP()};ai.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();send()}};$('#xas').onclick=send;ai.focus()}
+  const su=$('#xsu');if(su)su.onclick=()=>{if(surC!==qkey()){surC=qkey();drawP();return}surC=null;draft='';put({a:{k:qkey(),sur:1,at:SNOW()}});drawP()};
+  const ry=$('#xry');if(ry)ry.onclick=()=>{ry.disabled=true;put({r:S.rk})};
+  const bz=$('#xbz');if(bz)bz.onclick=()=>{lock=qkey()+':'+S.v;put({b:{k:qkey(),at:SNOW(),n:((inbox&&inbox.b&&inbox.b.n)||0)+1}});drawP()};
+  const xl=$('#xlb');if(xl)xl.onclick=()=>{showLb=!showLb;drawP()}}
+ if(isP&&me){try{const x=await IN().get();inbox=x.exists?x.data():null}catch(e){}if(!inbox||inbox.n!==me.n)put({n:me.n,ts:SNOW()})}
+ sub(gr,s=>{if(!s){app.innerHTML=`<a href="#"><button class="b g">← القائمة</button></a><div class=card>الجولة ${esc(code)} غير موجودة.</div>`;return}const ph0=S&&S.ph;S=s;if(S.ph!=ph0&&S.ph!='ready')showLb=false;if(document.activeElement&&document.activeElement.id=='xai'&&S.ph=='q'&&ph0=='q'&&isP)return;draw();proc()});
+ if(isRef){try{localStorage.setItem('lh_xlast',code)}catch(e){}unsub.push(db.col('xin/'+code).on(o=>{I=o||{};proc()}))}
+ const tk=setInterval(()=>{if(!location.hash.startsWith('#x-'+code+'-'+role)){clearInterval(tk);return}if(!S)return;const now=SNOW();
+  document.querySelectorAll('.xcd').forEach(e=>{const k=e.dataset.cd;if(k=='rev')e.textContent=Math.max(0,Math.ceil((S.revAt+5000-now)/1000));if(k=='tl'&&S.tl){const l=Math.max(0,Math.ceil((S.qAt+S.tl*1000-now)/1000));e.textContent=l;e.classList.toggle('lo',l<=3);if(!l&&isP){const b=$('#xas'),i=$('#xai'),u=$('#xsu');if(b){b.disabled=true;b.textContent='⏱ انتهى الوقت'}if(i)i.disabled=true;if(u)u.disabled=true}}if(k=='bz'&&S.bz)e.textContent=S.bz.ack?Math.max(0,Math.ceil((S.bz.at+5000-now)/1000)):5});
+  if(!isRef)return;
+  if(S.ph=='rev'&&!S.hold&&S.rauto!==false&&now>=S.revAt+5000){next();save()}
+  else if(S.ph=='q'&&!S.bell&&S.tl&&now>=S.qAt+S.tl*1000+600){toRev();save()}
+  else if(S.ph=='q'&&S.bell&&S.bz&&S.bz.cur&&!S.bz.judge&&now-S.bz.at>=(S.bz.ack?5000:7500)){S.bz.judge=true;save()}},250);
+}
+
+

@@ -1,0 +1,16 @@
+(function(){
+/* ===== المزامنة بين الأجهزة عبر Firebase Realtime Database ===== */
+window.SNOW=()=>Date.now()+(window._sto||0);
+const C=window.FIREBASE_CONFIG,ok=window.firebase&&C&&C.databaseURL&&!/PASTE/.test(C.databaseURL+(C.apiKey||''));
+if(!ok){window.claude={use:async()=>{throw new Error('firebase not configured')}};return}
+firebase.initializeApp(C);const fdb=firebase.database(),R=p=>fdb.ref('lh/'+p);try{fdb.ref('.info/serverTimeOffset').on('value',x=>{window._sto=+x.val()||0})}catch(e){}
+const dec=v=>{if(v==null)return null;try{return JSON.parse(v)}catch(e){return null}};
+const ref=p=>({
+ get:async()=>{const s=await R(p).once('value'),d=dec(s.val());return{exists:d!==null,data:()=>d}},
+ set:async v=>{await (v==null?R(p).remove():R(p).set(JSON.stringify(v)))},
+ inc:async(n)=>{await R(p).transaction(v=>JSON.stringify((+dec(v)||0)+(n||1)))},
+ onSnapshot(f){let last;const h=s=>{const raw=s.val();if(raw===last)return;last=raw;const d=dec(raw);f({exists:d!==null,data:()=>d})};R(p).on('value',h);return()=>R(p).off('value',h)}});
+const col=p=>({on(f){const h=s=>{const v=s.val()||{},o={};Object.keys(v).forEach(k=>{try{o[k]=typeof v[k]=='string'?JSON.parse(v[k]):v[k]}catch(e){}});f(o)};R(p).on('value',h);return()=>R(p).off('value',h)}});
+let authP=Promise.resolve();try{if(firebase.auth){const au=firebase.auth();authP=new Promise(res=>{const t=setTimeout(res,6000);au.onAuthStateChanged(u=>{if(u){window._auid=u.uid;clearTimeout(t);res()}else au.signInAnonymously().catch(e=>{window._autherr=e&&e.code||'err';clearTimeout(t);res()})})})}}catch(e){}
+window.claude={use:async()=>{await authP;return{doc:ref,col}}}})();
+;addEventListener('error',function(e){var a=document.getElementById('app');if(a&&a.textContent.trim()=='…')a.innerHTML='<div class=card style=direction:ltr>Error: '+e.message+' (line '+e.lineno+')</div>'});setTimeout(function(){var a=document.getElementById('app');if(a&&a.textContent.trim()=='…')a.innerHTML='<div class=card>الصفحة ما تحمّلت. حدّث الصفحة (Ctrl+Shift+R)</div>'},4000)
