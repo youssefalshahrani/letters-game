@@ -805,6 +805,35 @@ a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-it
 [data-sk=aurora] .hg3.mo>.mt3:first-child{border-color:var(--bd);box-shadow:var(--sh)}
 [data-sk=tiles] .hg3.mo>.mt3:first-child{background:#F8ECD1;box-shadow:inset 0 -6px 0 #E2CFA6,0 8px 18px rgba(20,10,0,.3)}
 [data-sk=tiles] .hg3.mo>.mt3:first-child .mtile{color:var(--c);-webkit-text-fill-color:currentColor}[data-sk=tiles] .hg3.mo>.mt3:first-child h2{color:#2B1D0E;-webkit-text-fill-color:#2B1D0E}[data-sk=tiles] .hg3.mo>.mt3:first-child .mut{color:#6E5530}
+
+/* ===== التحدي الفردي: إرسال كبير وتحته تخطي ===== */
+.sqbt{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.sqbt #sas{width:100%;font-size:24px;font-weight:800;padding:18px}
+.sqbt #ssk{width:100%;font-size:15px;padding:10px}
+
+/* ===== الرئيسية على الجوال: صفوف مرتبة صغيرة لكل الثيمات ===== */
+@media(max-width:759px){
+ body[data-pg=""] .hero3{padding-top:54px!important}
+ body[data-pg=""] .hero3 h1{font-size:clamp(34px,10vw,48px)!important}
+ [data-sk=brutal] .hero3 h1::after{display:none}
+ body[data-pg=""] .hg3{display:flex!important;flex-direction:column!important;gap:10px!important;max-width:100%!important;margin-top:16px!important}
+ body[data-pg=""] .hg3>.mt3{flex:none!important;width:100%!important;min-height:0!important;aspect-ratio:auto!important;display:grid!important;grid-template-columns:auto 1fr!important;grid-template-rows:auto auto!important;column-gap:14px!important;row-gap:2px!important;align-items:center!important;align-content:center!important;justify-items:start!important;text-align:start!important;padding:12px 14px!important;border-radius:16px!important;margin:0!important}
+ body[data-pg=""] .hg3>.mt3 .mtile{grid-row:1 / span 2!important;width:46px!important;height:46px!important;font-size:22px!important;border-radius:13px!important;margin:0!important}
+ body[data-pg=""] .hg3>.mt3 h2{font-size:18px!important;margin:0!important;align-self:end!important}
+ body[data-pg=""] .hg3>.mt3 .mut{display:block!important;font-size:13px!important;align-self:start!important}
+ body[data-pg=""] .hg3>.mt3::after{display:none!important}
+ [data-sk=brutal] body[data-pg=""] .hg3>.mt3{box-shadow:4px 4px 0 var(--bd)!important}
+ [data-sk=brutal] body[data-pg=""] .hg3>.mt3 .mtile{box-shadow:2px 2px 0 #111!important}
+ [data-sk=brutal] body[data-pg=""] .hg3.mo>.mt3 .mtile,[data-sk=brutal] body[data-pg=""] .hg3>.mt3:nth-child(n+3) .mtile{width:46px!important;height:46px!important}
+ [data-sk=tiles] body[data-pg=""] .hg3{padding:12px 12px 18px!important;border-radius:18px!important}
+ [data-sk=tiles] body[data-pg=""] .hg3>.mt3 .mtile{font-size:30px!important;width:40px!important}
+ [data-sk=hive] body[data-pg=""] .hg3>.mt3 .mtile{width:42px!important;height:48px!important;border-radius:0!important}
+ .tlw{gap:12px!important;margin-top:46px!important}.tlw>span{gap:5px!important}
+ .tlw i{width:36px!important;height:42px!important;font-size:24px!important;border-radius:9px!important;box-shadow:inset 0 -4px 0 #E2CFA6,0 4px 8px rgba(60,35,10,.35)!important}
+ .tlw i b{font-size:8px!important}
+ body[data-pg=""] .hacts{gap:8px}
+ [data-sk=rakaya] body::before{top:-330px;height:440px;left:-40%;right:-40%}
+}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -3675,7 +3704,7 @@ async function game(code,role,t){document.body.dataset.role=role||'';
 /* ===== تحدي الأسئلة + الجرس ===== */
 const XB=[3,2,1],XPTS=i=>10+(XB[i]||0);
 /* ===== تحدي الأسئلة: لعب فردي + ترتيب الموقع ===== */
-const SOLO_N=10,SOLO_T=20;
+const SOLO_N=10,SOLO_T=10;
 const soloPid=()=>ME?ME.id:'g_'+DEVK;
 const soloBetter=(a,b)=>!b||a.c>b.c||(a.c==b.c&&a.t<b.t);
 const soloSort=E=>Object.entries(E||{}).map(([id,v])=>Object.assign({id},v)).filter(v=>v&&typeof v.c=='number'&&typeof v.t=='number').sort((a,b)=>b.c-a.c||a.t-b.t);
@@ -3690,7 +3719,7 @@ function soloPage(){let E=null,st='home',qs=[],qi=0,res=[],t0=0,tick=null,fb=nul
  function draw(){if(st=='home'){app.innerHTML=hd+`<div class="card xset"><h2>تحدي فردي</h2><p class=mut style="line-height:1.9;margin:0 0 12px">${SOLO_N} أسئلة، وكل سؤال عندك ${SOLO_T} ثانية. ترتيبك بين كل اللي لعبوا لوحدهم: الأكثر إجابات صح، وإذا تعادلتوا الأسرع. تنحفظ أفضل نتيجة لك بس.</p>${ME?`<div class=mut style="margin-bottom:10px">تلعب باسم <b>${esc(ME.n)}</b></div>`:`اسمك في الترتيب<input id=son maxlength=24 value="${esc(nmv)}" placeholder="اكتب اسمك">`}<button class=b id=sgo style="width:100%;font-size:20px;padding:16px">▶ ابدأ</button></div>`+(E?soloBoard(E):'<div class=card>جاري تحميل الترتيب…</div>');
    $('#sgo').onclick=async()=>{if(!ME){nmv=($('#son').value||'').trim();if(!nmv){$('#son').focus();return}try{localStorage.setItem('lh_solon',nmv)}catch(e){}}$('#sgo').disabled=true;$('#sgo').textContent='جاري التجهيز…';GQ=null;qs=await xPickQs(SOLO_N);if(!qs.length){alert('ما لقيت أسئلة');return draw()}qi=0;res=[];next()};return}
   if(st=='q'){const q=qs[qi],left=Math.max(0,SOLO_T-(SNOW()-t0)/1000);
-   app.innerHTML=hd+`<div class="card xset sq1"><div class=sqh><span class=mut>سؤال ${qi+1} من ${qs.length}</span><span class="sqt${left<=5?' lo':''}" id=sqt>${Math.ceil(left)}</span></div><div class=sqbar><i style="width:${qi/qs.length*100}%"></i></div><div class=q style="font-size:22px;line-height:1.7;margin:14px 0">${esc(qWithL(q.q,q.l))}</div>${fb?`<div class="sfb ${fb.ok?'ok':'no'}">${fb.ok?'✅ صح!':fb.to?'⏰ خلص الوقت':fb.sk?'⏭ تخطيت':'❌ غلط'}<div>الإجابة: <b>${esc(q.a.join('، '))}</b></div></div>`:`<input id=sai autocomplete=off placeholder="اكتب الإجابة"><div class=row style="flex-wrap:nowrap;gap:8px;margin-top:6px"><button class=b id=sas style="flex:2;font-size:20px;padding:14px">إرسال</button><button class="b g" id=ssk style="flex:1">تخطي</button></div>`}</div>`;
+   app.innerHTML=hd+`<div class="card xset sq1"><div class=sqh><span class=mut>سؤال ${qi+1} من ${qs.length}</span><span class="sqt${left<=5?' lo':''}" id=sqt>${Math.ceil(left)}</span></div><div class=sqbar><i style="width:${qi/qs.length*100}%"></i></div><div class=q style="font-size:22px;line-height:1.7;margin:14px 0">${esc(qWithL(q.q,q.l))}</div>${fb?`<div class="sfb ${fb.ok?'ok':'no'}">${fb.ok?'✅ صح!':fb.to?'⏰ خلص الوقت':fb.sk?'⏭ تخطيت':'❌ غلط'}<div>الإجابة: <b>${esc(q.a.join('، '))}</b></div></div>`:`<input id=sai autocomplete=off placeholder="اكتب الإجابة"><div class=sqbt><button class=b id=sas>إرسال</button><button class="b g" id=ssk>تخطي</button></div>`}</div>`;
    if(!fb){const i=$('#sai');i.focus();const sb=()=>answer(i.value,0);$('#sas').onclick=sb;i.onkeydown=e=>{if(e.key=='Enter')sb()};$('#ssk').onclick=()=>answer('',1)}return}
   if(st=='end'){const c=res.filter(r=>r.ok).length,t=res.reduce((a,r)=>a+r.dt,0),old=saved&&saved.old;
    app.innerHTML=hd+`<div class="card xset" style="text-align:center"><div style="font-size:60px;line-height:1">${c>=8?'🏆':c>=5?'👏':'💪'}</div><h2 style="justify-content:center;margin:10px 0 4px">${c} من ${qs.length} صح</h2><div class=mut style="font-size:17px">الوقت: <b>${fmtT(t)}</b></div><div style="margin:12px 0;font-size:16px">${saved==null?'جاري الحفظ…':saved.err?'⚠️ ما قدرنا نحفظ النتيجة، تأكد من النت':saved.best?'🎉 هذي أفضل نتيجة لك وانحفظت في الترتيب':'أفضل نتيجة لك للحين: '+old.c+'/'+SOLO_N+' بـ '+fmtT(old.t)}</div><div class=pcol><button class=b id=sag>🔁 العب مرة ثانية</button><a href="#x" class="b g">رجوع</a></div></div>`+(E?soloBoard(E,1):'')+`<div class="card hlc"><div class=hlhd><b>📜 أسئلتك</b></div>${res.map((r,i)=>`<div class="hlr ${r.ok?'ok':'no'}"><b class=hln>${i+1}</b>${r.ok?'✅':'❌'} <span style="flex:1;min-width:0">${esc(qStrip(qs[i].q))} · <b>${esc(qs[i].a[0])}</b>${r.x&&!r.ok?` <span class=mut>(كتبت «${esc(r.x)}»)</span>`:''}</span><span class="mut hls">${fmtT(r.dt)}</span></div>`).join('')}</div>`;
