@@ -487,6 +487,25 @@ a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-it
 [data-sk=tiles] .stp{background:#F8ECD1;color:#2B1D0E}
 [data-sk=tiles] .mt3:hover,[data-sk=tiles] .mi:hover{transform:translateY(-5px) rotate(-1deg)}
 [data-sk=tiles] .mtile{border-radius:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+
+/* --- ركايا (داكن دايمًا) --- */
+.skg .k-rakaya{background:#001619;box-shadow:inset 0 -9px 10px rgba(160,190,192,.75);border-radius:7px}
+:root[data-sk=rakaya],:root[data-sk=rakaya][data-theme]{--bg:#001619;--card:rgba(255,255,255,.1);--tx:#F2F5F5;--mut:#B8C9CA;--bd:rgba(255,255,255,.14);--ln:rgba(255,255,255,.18);--ac:#fff;--acx:#033A40;--sh:0 22px 50px -24px rgba(0,0,0,.7);--b2:transparent;--b3:transparent;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-sk=rakaya]:not([data-theme=light]){--bg:#001619;--card:rgba(255,255,255,.1);--tx:#F2F5F5;--mut:#B8C9CA;--bd:rgba(255,255,255,.14);--ln:rgba(255,255,255,.18);--ac:#fff;--acx:#033A40}}
+[data-sk=rakaya] body::before{inset:auto -10% auto -10%;top:-560px;height:760px;border-radius:50%;background:none;box-shadow:0 60px 90px -20px rgba(160,190,192,.45);filter:none;animation:none}
+[data-sk=rakaya] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 130%,transparent 0 419px,rgba(255,255,255,.06) 420px 421px,transparent 422px 599px,rgba(255,255,255,.05) 600px 601px,transparent 602px),linear-gradient(180deg,transparent 45%,rgba(0,55,61,.85))}
+[data-sk=rakaya] .card{background:var(--card);border:1px solid var(--bd);border-radius:24px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+[data-sk=rakaya] .b{border-radius:14px}
+[data-sk=rakaya] .b.g{background:rgba(255,255,255,.08);border:1px solid var(--bd);color:var(--tx);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+[data-sk=rakaya] input,[data-sk=rakaya] select,[data-sk=rakaya] textarea{background:rgba(255,255,255,.06);border-color:var(--ln)}
+[data-sk=rakaya] #th{background:#fff;color:#033A40;border:0;border-radius:14px}
+[data-sk=rakaya] #qs,[data-sk=rakaya] #nb{background:rgba(255,255,255,.1);border:1px solid var(--bd);border-radius:14px}
+[data-sk=rakaya] .stp{background:rgba(6,30,34,.92)}
+[data-sk=rakaya] .seg{background:rgba(255,255,255,.06)}
+[data-sk=rakaya] .mt3:hover,[data-sk=rakaya] .mi:hover{background:rgba(255,255,255,.18);transform:translateY(-4px)}
+[data-sk=rakaya] .hx[fill="#fff"]{fill:#0F3C41}
+[data-sk=rakaya] .hx[stroke="#161616"]{stroke:#001619}
+[data-sk=rakaya] g:has(>.hx) text[fill="#161616"]{fill:#F2F5F5}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -3705,7 +3724,7 @@ const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];wh
 let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;walk(document.body);placeTB()})};new MutationObserver(go).observe(document.body,{childList:true,subtree:true,characterData:true});go();
 const th=document.getElementById('th'),qs=document.getElementById('qs'),dk=()=>{const r=document.documentElement;return r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 th.innerHTML=ic('settings');th.title='الإعدادات';
-const SK=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف']];
+const SK=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف'],['rakaya','ركايا']];
 const CL=['#35A875','#3E8FD6','#D6823E','#B05FD1','#D65F7A','#C9A227','#2FB0B8','#7B8BE0','#8EB83A','#D6674A'];let sp=null;
 const spClose=()=>{if(sp){sp.remove();sp=null;th.classList.remove('on')}};
 const spDraw=()=>{let cur='';try{cur=(localStorage.getItem('lh_accent')||'').toLowerCase()}catch(e){}const d=dk();
