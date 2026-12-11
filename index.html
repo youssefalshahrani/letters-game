@@ -753,6 +753,43 @@ a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-it
 [data-sk=brutal] .hact{padding:10px 16px!important;box-shadow:3px 3px 0 var(--bd)}
 [data-sk=brutal] .mt3,[data-sk=brutal] .mt3:hover{border-color:var(--bd)}
 [data-sk=brutal] .mt3{box-shadow:5px 5px 0 var(--bd)}[data-sk=brutal] .mt3:hover{box-shadow:7px 7px 0 var(--bd)}
+
+/* ===== تحدي الأسئلة: شاشة العرض + ترتيب متحرك بعد كل سؤال ===== */
+.xdsp{margin-top:14px;width:min(1500px,94vw)!important;max-width:94vw}.xdsp+*{}body:has(.xdsp) .rtop{width:min(1500px,94vw)!important}
+.xstD{min-height:calc(100vh - 150px);justify-content:center;gap:16px;padding:40px clamp(20px,5vw,80px)}
+.xstD .xqt{font-size:clamp(34px,4.6vw,72px)!important;line-height:1.35}
+.xstD .xnm,.xstD>.mut{font-size:clamp(14px,1.3vw,20px)}
+.xstD .xans{font-size:clamp(20px,2vw,30px)}
+.xstD .xtl{font-size:clamp(60px,7vw,110px)}
+.xrk{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:xrkBg .35s ease both}
+.xrkc{width:min(720px,94vw);max-height:90vh;overflow:auto;margin:0!important;padding:26px 26px 20px;background:var(--bg)!important;animation:xrkPop .55s cubic-bezier(.2,1.3,.4,1) both}
+.xrkh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.xrkt{font-size:clamp(26px,3vw,40px);font-weight:800}
+.xrka{font-size:18px;font-weight:700;color:var(--mut);margin-bottom:14px}.xrka b{color:var(--tx)}
+.xrkl{display:flex;flex-direction:column;gap:8px}
+.xrkr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(127,127,127,.1);font-size:clamp(18px,1.8vw,24px);animation:xrkIn .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.25s + var(--i)*.09s)}
+.xrkr.top{background:color-mix(in srgb,var(--g1) 24%,transparent);box-shadow:inset 0 0 0 2px var(--g1);font-size:clamp(20px,2.1vw,28px);animation-name:xrkInTop}
+.xrkn{min-width:38px;text-align:center;font-size:1.15em}
+.xrkp{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xrkm{font-size:13px;font-weight:800;padding:3px 8px;border-radius:999px}.xrkm.up{background:rgba(53,168,117,.2);color:#2E9B67}.xrkm.dn{background:rgba(217,83,79,.18);color:#D9534F}
+.xrkg{font-size:15px;font-weight:800;color:#fff;background:var(--g1);padding:3px 10px;border-radius:999px;animation:xrkG .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.6s + var(--i)*.09s)}
+.xrks{min-width:54px;text-align:end;font-size:1.25em;font-variant-numeric:tabular-nums}
+.xrkf{text-align:center;color:var(--mut);font-weight:700;margin-top:14px}
+.xrkbar{height:6px;border-radius:99px;background:rgba(127,127,127,.18);overflow:hidden;margin-top:10px}.xrkbar i{display:block;height:100%;background:var(--g1);transform-origin:left;animation:xrkBar 5s linear both}
+.xrk.noan,.xrk.noan .xrkc,.xrk.noan .xrkr,.xrk.noan .xrkg{animation:none}
+.xrk.noan .xrkbar i{animation-name:xrkBar}
+@keyframes xrkBg{from{opacity:0}}
+@keyframes xrkPop{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@keyframes xrkIn{from{opacity:0;transform:translateX(-40px) scale(.96)}}
+@keyframes xrkInTop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes xrkG{from{opacity:0;transform:scale(0)}}
+@keyframes xrkBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.xrk,.xrkc,.xrkr,.xrkg{animation:none!important}}
+[data-sk=brutal] .xrkr{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--bd);background:var(--card)}
+[data-sk=brutal] .xrkr.top{background:#F2C14E;color:#111;box-shadow:6px 6px 0 var(--bd)}
+[data-sk=rakaya] .xrkc,[data-sk=aurora] .xrkc{background:rgba(6,30,34,.9)!important}
+[data-sk=aurora] .xrkc{background:color-mix(in srgb,var(--bg) 88%,transparent)!important}
+[data-sk=tiles] .xrkc{background:#F8ECD1!important;color:#2B1D0E}[data-sk=tiles] .xrkr{background:#FFF8E8;box-shadow:inset 0 -4px 0 #E2CFA6}[data-sk=tiles] .xrkr.top{background:#F2C14E}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -3666,7 +3703,7 @@ async function xPickQs(cnt){await loadExtQuestions();try{const bd=await db.doc('
  for(const q of all){if(qs.length>=cnt)break;if(!qs.some(x=>x.q===q.q))qs.push({q:q.q,a:q.a,l:q.l})}return qs}
 
 async function xgame(code,role){
- const gr=db.doc('xg/'+code),isRef=role=='ref',isP=role=='p';let S=null,I={},hideA=true,showLb=false,lastFx=null,ackK=null,lock=null;
+ const gr=db.doc('xg/'+code),isRef=role=='ref',isP=role=='p';let S=null,I={},hideA=true,showLb=false,lastFx=null,ackK=null,lock=null,lastRk=null;
  document.body.dataset.role=isP?'p':'';
  const link=`${BASE}#x-${code}-p`,dlink=`${BASE}#x-${code}-display`;
  const save=()=>{S.v=(S.v||0)+1;return gr.set(S)};
@@ -3709,6 +3746,7 @@ async function xgame(code,role){
   ok:v=>{const b=S.bz;if(!b||!b.cur||S.ph!='q')return;const p=b.cur;if(v){const pts=XPTS(b.att);S.A[p]={ok:true,at:b.at,pts};S.P[p].sc=(S.base[p]!=null?S.base[p]:S.P[p].sc||0)+pts;b.cur=null;b.q=[];toRev()}else{S.A[p]={ok:false,pts:0};b.att++;nextBz()}save()},
   skip:()=>{if(S.ph=='q'){toRev();save()}},
   hold:()=>{S.hold=!S.hold;if(!S.hold)S.revAt=SNOW();save()},
+  rauto:()=>{S.rauto=S.rauto===false;S.hold=false;if(S.ph=='rev')S.revAt=SNOW();save()},
   nxt:()=>{if(S.ph=='rev'){next();save()}},
   flip:p=>{if(S.ph!='rev'||S.bell||!S.A[p])return;S.A[p].ok=!S.A[p].ok;if(S.A[p].ok)S.A[p].sur=false;scoreTyped();hsnap();S.hold=true;save()},
   adj:(p,d)=>{if(!S.P[p])return;S.P[p].sc=(S.P[p].sc||0)+d;if(S.base&&S.base[p]!=null)S.base[p]+=d;save()},
@@ -3727,20 +3765,25 @@ async function xgame(code,role){
   if(S.ph=='ready')return`<div class=mut>${qn}</div><div class=q>هل أنتم جاهزين؟</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class="pill" style="background:${S.rdy[x.p]?'var(--g1)':'#667'}">${S.rdy[x.p]?'✅':'⏳'} ${esc(x.n)}</span>`).join('')}</div><div class=mut>${ps.filter(x=>S.rdy[x.p]).length}/${ps.length} جاهزين</div>`;
   if(S.ph=='q'){let h=`<div class=mut>${qn}${S.bell?' · 🔔 وضع الجرس':''}</div><div class="q xqt">${esc(qText())}</div>`;
    if(ref&&qAns())h+=`<div class=xans>${hideA?'••••':esc(qAns().join('، '))} <button class="b g sm" onclick="xF.hideA()">${hideA?'👁 إظهار':'🙈 إخفاء'}</button></div>`;
-   if(!S.bell){const n=Object.keys(S.A||{}).length;if(S.tl)h+=`<div class="big xcd xtl" data-cd=tl>${S.tl}</div>`;h+=`<div class=q style="font-size:22px">${n}/${ps.length} جاوبوا</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class=pill style="background:${S.A[x.p]?'var(--g1)':'#667'}">${S.A[x.p]?'✓':'…'} ${esc(x.n)}</span>`).join('')}</div>`;if(ref)h+=`<div class=xlb style="margin-top:10px">${ps.filter(x=>S.A[x.p]).map(x=>{const a=S.A[x.p];return`<div class="xrow ${a.ok?'ok':'no'}"><b class=xk>${a.ok?'✅':a.sur?'🏳':'❌'}</b><span class=xn>${esc(x.n)} <span class=mut>${a.sur?'استسلم':'«'+esc(a.t)+'»'}</span></span></div>`}).join('')}</div>`}
+   if(!S.bell){const n=Object.keys(S.A||{}).length;if(S.tl)h+=`<div class="big xcd xtl" data-cd=tl>${S.tl}</div>`;if(ref)h+=`<div class=q style="font-size:22px">${n}/${ps.length} جاوبوا</div><div class=pkg style="justify-content:center">${ps.map(x=>`<span class=pill style="background:${S.A[x.p]?'var(--g1)':'#667'}">${S.A[x.p]?'✓':'…'} ${esc(x.n)}</span>`).join('')}</div>`;if(ref)h+=`<div class=xlb style="margin-top:10px">${ps.filter(x=>S.A[x.p]).map(x=>{const a=S.A[x.p];return`<div class="xrow ${a.ok?'ok':'no'}"><b class=xk>${a.ok?'✅':a.sur?'🏳':'❌'}</b><span class=xn>${esc(x.n)} <span class=mut>${a.sur?'استسلم':'«'+esc(a.t)+'»'}</span></span></div>`}).join('')}</div>`}
    else{const b=S.bz||{};if(b.cur){h+=`<div class="xbz"><div class=q>🔔 ${esc(nmOf(b.cur))} يجاوب</div><div class="big xcd" data-cd=bz>5</div>${b.q.length?`<div class=mut>بالطابور: ${b.q.map(p=>esc(nmOf(p))).join('، ')}</div>`:''}</div>`;if(ref)h+=`<div class=xjg>${b.judge?'<div class=q style="font-size:20px">جاوب صح؟</div>':''}<div class=rpj><button class=b onclick="xF.ok(1)">✅ صح لـ ${esc(nmOf(b.cur))}</button><button class="b r" onclick="xF.ok(0)">❌ غلط</button></div></div>`}else h+=`<div class=q style="font-size:24px">🔔 اضغطوا الجرس!</div>`}
    return h}
-  if(S.ph=='rev'){const a=qAns();return`<div class=mut>${qn}</div><div class="q xqt">${esc(qText())}</div>${a?`<div class=xans>الإجابة: <b>${esc(a[0])}</b></div>`:''}${resTable(ref)}<div class=mut style="margin-top:10px">${S.hold?'⏸ الانتقال موقوف':`${S.qi+1>=nT?'النتيجة النهائية':'السؤال الجاي'} بعد <b class=xcd data-cd=rev>5</b>`}</div>`}
+  if(S.ph=='rev'){const a=qAns();return`<div class=mut>${qn}</div><div class="q xqt">${esc(qText())}</div>${a?`<div class=xans>الإجابة: <b>${esc(a[0])}</b></div>`:''}${ref?resTable(ref):''}<div class=mut style="margin-top:10px">${S.hold||S.rauto===false?'⏸ بانتظار الحكم':`${S.qi+1>=nT?'النتيجة النهائية':'السؤال الجاي'} بعد <b class=xcd data-cd=rev>5</b>`}</div>`}
   if(S.ph=='end')return`<div class=big>🏆</div><div class=q>النتيجة النهائية</div>${lb(null,false)}`;return''};
  const refCtl=()=>{const ps=players();let b='';
   if(S.ph=='lobby')b+=`<button class=b onclick="xF.start()" ${ps.length?'':'disabled'}>▶ ابدأ الجولة (${ps.length})</button>`;
   if(S.ph=='ready')b+=`<button class=b onclick="xF.go()">▶ ابدأ السؤال الآن</button>`;
   if(S.ph=='q')b+=S.bell?`<button class="b g" onclick="xF.skip()">تخطي السؤال (بدون نقاط)</button>`:`<button class="b g" onclick="xF.endQ()">⏹ إنهاء السؤال وعرض النتيجة</button>`;
-  if(S.ph=='rev')b+=`<button class="b g" onclick="xF.hold()">${S.hold?'▶ كمّل':'⏸ وقّف الانتقال'}</button><button class=b onclick="xF.nxt()">التالي الآن</button>`;
+  if(S.ph=='rev')b+=`<button class=b onclick="xF.nxt()">🏆 إخفاء الترتيب والتالي</button>${S.rauto===false?'':`<button class="b g" onclick="xF.hold()">${S.hold?'▶ كمّل العد':'⏸ وقّف العد'}</button>`}`;
+  if(S.ph!='end')b+=`<button class="b g" onclick="xF.rauto()">⏱ إخفاء الترتيب: ${S.rauto===false?'بأمر الحكم':'تلقائي بعد 5 ثواني'}</button>`;
   if(S.ph=='end')b+=`<button class=b onclick="xF.again(1)">جولة جديدة (نكمل النقاط)</button><button class="b g" onclick="xF.again(0)">جولة جديدة (من الصفر)</button>`;
   return`<div class=card><b>لوحة الحكم</b><div class=xctl>${b}${S.mode=='quiz'?`<button class="b g" onclick="xF.bell()" ${S.ph=='q'?'disabled':''}>🔔 وضع الجرس: ${S.bell?'مفعّل':'متوقف'}</button>${S.bell?'':`<button class="b g" onclick="xF.tl()" ${S.ph=='q'?'disabled':''}>⏱ وقت السؤال: ${S.tl?'10 ثواني':'بدون'}</button>`}`:''}${S.ph!='end'&&S.ph!='lobby'?'<button class="b g" onclick="xF.endAll(this)">🏁 إنهاء الجولة</button>':''}</div><p class=mut style="margin:8px 0 0">${S.bell?'الجرس: أول من يضغط عنده 5 ثواني يجاوب بصوته، وبعدها تختار صح أو غلط. الغلط ينقل الدور للي بعده في الطابور.':'الإجابات تنصحح تلقائياً، وتقدر تقلب أي إجابة في شاشة النتيجة.'+(S.tl?' كل سؤال له 10 ثواني.':'')} النقاط: الصح 10، وأسرع ثلاثة +3 / +2 / +1.</p></div>`};
+ const rkOv=()=>{const r=rank(),A=S.A||{},B=S.base||{},nT=total(),prev=players().sort((a,b)=>((B[b.p]!=null?B[b.p]:b.sc||0)-(B[a.p]!=null?B[a.p]:a.sc||0))||(a.j||0)-(b.j||0)),pr={};prev.forEach((x,i)=>pr[x.p]=i);
+  const k=S.qi+':'+S.revAt,an=k!==lastRk;lastRk=k;const man=S.hold||S.rauto===false,el=Math.min(5,Math.max(0,(SNOW()-S.revAt)/1000)),a0=qAns();
+  return`<div class="xrk${an?'':' noan'}" role=dialog aria-label="الترتيب"><div class="card xrkc"><div class=xrkh><span class=xrkt>🏆 الترتيب</span><span class=mut>بعد السؤال ${S.qi+1}${nT<Infinity?' من '+nT:''}</span></div>${a0?`<div class=xrka>الإجابة: <b>${esc(a0[0])}</b></div>`:''}<div class=xrkl>${r.map((x,i)=>{const a=A[x.p],d=(pr[x.p]!=null?pr[x.p]:i)-i;return`<div class="xrkr${i==0?' top':''}" style="--i:${i}"><b class=xrkn>${medal(i)}</b><span class=xrkp>${esc(x.n)}</span>${d>0?`<span class="xrkm up">▲ ${d}</span>`:d<0?`<span class="xrkm dn">▼ ${-d}</span>`:''}${a&&a.pts?`<span class=xrkg>+${a.pts}</span>`:''}<b class=xrks>${x.sc||0}</b></div>`}).join('')}</div><div class=xrkf>${man?'⏸ بانتظار الحكم':`يختفي بعد <b class=xcd data-cd=rev>5</b> ثواني`}</div>${man?'':`<div class=xrkbar><i style="animation-delay:-${el.toFixed(2)}s"></i></div>`}</div></div>`};
  function draw(){if(!S)return app.innerHTML='<div class=card>جارٍ الاتصال…</div>';
   if(isP)return drawP();
+  if(!isRef){window._qr=null;window.qrSync&&qrSync();app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xdsp"><div class="card xst xstD"><div class=xnm>${esc(S.name)}</div>${stage(false)}</div></div>${S.ph=='rev'?rkOv():''}`;window._hlR=draw;return}
   window._qr=isRef?qrCard:null;window.qrSync&&qrSync();
   app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xgrid"><div><div class="card xst"><div class=xnm>${esc(S.name)}</div>${stage(isRef)}</div>${isRef?refCtl():''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(null,isRef)}</div></div>${isRef?xhCard():''}`;window._hlR=draw}
  function xhCard(){const H=(S.H||[]).slice().reverse();if(!H.length)return'';const op=window._hlo||(window._hlo={});
@@ -3768,7 +3811,7 @@ async function xgame(code,role){
     if(b.cur===me.p){if(!b.ack&&ackK!==b.at){ackK=b.at;put({k:b.at})}body+=`<div class=card><div class=q>🎤 دورك! جاوب بصوتك</div><div class="big xcd" data-cd=bz style="color:var(--g1)">5</div>${b.judge?'<div class=mut>الحكم يقرر…</div>':''}</div>`}
     else if(qi>=0)body+=`<div class=card><div class=q>⏳ أنت في الطابور</div><div class=mut>ترتيبك: ${qi+1}${b.cur?' · '+esc(nmOf(b.cur))+' يجاوب الحين':''}</div></div>`;
     else{const lk=lock===qkey()+':'+S.v;body+=`${b.cur?`<div class=mut style="margin-bottom:6px">${esc(nmOf(b.cur))} يجاوب الحين · اضغط تدخل الطابور</div>`:''}<button class=buz id=xbz style="background:var(--g1);height:${b.cur?'26vh':'40vh'};opacity:${lk?.5:1}" ${lk?'disabled':''}>${lk?'⏳':'🔔 اضغط!'}</button>`}}}
-  else if(S.ph=='rev')body=`<div class="card ${A&&A.ok?'xok':'xno'}"><div class=q>${A?(A.ok?'✅ صح · +'+(A.pts||0):A.sur?'🏳 استسلمت':'❌ غلط'):'— ما جاوبت'}</div>${qAns()?`<div class=mut>الإجابة: ${esc(qAns()[0])}</div>`:''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(me.p,false)}<div class=mut style="margin-top:8px">${S.hold?'⏸ الحكم موقف الانتقال':'التالي بعد <b class=xcd data-cd=rev>5</b>'}</div></div>`;
+  else if(S.ph=='rev')body=`<div class="card ${A&&A.ok?'xok':'xno'}"><div class=q>${A?(A.ok?'✅ صح · +'+(A.pts||0):A.sur?'🏳 استسلمت':'❌ غلط'):'— ما جاوبت'}</div>${qAns()?`<div class=mut>الإجابة: ${esc(qAns()[0])}</div>`:''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(me.p,false)}<div class=mut style="margin-top:8px">${S.hold||S.rauto===false?'⏸ بانتظار الحكم':'التالي بعد <b class=xcd data-cd=rev>5</b>'}</div></div>`;
   else if(S.ph=='end')body=`<div class=card><div class=big>🏆</div><div class=q>انتهت الجولة · ترتيبك ${ri+1} من ${r.length}</div>${lb(me.p,false)}</div>`;
   app.innerHTML=`<a href="#"><button class="b g">← القائمة</button></a><div style="text-align:center"><div class=pill style="background:var(--g1);display:inline-block;margin-top:6px">${esc(me.n)} · ${P?P.sc||0:0} نقطة${ri>=0?' · #'+(ri+1):''}</div><br><br>${body}<div class=mut style="margin-top:18px;font-size:13px">${esc(S.name)}</div></div>`;
   const ai=$('#xai');if(ai){ai.value=draft;ai.oninput=()=>{draft=ai.value};const send=()=>{const t=ai.value.trim();if(!t)return;draft='';put({a:{k:qkey(),t,at:SNOW()}});drawP()};ai.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();send()}};$('#xas').onclick=send;ai.focus()}
@@ -3782,7 +3825,7 @@ async function xgame(code,role){
  const tk=setInterval(()=>{if(!location.hash.startsWith('#x-'+code+'-'+role)){clearInterval(tk);return}if(!S)return;const now=SNOW();
   document.querySelectorAll('.xcd').forEach(e=>{const k=e.dataset.cd;if(k=='rev')e.textContent=Math.max(0,Math.ceil((S.revAt+5000-now)/1000));if(k=='tl'&&S.tl){const l=Math.max(0,Math.ceil((S.qAt+S.tl*1000-now)/1000));e.textContent=l;e.classList.toggle('lo',l<=3);if(!l&&isP){const b=$('#xas'),i=$('#xai'),u=$('#xsu');if(b){b.disabled=true;b.textContent='⏱ انتهى الوقت'}if(i)i.disabled=true;if(u)u.disabled=true}}if(k=='bz'&&S.bz)e.textContent=S.bz.ack?Math.max(0,Math.ceil((S.bz.at+5000-now)/1000)):5});
   if(!isRef)return;
-  if(S.ph=='rev'&&!S.hold&&now>=S.revAt+5000){next();save()}
+  if(S.ph=='rev'&&!S.hold&&S.rauto!==false&&now>=S.revAt+5000){next();save()}
   else if(S.ph=='q'&&!S.bell&&S.tl&&now>=S.qAt+S.tl*1000+600){toRev();save()}
   else if(S.ph=='q'&&S.bell&&S.bz&&S.bz.cur&&!S.bz.judge&&now-S.bz.at>=(S.bz.ack?5000:7500)){S.bz.judge=true;save()}},250);
 }
