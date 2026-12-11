@@ -415,6 +415,78 @@ body.mpick .addt{border-style:solid;background:color-mix(in srgb,var(--g1) 16%,t
 .phin{direction:ltr;text-align:right;unicode-bidi:plaintext}.phin::placeholder{text-align:right}
 @media(min-width:701px){body[data-pg=w]{--s:min(39.5vw,calc(100vh - 132px),800px)}body[data-pg=w] .wcol .seg button{padding:6px 12px}body[data-pg=w] .wcol .wmx{margin:3px 2px 6px}body[data-pg=w] .wcol .wsty{margin:0 0 8px}body[data-pg=w] .wcol .hr{margin:8px 0}body[data-pg=w] .wadd textarea{min-height:42px;height:42px;padding:9px 12px}body[data-pg=w] #app .wab .b{padding:9px 10px}body[data-pg=w] .wcol h2{margin:0 0 6px}}
 a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--bd);border-radius:14px}.lgph span{color:var(--mut);font-size:13px}.lgph b{flex:1;text-align:right}.lgph .b{flex:none;width:auto}
+
+/* ===== الثيمات: خلية النحل / الشفق / نيو بروتال (الافتراضي) / قطع الحروف ===== */
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.skg button{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:800;font-size:13px;cursor:pointer;text-align:start}
+.skg button.on{outline:2.5px solid var(--g1);outline-offset:1px}
+.skg i{flex:none;width:26px;height:26px;border-radius:8px;display:block}
+.skg .k-hive{background:#E8F2EC;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:inset 0 0 0 9px #35A875}
+.skg .k-aurora{background:radial-gradient(circle at 30% 30%,#35A875,transparent 60%),radial-gradient(circle at 75% 70%,#7B5CE0,transparent 60%),#06090E}
+.skg .k-brutal{background:#FFF3D1;border:2.5px solid #111;box-shadow:3px 3px 0 #111;border-radius:6px}
+.skg .k-tiles{background:#F8ECD1;box-shadow:inset 0 -4px 0 #E2CFA6,0 0 0 3px #1F4D3A;border-radius:7px}
+
+/* --- نيو بروتال --- */
+:root[data-sk=brutal]{--bg:#FFF3D1;--card:#fff;--tx:#111;--mut:#4a4536;--bd:#111;--ln:#111;--ac:#111;--acx:#fff;--sh:6px 6px 0 var(--bd)}
+:root[data-sk=brutal][data-theme=dark]{--bg:#17150F;--card:#25221A;--tx:#FFF3D1;--mut:#C9BFA2;--bd:#FFF3D1;--ln:#FFF3D1;--ac:#FFF3D1;--acx:#111}
+@media(prefers-color-scheme:dark){:root[data-sk=brutal]:not([data-theme=light]){--bg:#17150F;--card:#25221A;--tx:#FFF3D1;--mut:#C9BFA2;--bd:#FFF3D1;--ln:#FFF3D1;--ac:#FFF3D1;--acx:#111}}
+[data-sk=brutal] body::before{display:none}
+[data-sk=brutal] .card{border:3px solid var(--bd);box-shadow:var(--sh);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:20px}
+[data-sk=brutal] .card::before{display:none}
+[data-sk=brutal] .b{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--bd);border-radius:12px}
+[data-sk=brutal] .b:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--bd);filter:none}
+[data-sk=brutal] .b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bd)}
+[data-sk=brutal] .b.g{background:var(--card);border:3px solid var(--bd)}
+[data-sk=brutal] input,[data-sk=brutal] select,[data-sk=brutal] textarea{border:2.5px solid var(--bd);background:var(--card)}
+[data-sk=brutal] #th,[data-sk=brutal] #qs,[data-sk=brutal] #nb{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--bd);background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:12px}
+[data-sk=brutal] #th:hover,[data-sk=brutal] #qs:hover{box-shadow:6px 6px 0 var(--bd);border-color:var(--bd)}
+[data-sk=brutal] .mt3:hover,[data-sk=brutal] .mi:hover{transform:translate(-3px,-3px) rotate(-.6deg);border-color:var(--bd);box-shadow:9px 9px 0 var(--bd)}
+[data-sk=brutal] .mtile{border:3px solid var(--bd);box-shadow:3px 3px 0 var(--bd)}
+[data-sk=brutal] .hero3 h1{display:inline-block;background:var(--g1);color:#fff;border:3px solid var(--bd);box-shadow:6px 6px 0 var(--bd);border-radius:18px;padding:4px 26px 12px;transform:rotate(-1.5deg)}
+[data-sk=brutal] .hero3{text-align:center}
+[data-sk=brutal] .seg{border:2.5px solid var(--bd)}
+[data-sk=brutal] .stp{border:3px solid var(--bd);box-shadow:6px 6px 0 var(--bd)}
+
+/* --- خلية النحل --- */
+:root[data-sk=hive]{--bg:#E8F2EC;--card:#fff;--tx:#10251A;--mut:#4D6657;--bd:rgba(16,37,26,.1);--ln:rgba(16,37,26,.16);--ac:#10251A;--acx:#fff;--sh:0 14px 34px -20px rgba(16,37,26,.4);--hxs:rgba(16,37,26,.07)}
+:root[data-sk=hive][data-theme=dark]{--bg:#0B1711;--card:#13261C;--tx:#E6F2EA;--mut:#93AD9F;--bd:rgba(230,242,234,.08);--ln:rgba(230,242,234,.16);--ac:#E6F2EA;--acx:#0B1711;--sh:0 14px 34px -20px rgba(0,0,0,.7);--hxs:rgba(230,242,234,.05)}
+@media(prefers-color-scheme:dark){:root[data-sk=hive]:not([data-theme=light]){--bg:#0B1711;--card:#13261C;--tx:#E6F2EA;--mut:#93AD9F;--bd:rgba(230,242,234,.08);--ln:rgba(230,242,234,.16);--ac:#E6F2EA;--acx:#0B1711;--sh:0 14px 34px -20px rgba(0,0,0,.7);--hxs:rgba(230,242,234,.05)}}
+[data-sk=hive] body::before{inset:0;filter:none;animation:none;background:radial-gradient(60% 50% at 85% 0%,var(--glow),transparent 70%);opacity:.7}
+[data-sk=hive] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--hxs);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v31L28 62 2 47V16zM28 62v35M2 16 0 15M54 16l2-1' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v31L28 62 2 47V16zM28 62v35M2 16 0 15M54 16l2-1' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
+[data-sk=hive] .card{border:1px solid var(--bd);box-shadow:var(--sh);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:22px}
+[data-sk=hive] .b{border-radius:999px}
+[data-sk=hive] .b.g{background:var(--card);border-color:var(--ln)}
+[data-sk=hive] #th,[data-sk=hive] #qs,[data-sk=hive] #nb{border-radius:50%;background:var(--card);border-color:transparent;box-shadow:var(--sh)}
+[data-sk=hive] .mtile{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0}
+[data-sk=hive] .mt3:hover,[data-sk=hive] .mi:hover{transform:translateY(-4px)}
+
+/* --- الشفق --- */
+:root[data-sk=aurora]{--bg:#EEF1F7;--card:rgba(255,255,255,.6);--tx:#10141F;--mut:#5A6478;--bd:rgba(255,255,255,.9);--ln:rgba(16,20,31,.14);--ac:#10141F;--acx:#fff;--b2:rgba(123,92,224,.32);--b3:rgba(31,199,164,.28)}
+:root[data-sk=aurora][data-theme=dark]{--bg:#06090E;--card:rgba(255,255,255,.06);--tx:#F1F5F2;--mut:#9FB2A9;--bd:rgba(255,255,255,.12);--ln:rgba(255,255,255,.14);--ac:#F1F5F2;--acx:#06090E;--glow:rgba(53,168,117,.55);--b2:rgba(123,92,224,.5);--b3:rgba(31,199,164,.3)}
+@media(prefers-color-scheme:dark){:root[data-sk=aurora]:not([data-theme=light]){--bg:#06090E;--card:rgba(255,255,255,.06);--tx:#F1F5F2;--mut:#9FB2A9;--bd:rgba(255,255,255,.12);--ln:rgba(255,255,255,.14);--ac:#F1F5F2;--acx:#06090E;--glow:rgba(53,168,117,.55);--b2:rgba(123,92,224,.5);--b3:rgba(31,199,164,.3)}}
+[data-sk=aurora] body::before{background:radial-gradient(45% 35% at 75% 0%,var(--glow),transparent 70%),radial-gradient(40% 32% at 20% 5%,var(--b2),transparent 70%),radial-gradient(40% 30% at 55% 100%,var(--b3),transparent 70%);filter:blur(40px)}
+[data-sk=aurora] .card{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+[data-sk=aurora] .hero3 h1{text-shadow:0 0 60px var(--glow)}
+[data-sk=aurora] .b{border-radius:999px}
+[data-sk=aurora] .mt3:hover,[data-sk=aurora] .mi:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent),0 24px 60px -18px var(--c)}
+
+/* --- قطع الحروف --- */
+:root[data-sk=tiles]{--bg:#1F4D3A;--card:#F8ECD1;--tx:#2B1D0E;--mut:#6E5530;--bd:#E2CFA6;--ln:#D8C397;--ac:#2B1D0E;--acx:#F8ECD1;--felt:#F8ECD1;--feltm:#BFD8CB}
+:root[data-sk=tiles][data-theme=dark]{--bg:#12301F}
+@media(prefers-color-scheme:dark){:root[data-sk=tiles]:not([data-theme=light]){--bg:#12301F}}
+[data-sk=tiles]{color-scheme:light}
+[data-sk=tiles] body::before{inset:0;filter:none;animation:none;background:radial-gradient(70% 60% at 50% 30%,rgba(255,255,255,.07),transparent 70%),radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:auto,4px 4px}
+[data-sk=tiles] .card{border:0;border-radius:16px;box-shadow:inset 0 -6px 0 #E2CFA6,0 8px 18px rgba(20,10,0,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-sk=tiles] .card::before{display:none}
+[data-sk=tiles] .b{border-radius:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+[data-sk=tiles] .b.g{background:#F8ECD1;color:#2B1D0E;border:0;box-shadow:inset 0 -4px 0 #E2CFA6,0 4px 10px rgba(20,10,0,.25)}
+[data-sk=tiles] input,[data-sk=tiles] select,[data-sk=tiles] textarea{background:#FFF8E8;color:#2B1D0E}
+[data-sk=tiles] #app>h1,[data-sk=tiles] #app>h2,[data-sk=tiles] #app>p,[data-sk=tiles] #app>.mut,[data-sk=tiles] .hero3,[data-sk=tiles] .hero3 h1,[data-sk=tiles] .hd,[data-sk=tiles] .hd h1,[data-sk=tiles] .rtop{color:var(--felt)}
+[data-sk=tiles] .hero3 .mut,[data-sk=tiles] #app>.mut,[data-sk=tiles] .hd .mut{color:var(--feltm)}
+[data-sk=tiles] #th,[data-sk=tiles] #qs,[data-sk=tiles] #nb{background:#F8ECD1;color:#2B1D0E;border:0;border-radius:12px;box-shadow:inset 0 -4px 0 #E2CFA6,0 4px 10px rgba(20,10,0,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-sk=tiles] .stp{background:#F8ECD1;color:#2B1D0E}
+[data-sk=tiles] .mt3:hover,[data-sk=tiles] .mi:hover{transform:translateY(-5px) rotate(-1deg)}
+[data-sk=tiles] .mtile{border-radius:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 </style><script>(function(){
 function h2r(h){h=String(h).replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function hsl(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,s=0,h=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M==r?(g-b)/d+(g<b?6:0):M==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
@@ -428,6 +500,7 @@ window.setAccent=function(hex){var st=document.documentElement.style;
  st.setProperty('--bt',lum(c[0],c[1],c[2])>.18?'#04140d':'#fff');
  try{localStorage.setItem('lh_accent',hex)}catch(e){}};
 try{var t0=localStorage.getItem('lh_theme');if(t0)document.documentElement.dataset.theme=t0}catch(e){}
+var k0='brutal';try{k0=localStorage.getItem('lh_skin')||'brutal'}catch(e){}document.documentElement.dataset.sk=k0;
 try{var a=localStorage.getItem('lh_accent');if(a)window.setAccent(a)}catch(e){}
 })()</script>
 </head><body><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="firebase-config.js"></script><script>(function(){
@@ -3632,11 +3705,13 @@ const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];wh
 let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;walk(document.body);placeTB()})};new MutationObserver(go).observe(document.body,{childList:true,subtree:true,characterData:true});go();
 const th=document.getElementById('th'),qs=document.getElementById('qs'),dk=()=>{const r=document.documentElement;return r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 th.innerHTML=ic('settings');th.title='الإعدادات';
+const SK=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف']];
 const CL=['#35A875','#3E8FD6','#D6823E','#B05FD1','#D65F7A','#C9A227','#2FB0B8','#7B8BE0','#8EB83A','#D6674A'];let sp=null;
 const spClose=()=>{if(sp){sp.remove();sp=null;th.classList.remove('on')}};
 const spDraw=()=>{let cur='';try{cur=(localStorage.getItem('lh_accent')||'').toLowerCase()}catch(e){}const d=dk();
- sp.innerHTML=`<div class=stl>المظهر</div><div class="seg stg"><button data-tm=light class="${d?'':'on'}">${ic('sun')} فاتح</button><button data-tm=dark class="${d?'on':''}">${ic('moon')} داكن</button></div><div class=stl>لون النظام</div><div class="sw stw">${CL.map(c=>`<i data-c="${c}" class="${(cur||CL[0].toLowerCase())==c.toLowerCase()?'on':''}" style="background:${c}"></i>`).join('')}</div><div class=str><label class=stc>${ic('palette')} لون مخصص<input type=color id=spc value="${cur||CL[0]}"></label><button class=stx id=spr>الأصلي</button></div><a href="#login" class="b g ssbtn"><span>👤 ${ME?esc(ME.n):'تسجيل الدخول'}</span><span class=mut>${ME?'حسابي':'اختياري'}</span></a><a href="#s" class="b g ssbtn"><span>${ic('folder-open')} الجلسات</span><span class=mut>${esc(window.sessName?sessName():'')}</span></a><a href="#m" class="b g ssbtn"><span>📝 أسئلتي</span><span class=mut>${(()=>{try{return JSON.parse(localStorage.getItem('lh_myq')||'[]').length||''}catch(e){return''}})()}</span></a>`;
+ sp.innerHTML=`<div class=stl>المظهر</div><div class="seg stg"><button data-tm=light class="${d?'':'on'}">${ic('sun')} فاتح</button><button data-tm=dark class="${d?'on':''}">${ic('moon')} داكن</button></div><div class=stl>الثيم</div><div class=skg>${SK.map(k=>`<button data-sk=${k[0]} class="${(document.documentElement.dataset.sk||'brutal')==k[0]?'on':''}"><i class=k-${k[0]}></i>${k[1]}</button>`).join('')}</div><div class=stl>لون النظام</div><div class="sw stw">${CL.map(c=>`<i data-c="${c}" class="${(cur||CL[0].toLowerCase())==c.toLowerCase()?'on':''}" style="background:${c}"></i>`).join('')}</div><div class=str><label class=stc>${ic('palette')} لون مخصص<input type=color id=spc value="${cur||CL[0]}"></label><button class=stx id=spr>الأصلي</button></div><a href="#login" class="b g ssbtn"><span>👤 ${ME?esc(ME.n):'تسجيل الدخول'}</span><span class=mut>${ME?'حسابي':'اختياري'}</span></a><a href="#s" class="b g ssbtn"><span>${ic('folder-open')} الجلسات</span><span class=mut>${esc(window.sessName?sessName():'')}</span></a><a href="#m" class="b g ssbtn"><span>📝 أسئلتي</span><span class=mut>${(()=>{try{return JSON.parse(localStorage.getItem('lh_myq')||'[]').length||''}catch(e){return''}})()}</span></a>`;
  sp.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const v=b.dataset.tm;document.documentElement.dataset.theme=v;try{localStorage.setItem('lh_theme',v)}catch(e){}spDraw()});
+ sp.querySelectorAll('.skg [data-sk]').forEach(b=>b.onclick=()=>{const v=b.dataset.sk;document.documentElement.dataset.sk=v;try{localStorage.setItem('lh_skin',v)}catch(e){}spDraw()});
  sp.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{window.setAccent(x.dataset.c);spDraw()});
  sp.querySelector('#spc').oninput=e=>{window.setAccent(e.target.value);sp.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'))};
  sp.querySelector('#spr').onclick=()=>{window.setAccent(null);spDraw()}};
