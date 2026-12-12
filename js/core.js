@@ -326,6 +326,14 @@ async function doLogin(ph,name){const id=await phId(ph);let prof=null;try{const 
  let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null)}
  try{const gg=await gGet('gidx/g_'+DEVK);if(gg.length){const r=db.doc('gidx/'+id),d=await r.get(),o=(d.exists&&d.data()&&Array.isArray(d.data().items))?d.data():{items:[]};gg.forEach(it=>{if(!o.items.some(x=>x.t===it.t&&x.code===it.code))o.items.push(it)});await r.set(o);await db.doc('gidx/g_'+DEVK).set(null)}}catch(e){}
  uReg(1);notifStart();return{back:!!prof,mq,ms}}
+function wipeLocal(){try{Object.keys(localStorage).filter(k=>k.startsWith('lh_')).forEach(k=>localStorage.removeItem(k))}catch(e){}try{Object.keys(sessionStorage).filter(k=>k.startsWith('lh_')).forEach(k=>sessionStorage.removeItem(k))}catch(e){}}
+const colOnce=p=>new Promise(res=>{let u=null,dn=0;const fin=o=>{if(dn)return;dn=1;setTimeout(()=>{try{u&&u()}catch(e){}},0);res(o||{})};try{u=db.col(p).on((o,e)=>fin(e?{}:o))}catch(e){fin({})}setTimeout(()=>fin({}),5000)});
+async function delAccount(){if(!ME||!db)return;const id=ME.id,del=p=>db.doc(p).set(null).catch(()=>{});
+ try{const fr=await colOnce('fr/'+id);await Promise.all(Object.keys(fr).map(f=>Promise.all([del('fr/'+f+'/'+id),del('fr/'+id+'/'+f)])))}catch(e){}
+ for(const c of['freq','inv','rep']){try{const o=await colOnce(c+'/'+id);await Promise.all(Object.keys(o).map(k=>del(c+'/'+id+'/'+k)))}catch(e){}}
+ try{const d=await db.doc('sidx/'+id).get(),it=d.exists&&d.data()&&d.data().items||[];await Promise.all(it.map(x=>x&&x.id?del('sess/'+x.id):0))}catch(e){}
+ await Promise.all(['u/'+id,'uq/'+id,'sidx/'+id,'gidx/'+id].map(del))}
+async function fullLogout(delAcc){if(delAcc)await delAccount();ME=null;wipeLocal();location.replace(location.pathname.replace(/[^/]*$/,'')+'index.html');setTimeout(()=>location.reload(),300)}
 function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSave();SID='';try{localStorage.removeItem('lh_sid')}catch(e){}TS=blankTS();tsLocal();notifStart()}
 function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return}catch(e){}const d=db.doc('u/'+ME.id),me={id:ME.id,n:ME.n,p4:ME.p4||''};
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
@@ -338,10 +346,10 @@ function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
    <div style="text-align:start;margin-top:16px">الاسم<div class=row style="flex-wrap:nowrap"><input id=lgn value="${esc(ME.n)}" maxlength=30 style="margin:0;flex:1"><button class="b g" id=lgs style="flex:none">حفظ</button></div></div>
    <div class=lgi><a href="#m" class=lgil><b>${myQ().length}</b><span class=mut>📝 أسئلتي</span></a><a href="#s" class=lgil><b id=lgsn>…</b><span class=mut>📂 جلساتي</span></a></div>
    <p class=mut style="margin:0 0 14px">كل شي محفوظ في حسابك، وتلقاه في أي جهاز تسجّل فيه بنفس الرقم.</p>
-   <button class="b g" id=lgo style="width:100%">تسجيل الخروج</button></div>`+friendsCard();friendsBind();
+   <button class="b g" id=lgo style="width:100%">تسجيل الخروج</button><div class=mut style="font-size:12px;margin-top:6px;text-align:center">يمسح كل بيانات اللعبة من هذا الجهاز، وحسابك يبقى محفوظ</div><button class="b r" id=lgdel style="width:100%;margin-top:14px">🗑 حذف الحساب</button></div>`+friendsCard();friendsBind();
    idxGet(IDXP()).then(a=>{const e=$('#lgsn');if(e)e.textContent=a.length});
    $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}uReg(1);ok='✅ انحفظ الاسم';draw()};
-   $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{doLogout();location.hash=''});return}
+   $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{$('#lgo').disabled=true;fullLogout(0)});$('#lgdel').onclick=()=>{const o=shell(`<div class=card style="max-width:420px;width:100%;margin:auto;text-align:center"><div class=big>🗑</div><h2 style="justify-content:center">حذف الحساب</h2><p>بينحذف حسابك وأسئلتك وقوائمك وجلساتك وأصدقاءك وإشعاراتك، وتنمسح كل بيانات اللعبة من هذا الجهاز. ما تقدر ترجعها.</p><p class=mut style="font-size:13px">اكتب <b>حذف</b> عشان تأكد</p><input id=dlc autocomplete=off style="text-align:center"><div class=pcol style="margin-top:12px"><button class="b r" id=dly>حذف الحساب نهائياً</button><button class="b g" id=dlx>إلغاء</button></div><div class=mut id=dlm></div></div>`);o.querySelector('#dlx').onclick=()=>o.remove();o.querySelector('#dly').onclick=async e=>{if(o.querySelector('#dlc').value.trim()!=='حذف'){o.querySelector('#dlm').textContent='اكتب كلمة «حذف» أول';return}e.currentTarget.disabled=true;o.querySelector('#dlm').textContent='جاري الحذف…';await fullLogout(1)}};return}
   const nm=stp=='nm';
   app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">${nm?'ما لقينا حساب بهذا الرقم. اكتب اسمك وننشئ لك حساب جديد.':'اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.'}</p>
    ${nm?`<div class=lgph><span>رقم الجوال</span><b dir=ltr>${esc(F.p)}</b><button class="b g sm" id=lgch>تغيير</button></div>
