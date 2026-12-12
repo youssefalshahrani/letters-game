@@ -9,7 +9,7 @@ window.setAccent=function(hex,nosave){var st=document.documentElement.style;
  st.setProperty('--g2','hsl('+Math.round((H[0]+14)%360)+','+Math.round(Math.min(1,H[1]+.05)*100)+'%,'+Math.round(Math.min(.72,H[2]+.08)*100)+'%)');
  st.setProperty('--glow','rgba('+c[0]+','+c[1]+','+c[2]+',.34)');
  st.setProperty('--bt',lum(c[0],c[1],c[2])>.18?'#04140d':'#fff');
- if(!nosave)try{localStorage.setItem('lh_accent',hex)}catch(e){}};
+ if(!nosave)try{localStorage.setItem('lh_accent',hex);localStorage.setItem('lh_accent_ts',String(Date.now()+(window._sto||0)))}catch(e){}};
 try{var t0=localStorage.getItem('lh_theme');if(t0)document.documentElement.dataset.theme=t0}catch(e){}
 var k0='brutal';try{k0=localStorage.getItem('lh_skin')||localStorage.getItem('lh_skin_def')||'brutal'}catch(e){}document.documentElement.dataset.sk=k0;
 try{var a=localStorage.getItem('lh_accent');if(a)window.setAccent(a);else{var ad=localStorage.getItem('lh_acc_def');if(ad)window.setAccent(ad,1)}}catch(e){}
