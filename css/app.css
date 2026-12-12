@@ -945,3 +945,16 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 @keyframes kwIn{from{opacity:0;transform:translateY(30px) scale(.8) rotate(0)}}
 [data-sk=brutal] .kwbig,[data-sk=brutal] .kwbig2{border:3px solid var(--bd);box-shadow:6px 6px 0 var(--bd)}
 [data-sk=brutal] .kwnote{border:3px solid #111!important;box-shadow:5px 5px 0 #111!important}
+
+/* كل الكلام + التحميل */
+.kvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.kvall{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kvn{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;padding:16px!important;margin:0!important;font:inherit;color:#111!important;background:var(--c)!important;cursor:pointer;text-align:start}
+.kvn b{font-size:20px}.kvn span{font-size:13px;opacity:.75;font-weight:700}
+.kvp{display:flex;flex-direction:column;align-items:center;gap:14px}.kvbar{display:flex;gap:10px}
+.kvprev{width:min(794px,100%);overflow:auto;border-radius:10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.kwpg{width:794px;max-width:100%;box-sizing:border-box;background:#FFF3D1;color:#111;padding:44px;font-family:ThmanyahLocal,system-ui,sans-serif;direction:rtl}
+.kwoff{position:fixed;left:-10000px;top:0;z-index:-1}.kwoff .kwpg{max-width:none}
+.kwmine{margin:12px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 8%,transparent);font-weight:700;line-height:1.6}
+[data-sk=brutal] .kvn{border:3px solid #111!important;box-shadow:5px 5px 0 #111!important}
