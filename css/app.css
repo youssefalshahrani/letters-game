@@ -1125,3 +1125,4 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .hcmf .hcmo{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
 @media(min-width:701px){body[data-pg=""] .hcm .hcmg,body[data-pg=""] .hcm .hcmm,body[data-pg=""] .hcm .hshr{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}}
 .hshr{padding:34px 24px!important;gap:18px!important}.hshr b{font-size:clamp(24px,2.4vw,34px)!important;display:block}.hshr .mut{font-size:clamp(16px,1.5vw,20px)!important;margin-top:6px}.hshb{gap:14px!important}.hshb .b{font-size:clamp(18px,1.6vw,22px)!important;padding:16px 34px!important;min-width:180px!important}
+.hshb .b{font-size:17px!important;padding:11px 26px!important;min-width:140px!important}
