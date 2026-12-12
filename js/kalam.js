@@ -1,11 +1,17 @@
 /* لعبة الحروف — العجلة: وضع «كلام من القلب» (اللي يطلع اسمه، الحاضرين يكتبون له كلمة) */
 const KW_MAX=100,KW_LEN=5000,KW_SPIN=5600;
+/* العدّاد قبل لفّ العجلة: المدة بالمللي ثانية + الكلمة الافتراضية اللي تظهر معه (تقدر تغيّرها من هنا أو من شاشة الإعداد) */
+const KW_CD=3000,KW_CD_MSG='جهّزوا كلماتكم الطيبة.. كلام من القلب للقلب 💛';
 const kwRef=c=>db.doc('kw/'+c),kwCRef=(c,rk)=>db.col('kc/'+c+'-'+rk),kwMy=(c,rk)=>db.doc('kc/'+c+'-'+rk+'/'+DEVK);
 const kwLink=(c,r)=>`${location.origin}${location.pathname.replace(/[^/]*$/,'')}wheel.html#k-${c}${r?'-'+r:''}`;
 const kwQR=(u,sz)=>{try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag(sz||4,0)}catch(e){return''}};
 const kwShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const kwRem=S=>(S.names||[]).filter(n=>!(S.done||[]).includes(n));
 const kwPhase=S=>S.ph=='spin'&&SNOW()-(S.spinAt||0)>=KW_SPIN?'write':S.ph||'idle';
+const kwCount=S=>S.ph=='spin'&&!!S.cd&&SNOW()<(S.spinAt||0);
+const kwCdLeft=S=>Math.max(1,Math.ceil(((S.spinAt||0)-SNOW())/1000));
+const kwCdHtml=S=>`<div class=kwcd><div class=kwcdm>${esc(S.cdm||KW_CD_MSG)}</div><div class=kwcdn id=kwcdn>${kwCdLeft(S)}</div></div>`;
+const kwCdTick=S=>{clearInterval(window._kwCd);let last=kwCdLeft(S);window._kwCd=setInterval(()=>{const e=document.getElementById('kwcdn');if(!e||SNOW()>=(S.spinAt||0)){clearInterval(window._kwCd);return}const n=kwCdLeft(S);if(n!==last){last=n;e.textContent=n;e.classList.remove('kwcdp');void e.offsetWidth;e.classList.add('kwcdp')}},100)};
 const kwNames=t=>{const o=[];String(t||'').split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!o.includes(x))o.push(x.slice(0,30))});return o.slice(0,KW_MAX)};
 const KWC=['#FFFFFF','#C9BCFF','#F2C14E','#A9C8FF','#FF9DB5','#B8F0C9','#FFD6A5','#E4E4E4'];
 function kalam(code,role){document.body.dataset.role=role||'';
@@ -16,31 +22,34 @@ function kalam(code,role){document.body.dataset.role=role||'';
  const paint=()=>{if(!S){app.innerHTML='<div class=card>الجلسة '+esc(code)+' غير موجودة.</div><a href="#"><button class="b g">← القائمة</button></a>';return}
   if(role=='display')return kwDisplay(code,S,CM);if(role=='p')return kwPhone(code,S);kwHost(code,S,CM)};
  sub(kwRef(code),d=>{S=d;watchCM();paint()});
- clearInterval(window._kwT);let lastPh=null;window._kwT=setInterval(()=>{if(!location.hash.startsWith('#k-'+code)){clearInterval(window._kwT);return}if(S){const p=kwPhase(S);if(p!==lastPh){lastPh=p;paint()}}},250)}
+ clearInterval(window._kwT);let lastPh=null;window._kwT=setInterval(()=>{if(!location.hash.startsWith('#k-'+code)){clearInterval(window._kwT);return}if(S){const p=kwPhase(S)+(kwCount(S)?'c':'');if(p!==lastPh){lastPh=p;paint()}}},250)}
 function wheelPick(){app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a><h1>🎡 العجلة العشوائية</h1></div><div class="wd kwpk">
  <a href="#w" class="card kwpo"><span class=kwpi>🎡</span><span><b>السحب العادي</b><small>تكتب الأسماء والعجلة تطلعهم وتوزعهم على فرق</small></span></a>
  <a href="#k" class="card kwpo"><span class=kwpi>💬</span><span><b>كلام من القلب</b><small>اللي يطلع اسمه، الحاضرين يكتبون له كلمة من جوالاتهم وتطلع على الشاشة</small></span></a></div>`}
-function kwSetup(){let last='';try{last=localStorage.getItem('lh_kw')||''}catch(e){}
+function kwSetup(){let last='',cm0=KW_CD_MSG;try{last=localStorage.getItem('lh_kw')||'';cm0=localStorage.getItem('lh_kwcm')||KW_CD_MSG}catch(e){}
  app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#w"><button class="b g">← العجلة</button></a><h1>💬 كلام من القلب</h1></div>
  <div class="card kws"><p class=mut style="margin:0 0 12px;line-height:1.8">تكتب الأسماء، والعجلة تختار واحد. كل الحاضرين يمسحون الباركود ويكتبون له كلمة بدون ما يظهر اسمهم، وبعدها يطلع كلامهم على الشاشة.</p>
  <label>الأسماء (كل اسم في سطر، لين ${KW_MAX} اسم)<textarea id=kwn rows=8 placeholder="أبو فهد&#10;نورة&#10;سلمان"></textarea></label><div class=mut id=kwc>0 اسم</div>
+ <label style="margin-top:10px">الكلمة اللي تظهر مع العدّاد (3 ثواني قبل ما تلف العجلة)<input id=kwcm maxlength=80 value="${esc(cm0)}"></label>
  <button class=b id=kwgo style="width:100%;margin-top:10px">ابدأ</button>${last?`<a href="#k-${esc(last)}" class="b g" style="width:100%;margin-top:8px">↩ رجوع لآخر جلسة كلام (${esc(last)})</a>`:''}</div>`;
  const t=$('#kwn'),cnt=()=>{const n=kwNames(t.value).length;$('#kwc').textContent=n+' اسم'+(n>=KW_MAX?' · وصلت الحد':'')};t.oninput=cnt;
  $('#kwgo').onclick=async()=>{const N=kwNames(t.value);if(N.length<1)return t.focus();const b=$('#kwgo');b.disabled=true;let c='';for(let i=0;i<5;i++)c+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)];
-  await kwRef(c).set({names:N,done:[],ph:'idle',arch:[],ts:SNOW(),host:DEVK});try{localStorage.setItem('lh_kw',c)}catch(e){}location.hash='k-'+c}}
+  const cm=($('#kwcm').value||'').trim().slice(0,80)||KW_CD_MSG;try{localStorage.setItem('lh_kwcm',cm)}catch(e){}
+  await kwRef(c).set({names:N,done:[],ph:'idle',arch:[],ts:SNOW(),host:DEVK,cdm:cm});try{localStorage.setItem('lh_kw',c)}catch(e){}location.hash='k-'+c}}
 function kwHost(code,S,CM){gReg('kw',code,'كلام من القلب · '+(S.names||[]).length+' اسم');const ph=kwPhase(S),rem=kwRem(S),n=Object.values(CM).filter(x=>x&&x.t).length,pu=kwLink(code,'p'),du=kwLink(code,'display');
  app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#w"><button class="b g">← العجلة</button></a><h1>💬 كلام من القلب</h1></div>
  <div class="wd kwh"><div class="kwm">
- <div class="card kwcur" style="text-align:center">${ph=='idle'?`<div class=mut>جاهزين؟</div><div class=kwnm>اضغط لف العجلة</div>`:ph=='spin'?`<div class=mut>العجلة تلف…</div><div class="kwnm kwspin">🎡</div>`:`<div class=mut>طلعت العجلة على</div><div class=kwnm>${esc(S.cur)}</div><div class=kwct>${ph=='show'?'الكلام معروض على الشاشة':n+' كتبوا له'}</div>`}</div>
+ <div class="card kwcur" style="text-align:center">${ph=='idle'?`<div class=mut>جاهزين؟</div><div class=kwnm>اضغط لف العجلة</div>`:ph=='spin'?(kwCount(S)?kwCdHtml(S):`<div class=mut>العجلة تلف…</div><div class="kwnm kwspin">🎡</div>`):`<div class=mut>طلعت العجلة على</div><div class=kwnm>${esc(S.cur)}</div><div class=kwct>${ph=='show'?'الكلام معروض على الشاشة':n+' كتبوا له'}</div>`}</div>
  <div class=pcol>${ph=='write'?`<button class=b id=kwdone style="font-size:20px;padding:16px">✅ انتهينا، اعرض الكلام (${n})</button>`:''}${ph=='spin'?'':`<button class="b${ph=='write'?' g':''}" id=kwspin ${rem.length?'':'disabled'} style="font-size:18px;padding:14px">${rem.length?(ph=='idle'?'🎡 لف العجلة':'▶ اللي بعده (لف العجلة)'):'خلصت الأسماء'}</button>`}</div>
  <div class="card kwstc"><b>شكل السحب على الشاشة</b><div class="seg kwsty">${KW_STY.map(([k,t])=>`<button data-ksty=${k} class="${kwSty(S)==k?'on':''}" ${ph=='spin'?'disabled':''}>${t}</button>`).join('')}</div></div>
  <div class="card kwls"><div class=row style="justify-content:space-between"><b>الأسماء</b><span class=mut>${(S.done||[]).length} من ${(S.names||[]).length} طلعوا</span></div><div class=kwchips>${(S.names||[]).map(x=>`<span class="pill${(S.done||[]).includes(x)?' kwd':''}">${esc(x)}</span>`).join('')}</div><div style="margin-top:10px"><input id=kwadd placeholder="أضف اسم" style="margin:0;width:100%;box-sizing:border-box" maxlength=30><button class="b g" id=kwaddb style="width:100%;margin-top:8px">إضافة</button></div></div>
  </div><div class="kws2">
- <div class="card" style="text-align:center"><b>باركود الحاضرين</b><div class=kwqr>${kwQR(pu,5)}</div><div class=kwbtns><button class="b g" id=kwsh data-u="${pu}">🔗 مشاركة الرابط</button><a class="b g" href="${du}" target="_blank" rel="noopener">🖥 فتح شاشة العرض</a><a class="b g" href="#k-${code}-v">📖 كل الكلام وتحميله</a></div></div><div class=mut style="text-align:center;margin-top:6px">${(S.arch||[]).length} شخص · ${(S.arch||[]).reduce((s,a)=>s+(a.cm||[]).length,0)} كلمة · الرمز ${esc(code)}</div>
+ <div class="card" style="text-align:center"><b>باركود الحاضرين</b><div class=kwqr>${kwQR(pu,5)}</div><div class=kwbtns><a class="b g" href="${pu}" target="_blank" rel="noopener">🔓 فتح الرابط والمشاركة كلاعب</a><button class="b g" id=kwsh data-u="${pu}">🔗 مشاركة الرابط</button><a class="b g" href="${du}" target="_blank" rel="noopener">🖥 فتح شاشة العرض</a><a class="b g" href="#k-${code}-v">📖 كل الكلام وتحميله</a></div></div><div class=mut style="text-align:center;margin-top:6px">${(S.arch||[]).length} شخص · ${(S.arch||[]).reduce((s,a)=>s+(a.cm||[]).length,0)} كلمة · الرمز ${esc(code)}</div>
  </div></div>`;
+ if(kwCount(S))kwCdTick(S);
  const sh=$('#kwsh');if(sh)sh.onclick=async()=>{const u=sh.dataset.u;try{if(navigator.share){await navigator.share({title:'كلام من القلب',text:'ادخل واكتب كلامك 💬',url:u});return}}catch(e){if(e&&e.name=='AbortError')return}cp(u,sh)};
  const sp=$('#kwspin');if(sp)sp.onclick=async()=>{const r=kwRem(S);if(!r.length)return;sp.disabled=true;const nm=r[Math.floor(Math.random()*r.length)],pool=kwShuf(r).slice(0,60);if(!pool.includes(nm))pool[Math.floor(Math.random()*pool.length)]=nm;
-  await kwRef(code).set(Object.assign({},S,{ph:'spin',cur:nm,pool,sty:kwSty(S),spinAt:SNOW(),rk:'r'+SNOW().toString(36),done:(S.done||[]).concat([nm]),show:null}))};
+  await kwRef(code).set(Object.assign({},S,{ph:'spin',cur:nm,pool,sty:kwSty(S),spinAt:SNOW()+KW_CD,cd:1,cdm:S.cdm||KW_CD_MSG,rk:'r'+SNOW().toString(36),done:(S.done||[]).concat([nm]),show:null}))};
  document.querySelectorAll('[data-ksty]').forEach(b=>b.onclick=async()=>{if(kwPhase(S)=='spin')return;await kwRef(code).set(Object.assign({},S,{sty:b.dataset.ksty}))});
  const dn=$('#kwdone');if(dn)dn.onclick=async()=>{dn.disabled=true;const L=kwShuf(Object.values(CM).filter(x=>x&&x.t).map(x=>String(x.t).slice(0,KW_LEN)));const arch=(S.arch||[]).filter(a=>a.n!==S.cur).concat([{n:S.cur,cm:L}]);await kwRef(code).set(Object.assign({},S,{ph:'show',show:L,arch}))};
  const ad=$('#kwadd'),go=async()=>{const v=(ad.value||'').trim().slice(0,30);if(!v||(S.names||[]).includes(v)||(S.names||[]).length>=KW_MAX)return;await kwRef(code).set(Object.assign({},S,{names:(S.names||[]).concat([v])}))};$('#kwaddb').onclick=go;ad.onkeydown=e=>{if(e.key=='Enter')go()}}
@@ -86,14 +95,14 @@ function kwMinePg(code){const M=kwMine(code),L=Object.values(M).sort((a,b)=>(a.t
 function kwDisplay(code,S,CM){const ph=kwPhase(S),n=Object.values(CM).filter(x=>x&&x.t).length,pu=kwLink(code,'p');
  let h='';
  if(ph=='idle')h=`<div class=kwdi><div class=kwtt>💬 كلام من القلب</div><div class=mut style="font-size:22px">امسحوا الباركود وجهّزوا كلامكم</div><div class=kwqrb>${kwQR(pu,6)}</div></div>`;
- else if(ph=='spin'){if(app.querySelector('.kwstg[data-rk="'+S.rk+'"]'))return;return kwSpinD(S)}
+ else if(ph=='spin'){if(kwCount(S)){h=`<div class=kwdi>${kwCdHtml(S)}</div>`;setTimeout(()=>kwCdTick(S))}else{if(app.querySelector('.kwstg[data-rk="'+S.rk+'"]'))return;return kwSpinD(S)}}
  else if(ph=='write')h=`<div class=kwwa><div class="card kwwa1"><div class="kwwan kwpop">${esc(S.cur)}</div><div class=kwwas>اكتبوا له كلمة من جوالاتكم</div></div><div class=kwwa2><div class="card kwwaq"><div class=kwwqr>${kwQR(pu,6)}</div><div class=mut>امسح وابدأ اكتب</div></div><div class="card kwwac"><b>${n}</b><span>كتبوا<small>للحين</small></span></div></div></div>`;
  else{const L=S.show||[];h=`<div class=kwshow><div class=kwsh><span class=mut>طلعت العجلة على</span><div class=kwbig2>${esc(S.cur)}</div></div>${L.length?`<div class=kwwall>${L.map((t,i)=>`<div class="card kwnote" style="--i:${i};--r:${[-3,2,-1,3,-2,1,2,-2][i%8]}deg;${kwPal().note(i)}">«${esc(t)}»</div>`).join('')}</div>`:'<div class=kwsub>ما أحد كتب له 😅</div>'}</div>`}
  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div>${h}`}
 function kwPhone(code,S){try{localStorage.setItem('lh_kwp',code)}catch(e){}gReg('kwp',code,'كلام من القلب');const ph=kwPhase(S),nm=Object.keys(kwMine(code)).length,vw=`<div class=kwpbt>${nm?`<a href="#k-${code}-me" class="b g">📝 كلامي (${nm})</a>`:''}${(S.arch||[]).length?`<a href="#k-${code}-v" class="b g">📖 كل الكلام</a>`:''}</div>`;
  const _r=()=>{if(!app.querySelector('.kwhome'))app.insertAdjacentHTML('afterbegin','<div class="wd hd kwhome" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div>')};setTimeout(_r);
  if(ph=='show'){const L=S.show||[];app.innerHTML=`<div class=kwp><div class="card kwpn"><div class=mut>الكلام اللي انكتب لـ</div><div class=kwnm>${esc(S.cur)}</div></div>${L.length?`<div class=kwpl>${L.map((t,i)=>`<div class="card kwnote" style="--i:${i};--r:0deg;${kwPal().note(i)}">«${esc(t)}»</div>`).join('')}</div>`:'<div class=card style="text-align:center">ما أحد كتب له 😅</div>'}<div class=mut style="text-align:center">بعدها تلف العجلة على اللي بعده</div>${vw}</div>`;return}
- if(ph!='write'){app.innerHTML=`<div class="kwp kwmid"><div class="card" style="text-align:center"><div class=big>🎡</div><div class=q>${ph=='spin'?'العجلة تلف…':'انتظر الاسم الجاي'}</div><div class=mut>أول ما يطلع اسم تكتب له على طول</div></div>${vw}</div>`;return}
+ if(ph!='write'){app.innerHTML=`<div class="kwp kwmid"><div class="card" style="text-align:center">${ph=='spin'&&kwCount(S)?kwCdHtml(S):`<div class=big>🎡</div><div class=q>${ph=='spin'?'العجلة تلف…':'انتظر الاسم الجاي'}</div><div class=mut>أول ما يطلع اسم تكتب له على طول</div>`}</div>${vw}</div>`;if(kwCount(S))kwCdTick(S);return}
  const rk=S.rk,k='lh_kwm_'+code+'_'+rk;let mine='';try{mine=localStorage.getItem(k)||''}catch(e){}
  if(mine&&!window._kwEd){app.innerHTML=`<div class=kwp><div class="card kwpn"><div class=mut>كتبت لـ</div><div class=kwnm>${esc(S.cur)}</div></div><div class="card" style="text-align:center"><div class=big>✅</div><div class=q>انرسلت كلمتك</div><div class=mut>استنى، أول ما يطلع الاسم اللي بعده تكتب له</div><div class=kwmine>«${esc(mine)}»</div><button class="b g sm" id=kwe>✏️ تعديل كلمتي</button></div>${vw}</div>`;$('#kwe').onclick=()=>{window._kwEd=rk;kwPhone(code,S)};return}
  app.innerHTML=`<div class=kwp><div class="card kwpn"><div class=mut>اكتب كلمة لـ</div><div class=kwnm>${esc(S.cur)}</div></div>
