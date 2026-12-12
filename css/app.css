@@ -1109,3 +1109,4 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .kwflt,.kwwt,.kwsv.big .kwwt{gap:0!important;padding:0!important}.kwflt>*,.kwwt>*{margin-bottom:14px!important}.kwsv.big .kwwt>*{margin-bottom:18px!important}.kwflt:not(.run){padding:20px 4px!important}
 .admKs{display:flex}.admKs button{flex:1}
 .wzq{flex-wrap:wrap}.wzq .b{min-width:calc(25% - 8px);white-space:nowrap}@media(max-width:600px){.wzq .b{min-width:calc(33% - 8px);font-size:16px}}
+.mlrs{max-height:55vh;overflow:auto;display:flex;flex-direction:column}.mlpk .mqi{gap:10px;align-items:center}.mlpk .xfri{align-items:flex-start}.mlpk .xfri input{margin-top:4px;flex:none}
