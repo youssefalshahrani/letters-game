@@ -322,7 +322,7 @@ function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('l
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
  d.tx(f).then(()=>{try{sessionStorage.setItem('lh_ureg',me.id)}catch(e){}}).catch(e=>console.warn('uReg',e))}
 async function acctPull(){if(!ME||!db)return;try{const d=await db.doc('uq/'+ME.id).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list))localStorage.setItem(myqKey(),JSON.stringify(o.list));if(o&&Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}catch(e){}
- try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
+ try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();window.tourAcct&&window.tourAcct(o);if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
 function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
   if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>•••• ${esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
