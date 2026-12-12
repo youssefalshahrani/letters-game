@@ -13,30 +13,33 @@ function finishTour(skipAll){LS.s('lh_tour','1');if(skipAll)LS.s('lh_tips','all'
 /* ===== بطاقات الترحيب ===== */
 const SKN=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف'],['rakaya','ركايا']];
 const CARDS=[
- {i:'👋',t:'هلا فيك في لعبة الحروف',d:'ألعاب جماعية للجمعات والاستراحات والدوام. شاشة وحدة للكل، وكل واحد يلعب من جواله بدون ما ينزّل تطبيق.'},
- {i:'🎮',t:'الألعاب',l:[['🔠','تحدي الخلية','لوحة الحروف بين فريقين أو ثلاثة'],['💡','تحدي الأسئلة','لوحدك أو مع أصحابك، والأسرع يكسب'],['🔔','الجرس','الحكم يسأل، وأول واحد يضغط يجاوب'],['🎡','العجلة العشوائية','سحب أسماء وتوزيع فرق'],['💬','كلام من القلب','الناس يكتبون كلام حلو لبعض بدون أسماء'],['🏆','المتنافسين','جدول مباريات وتأهل']]},
- {i:'🖥',t:'ثلاث شاشات لكل لعبة',l:[['🧑‍⚖️','الحكم','يدير اللعبة من جواله أو لابتوبه'],['🖥','شاشة العرض','تلفزيون أو بروجكتر يشوفه الكل، تفتحها بالرابط'],['📱','جوالات اللاعبين','يدخلون بالباركود']]},
- {i:'🧑‍⚖️',t:'العب بحكم',d:'واحد يمسك صفحة الحكم: يشوف السؤال والإجابة، والفرق يضغطون الجرس من جوالاتهم، وهو يحكم صح أو غلط. وعنده أزرار يخفي الإجابات أو الخلية، ويتخطى السؤال، وينهي الجولة.'},
- {i:'🤝',t:'العب بدون حكم',d:'افتحوا شاشة العرض بس، وكل فريق يكتب إجابته في جواله واللعبة تصححها لحالها. مناسبة لو كلكم تبغون تلعبون ومحد يبغى يحكّم.'},
- {i:'📱',t:'الباركود والروابط',d:'زر 📱 في صفحة الحكم يطلع باركود ورابط لكل فريق ولشاشة العرض. امسحه بالكاميرا أو أرسل الرابط في الواتساب، واللي يطلع يقدر يرجع لنفس مكانه.'},
- {i:'🔔',t:'الجرس والطابور والبلوك',l:[['🔔','الجرس','أول فريق يضغط ياخذ الدور، ويطلع له حقل الإجابة'],['✅','زر «إرسال»','اكتب الإجابة واضغط إرسال (أو Enter) قبل ما يخلص الوقت'],['🧍','الطابور','وفريق يجاوب، تقدر تضغط «اضغط! (للطابور)»، ولو غلط أو خلص وقته الدور ينتقل لك على طول'],['⛔','البلوك','اللي يغلط ينقفل عليه الجرس كم ثانية، والدور يروح للي بعده']]},
- {i:'🎨',t:'خلّها على ذوقك',d:'جرّب الثيمات الحين، وتقدر تغيّرها بعدين من ⚙️ فوق.',theme:1},
- {i:'📝',t:'أسئلتك وقوائمك',d:'أضف أسئلة من عندك، أو ارفعها من ملف، أو اخترها من أسئلة اللعبة، ورتّبها في قوائم (رياضة، عائلة، دوام…). وقبل أي جولة تختار القائمة. وتقدر تقترح أسئلتك تنضاف للعبة عند الكل.'},
- {i:'👤',t:'حسابك وجلساتك',d:'سجّل برقم جوالك عشان تحفظ أسئلتك وتضيف أصدقاءك وتدعوهم. «جلساتي» فيها كل ألعابك، والجرس 🔔 فيه الدعوات والردود. وتحت في الرئيسية «آراء الناس» و«ملاحظات» توصل لصاحب اللعبة.',last:1}];
-function cardH(c,i){const n=CARDS.length;
- const body=c.l?`<div class=twl>${c.l.map(([e,t,d])=>`<div class=twli><span>${e}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`:`<p>${c.d}</p>`;
+ {i:'👋',t:'هلا فيك في لعبة الحروف',d:'ألعاب جماعية للجمعات والاستراحات والدوام. شاشة وحدة يشوفها الكل، وكل واحد يلعب من جواله بدون تطبيق.'},
+ {i:'🎮',t:'الألعاب',l:[['🔠','تحدي الخلية','لوحة الحروف: كل إجابة صح تاخذ خلية، وأول فريق يوصل بين طرفيه يفوز'],['💡','تحدي الأسئلة','أسئلة سريعة بوقت، والأسرع والأصح ياخذ نقاط أكثر']],f:'وباقي الأشياء أدوات تلقاها في «⋯ أخرى».'},
+ {i:'🔠',t:'تحدي الخلية',l:[['👥','فريقين أو ثلاثة','على نفس اللوحة، وكل فريق له لون'],['🤝','بدون حكم','كل فريق يكتب إجابته من جواله واللعبة تصححها'],['🧑‍⚖️','بحكم','واحد يقرأ السؤال ويحكم صح أو غلط'],['🏆','بطولة','كل شخص أو فريق في جدول المتنافسين، والفائز يتأهل']]},
+ {i:'💡',t:'تحدي الأسئلة',l:[['🙋','لوحدك','١٠ أسئلة وتدخل ترتيب الموقع'],['👥','مع أصحابك','تدعوهم بإشعار أو رابط أو باركود، ويلعبون من جوالاتهم'],['⚙️','على كيفك','عدد الأسئلة ووقتها، ومن أسئلة اللعبة أو قوائمك']]},
+ {i:'🧰',t:'الأدوات',l:[['🎡','العجلة','سحب أسماء عشوائي وتوزيع فرق'],['💬','كلام من القلب','يطلع اسم، والحاضرين يكتبون له كلام حلو بدون أسماء'],['🔔','الجرس','الحكم يسأل بصوته، وأول واحد يضغط يجاوب'],['🏆','المتنافسين','جدول مباريات وتأهل للبطولات']],f:'كلها في «⋯ أخرى» بالرئيسية.'},
+ {i:'🖥',t:'ثلاث شاشات',l:[['🖥','شاشة العرض','تلفزيون أو بروجكتر يشوفه الكل'],['📱','جوالات اللاعبين','يدخلون بالباركود أو الرابط'],['🧑‍⚖️','الحكم','لو فيه حكم، يدير من جواله أو لابتوبه']]},
+ {i:'🤝',t:'العب بدون حكم',d:'افتح شاشة العرض، وكل فريق يضغط الجرس ويكتب إجابته في جواله واللعبة تصححها لحالها. مناسبة لو كلكم تبغون تلعبون.'},
+ {i:'🧑‍⚖️',t:'العب بحكم',d:'الحكم يشوف السؤال والإجابة، والفرق تضغط الجرس، وهو يحكم صح أو غلط. وعنده أزرار يخفي الإجابات أو الخلية، ويغيّر السؤال أو يتخطاه، وينهي الجولة.'},
+ {i:'📱',t:'الروابط والدعوات',d:'أول ما تفتح الخلية تطلع نافذة فيها باركود ورابط لكل فريق ولشاشة العرض، وتقدر تقفلها وترجع لها من زر 📱. ولو عندك أصدقاء مسجلين، ادعهم لفريق بإشعار يوصلهم.'},
+ {i:'🔔',t:'الجرس والطابور والبلوك',l:[['🔔','الجرس','أول فريق يضغط ياخذ الدور'],['✅','«إرسال»','اكتب الإجابة واضغط إرسال قبل ما يخلص الوقت'],['🧍','الطابور','وغيرك يجاوب اضغط «للطابور»، ولو غلط ينتقل الدور لك'],['⛔','البلوك','اللي يغلط ينقفل عليه الجرس كم ثانية']]},
+ {i:'🎨',t:'خلّها على ذوقك',d:'جرّب الثيمات الحين، وتقدر تغيّرها بعدين من ⚙️.',theme:1},
+ {i:'📝',t:'أسئلتك وقوائمك',d:'أضف أسئلتك أو ارفعها من ملف، ورتّبها في قوائم (رياضة، عائلة، دوام…) وتختار القائمة قبل الجولة. وتقدر تقترح أسئلتك تنضاف للعبة.'},
+ {i:'👤',t:'حسابك وجلساتك',d:'سجّل برقم جوالك تحفظ أسئلتك وتضيف أصدقاءك. «جلساتي» فيها كل ألعابك، و🔔 فيه الدعوات والردود.',last:1}];
+function cardH(c,i){
+ const body=c.l?`<div class=twl>${c.l.map(([e,t,d])=>`<div class=twli><span>${e}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>${c.f?`<p class=twft>${c.f}</p>`:''}`:`<p>${c.d}</p>`;
  const th=c.theme?`<div class=twth>${SKN.map(([k,t])=>`<button type=button data-twsk=${k} class="${(document.documentElement.dataset.sk||'brutal')==k?'on':''}"><i class=k-${k}></i>${t}</button>`).join('')}</div><div class="seg twtm"><button type=button data-twtm=light>☀️ فاتح</button><button type=button data-twtm=dark>🌙 داكن</button></div>`:'';
- const end=c.last?`<div class=twend><button type=button class=b data-twgo="#">🎮 ابدأ أول لعبة</button><button type=button class="b g" data-twgo="#login">👤 سجّل دخول</button></div>`:'';
- return`<section class=twc data-i=${i}><div class=twi>${c.i}</div><h2>${c.t}</h2>${body}${th}${end}</section>`}
+ return`<section class=twc data-i=${i}${i?' hidden':''}><div class=twhd><span class=twi>${c.i}</span><h2>${c.t}</h2></div>${body}${th}</section>`}
 function tourStart(){if(document.querySelector('.tw'))return;const n=CARDS.length,o=document.createElement('div');o.className='tw';o.setAttribute('role','dialog');o.setAttribute('aria-label','شرح اللعبة');
- o.innerHTML=`<div class="card twb"><div class=twh><span class=twn>1 من ${n}</span><button type=button class="b g sm twx">تخطي</button></div><div class=tws>${CARDS.map(cardH).join('')}</div><div class=twd>${CARDS.map((_,i)=>`<i data-d=${i}></i>`).join('')}</div><div class=twf><button type=button class="b g twp">السابق</button><button type=button class="b twnx">التالي</button></div></div>`;
- document.body.appendChild(o);const s=o.querySelector('.tws'),cur=()=>Math.round(Math.abs(s.scrollLeft)/s.clientWidth),go=i=>{i=Math.max(0,Math.min(n-1,i));s.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
- const upd=()=>{const i=cur();o.querySelector('.twn').textContent=(i+1)+' من '+n;o.querySelectorAll('.twd i').forEach((d,k)=>d.classList.toggle('on',k==i));o.querySelector('.twp').style.visibility=i?'visible':'hidden';o.querySelector('.twnx').textContent=i==n-1?'تم 👍':'التالي'};
- s.addEventListener('scroll',()=>{clearTimeout(s._t);s._t=setTimeout(upd,60)});upd();
- try{o.querySelector('.twb').animate([{transform:'scale(.92) translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}
+ o.innerHTML=`<div class="card twb"><div class=twh><button type=button class=twp aria-label="السابق">→ السابق</button><span class=twn></span></div><div class=tws>${CARDS.map(cardH).join('')}</div><div class=twd>${CARDS.map((_,i)=>`<i data-d=${i}></i>`).join('')}</div><div class=twf><button type=button class="b twnx">التالي</button><div class=twend hidden><button type=button class=b data-twgo="#">🎮 ابدأ أول لعبة</button><button type=button class="b g" data-twgo="#login">👤 سجّل دخول</button></div><button type=button class="b g twx">تخطي</button></div></div>`;
+ document.body.appendChild(o);let cur=0;const secs=[...o.querySelectorAll('.twc')];
+ const upd=()=>{o.querySelector('.twn').textContent=(cur+1)+' / '+n;o.querySelectorAll('.twd i').forEach((d,k)=>d.classList.toggle('on',k==cur));o.querySelector('.twp').style.visibility=cur?'visible':'hidden';const L=cur==n-1;o.querySelector('.twnx').hidden=L;o.querySelector('.twend').hidden=!L;o.querySelector('.twx').textContent=L?'تم 👍':'تخطي'};
+ const go=i=>{i=Math.max(0,Math.min(n-1,i));if(i==cur)return;const dir=i>cur?1:-1;secs[cur].hidden=true;cur=i;secs[cur].hidden=false;try{secs[cur].animate([{opacity:0,transform:`translateX(${-dir*28}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}upd()};upd();
+ try{o.querySelector('.twb').animate([{transform:'scale(.94) translateY(12px)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}
+ let sx=null;const tw=o.querySelector('.tws');tw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});tw.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+(dx>0?1:-1))});
  const close=(skipAll,to)=>{finishTour(skipAll);document.removeEventListener('keydown',kd);o.remove();if(to!=null){if(location.hash==to||(to=='#'&&!location.hash))route();else location.hash=to}else setTimeout(tipsRun,400)};
- const kd=e=>{if(e.key=='ArrowLeft')go(cur()+1);else if(e.key=='ArrowRight')go(cur()-1);else if(e.key=='Escape')close(1)};document.addEventListener('keydown',kd);
- o.querySelector('.twx').onclick=()=>close(1);o.querySelector('.twp').onclick=()=>go(cur()-1);o.querySelector('.twnx').onclick=()=>{const i=cur();if(i==n-1)close(0);else go(i+1)};
+ const kd=e=>{if(e.key=='ArrowLeft')go(cur+1);else if(e.key=='ArrowRight')go(cur-1);else if(e.key=='Escape')close(1)};document.addEventListener('keydown',kd);
+ o.querySelector('.twx').onclick=()=>close(cur<n-1);o.querySelector('.twp').onclick=()=>go(cur-1);o.querySelector('.twnx').onclick=()=>go(cur+1);
  o.querySelectorAll('.twd i').forEach(d=>d.onclick=()=>go(+d.dataset.d));
  o.querySelectorAll('[data-twgo]').forEach(b=>b.onclick=()=>close(0,b.dataset.twgo));
  o.querySelectorAll('[data-twsk]').forEach(b=>b.onclick=()=>{const v=b.dataset.twsk;document.documentElement.dataset.sk=v;LS.s('lh_skin',v);LS.s('lh_skin_ts',String(Date.now()));o.querySelectorAll('[data-twsk]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -74,7 +77,7 @@ function pageKey(){const h=(location.hash||'').replace(/^#/,'').split('-');const
  if(a=='k'){if(!h[1])return'kset';if(h[2]=='p')return'kphone';if(h[2]=='v'||h[2]=='x')return'kview';if(!h[2])return'khost';return''}
  if(a=='t')return'teams';if(a=='m'||a=='q')return'myq';if(a=='login')return'login';if(a=='s')return'sessions';return''}
 let tipBusy=false;
-function tipsRun(){if(tipBusy||document.querySelector('.tw,.ttip'))return;const k=pageKey();if(!LS.g('lh_tour')&&!['cellp','kphone','quizp'].includes(k))return;if(!k||!TIPS[k]||!TIPS[k].length||tipSeen(k))return;
+function tipsRun(){if(tipBusy||document.querySelector('.tw,.ttip,.qo'))return;const k=pageKey();if(!LS.g('lh_tour')&&!['cellp','kphone','quizp'].includes(k))return;if(!k||!TIPS[k]||!TIPS[k].length||tipSeen(k))return;
  const L=TIPS[k].filter(([s])=>!s||(()=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0})());if(!L.length)return;
  tipBusy=true;markTip(k);let i=0;const o=document.createElement('div');o.className='ttip';o.innerHTML='<div class=tthole></div><div class="card ttb"><div class=ttt></div><div class=ttf><span class=ttn></span><button type=button class="b g sm ttx">تخطي التلميحات</button><button type=button class="b sm ttnx">التالي</button></div></div>';document.body.appendChild(o);
  const hole=o.querySelector('.tthole'),bx=o.querySelector('.ttb');

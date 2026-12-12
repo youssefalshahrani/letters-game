@@ -1158,3 +1158,20 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @keyframes fxtin{from{opacity:0;transform:translate(-50%,-24px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes fxtshk{25%{transform:translate(calc(-50% - 6px),0)}75%{transform:translate(calc(-50% + 6px),0)}}
 .fx.fxt .t{font-size:clamp(17px,1.8vw,26px)}.fx.fxt .e,.fx.fxt .ic{font-size:clamp(26px,2.4vw,38px)}.fx.fxt .e svg,.fx.fxt .ic svg{width:1em;height:1em}
+/* onboarding v2: بطاقة وحدة، ارتفاع على قد المحتوى */
+.twb{width:min(480px,100%)!important;max-height:min(88vh,720px)!important;padding:16px 18px!important;gap:10px!important}
+.twh{min-height:28px}.twp{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--mut);cursor:pointer;padding:4px 2px}.twp:hover{color:var(--tx)}
+.tws{display:block!important;overflow:visible!important;min-height:0;flex:1 1 auto;overflow-y:auto!important;scrollbar-width:thin}
+.twc{display:flex!important;max-height:none!important;overflow:visible!important;padding:2px!important;gap:10px!important;align-items:stretch!important;text-align:start!important;justify-content:flex-start!important}
+.twc[hidden]{display:none!important}
+.twhd{display:flex;align-items:center;gap:10px}.twhd .twi{font-size:30px;line-height:1}.twhd h2{margin:0!important;font-size:21px!important;justify-content:flex-start!important}
+.twc>p{font-size:16px!important;line-height:1.75!important;max-width:none!important;margin:0!important}
+.twc .twft{font-size:14px!important;color:var(--mut)}
+.twl{gap:6px!important}.twli{padding:8px 10px!important;gap:10px!important}.twli>span{font-size:20px!important;flex:none;width:26px;text-align:center}.twli b{font-size:15px!important}.twli small{font-size:13px!important;line-height:1.55;display:block}
+.twth{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important}.twth button{padding:8px!important;font-size:14px}
+.twd{flex-wrap:wrap}.twd i{width:7px;height:7px}.twd i.on{width:18px}
+.twf{display:flex!important;flex-direction:column!important;gap:8px!important}.twf .b{width:100%!important;flex:none!important;justify-content:center}
+.twf .twnx{padding-block:13px}.twf .twx{padding-block:9px;font-size:15px}
+.twend{display:flex;flex-direction:column;gap:8px;margin:0!important}.twend[hidden],.twnx[hidden]{display:none!important}
+@media(max-width:520px){.tw{padding:10px;align-items:flex-end}.twb{max-height:92vh!important;padding:14px!important;border-radius:22px!important}.twhd h2{font-size:19px!important}.twc>p{font-size:15px!important}}
+.qrinv{width:100%;margin-top:6px}

@@ -1,6 +1,6 @@
 /* لعبة الحروف — الأساس: الأدوات المشتركة، الجلسات، الحساب، الأصدقاء، التنقل بين الصفحات */
 
-const shell=h=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#0009;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto';o.innerHTML=h;document.body.appendChild(o);return o};
+const shell=h=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#0009;z-index:'+(document.querySelector('.qo')?90:50)+';display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto';o.innerHTML=h;document.body.appendChild(o);return o};
 window.qrShow=u=>{const q=qrcode(0,'M');q.addData(u);q.make();const o=shell(`<style>#qrb svg{width:100%;height:auto;display:block}</style><div class=card style="text-align:center;max-width:360px;width:100%;margin:auto"><div id=qrb style="background:#fff;padding:12px;border-radius:16px">${q.createSvgTag(6,2)}</div><p class=mut id=qu style="word-break:break-all;direction:ltr"></p><button class=b id=qx>إغلاق</button></div>`);o.querySelector('#qu').textContent=u;o.querySelector('#qx').onclick=()=>o.remove();o.onclick=e=>{if(!e.target.closest('.card'))o.remove()}};
 window.openAccent=()=>{
  let cur=COLORS[0];try{cur=localStorage.getItem('lh_accent')||COLORS[0]}catch(e){}

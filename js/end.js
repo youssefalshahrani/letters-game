@@ -33,7 +33,7 @@ function placeTB(){const C=document.querySelector('#app .hd, #app .rtop, #app>a:
  th.style.left=L+'px';th.style.top=T+'px';qs.style.left=(L+54)+'px';qs.style.top=T+'px';const nb=document.getElementById('nb');if(nb){nb.style.left=(L+(qs.style.display=='none'?54:108))+'px';nb.style.top=T+'px'}
  const sp0=document.querySelector('.stp');if(sp0){sp0.style.left=L+'px';sp0.style.top=(T+54)+'px'}}
 window.placeTB=placeTB;addEventListener('resize',placeTB);document.fonts&&document.fonts.ready.then(placeTB);
-window.qrOpen=()=>qs.onclick();qs.onclick=()=>{if(!window._qr)return;const o=document.createElement('div');o.className='qo';o.innerHTML=`<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto"><div class=wd style="margin:0">${window._qr()}</div><button class="b g" id=qx>✕ إغلاق</button></div>`;document.body.appendChild(o);o.querySelector('#qx').onclick=()=>o.remove();o.onclick=e=>{if(!e.target.closest('.card'))o.remove()}};
+window.qrOpen=()=>qs.onclick();qs.onclick=()=>{if(!window._qr)return;const o=document.createElement('div');o.className='qo';o.innerHTML=`<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto"><div class=wd style="margin:0">${window._qr()}</div><button class="b g" id=qx>✕ إغلاق</button></div>`;document.body.appendChild(o);const qc=()=>{o.remove();window.tipsRun&&setTimeout(tipsRun,400)};o.querySelector('#qx').onclick=qc;o.onclick=e=>{if(!e.target.closest('.card'))qc()}};
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
 })()
 ;(function(){
