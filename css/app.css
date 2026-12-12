@@ -1037,3 +1037,4 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwwa2{min-height:0}
 @media(max-width:760px){.kwwa{height:auto}}
 [data-sk=brutal] .kwpc{border:3px solid #111;box-shadow:4px 4px 0 #111}.kwpc{color:inherit}
+.kwwa{margin-top:24px!important;height:calc(100vh - 160px);height:calc(100dvh - 160px)}
