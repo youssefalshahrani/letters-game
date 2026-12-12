@@ -1194,3 +1194,13 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .hcmf>.hcmb{overflow:hidden}.hcmf.hcin>.hcmb{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hcmf.hcin>.hcmb input,.hcmf.hcin>.hcmb textarea{margin:0;width:100%;box-sizing:border-box}
 .admAn{display:flex;flex-wrap:wrap;gap:6px}.admAn button{flex:1 1 auto}
 .hcmg{align-items:start!important}
+/* onboarding v4: مقاس ثابت وأزرار ثابتة */
+.twb{height:min(600px,86vh)!important;max-height:none!important;display:flex!important;flex-direction:column}
+.twh{padding:16px 18px 0!important}.twbar{width:100%}
+.tws{flex:1 1 auto;min-height:0;overflow-y:auto!important}
+.twf{flex:none}.twrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twf .b,.twrow .b{min-height:50px;padding-block:12px!important;font-size:16px!important;width:100%!important;margin:0!important}
+.twp:disabled{opacity:.4;cursor:default}
+.twlg{width:100%;justify-content:center;margin-top:4px}
+@media(max-width:520px){.twb{height:min(640px,84vh)!important}}
+.twb{height:min(540px,86vh)!important}@media(max-width:520px){.twb{height:min(560px,78vh)!important}}
