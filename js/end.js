@@ -1,6 +1,6 @@
 /* لعبة الحروف — التشغيل + الإعدادات والأيقونات + خلفية الكلمات */
 
-try{route()}catch(e){app.innerHTML='<div class=card style=direction:ltr>Error: '+esc(e.message)+'</div>'};(async()=>{try{db=await claude.use('db')}catch(e){db=null}if(db){db.doc('cfg/main').onSnapshot(d=>{const c=(d.exists&&d.data())||{},R=document.documentElement,L=localStorage,T=k=>+L.getItem(k)||0;try{
+try{route()}catch(e){app.innerHTML='<div class=card style=direction:ltr>Error: '+esc(e.message)+'</div>'};(async()=>{try{db=await claude.use('db')}catch(e){db=null}if(db){db.doc('cfg/main').onSnapshot(d=>{const c=(d.exists&&d.data())||{},R=document.documentElement,L=localStorage,T=k=>+L.getItem(k)||0;try{window.LH_CFG=c;L.setItem('lh_cfg',JSON.stringify({ans:c.ans,blk:c.blk}));
  if(c.sk){L.setItem('lh_skin_def',c.sk);if(!L.getItem('lh_skin')||(c.sat||0)>T('lh_skin_ts')){L.removeItem('lh_skin');R.dataset.sk=c.sk}}else L.removeItem('lh_skin_def');
  if(c.acc){L.setItem('lh_acc_def',c.acc);if(!L.getItem('lh_accent')||(c.aat||0)>T('lh_accent_ts')){L.removeItem('lh_accent');window.setAccent(c.acc,1)}}else L.removeItem('lh_acc_def');
  if(typeof sp!='undefined'&&sp&&typeof spDraw=='function')spDraw()}catch(e){}});try{if(!sessionStorage.getItem('lh_vis')){sessionStorage.setItem('lh_vis','1');db.doc('stats/visits').inc().catch(()=>{})}}catch(e){}await sessInit();await acctPull();notifStart();route()}})();
