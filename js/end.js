@@ -29,7 +29,7 @@ document.addEventListener('click',spClose);addEventListener('hashchange',spClose
 window.qrSync=()=>{qs.style.display=window._qr?'grid':'none';placeTB()};
 const absP=el=>{let x=0,y=0,e=el;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 function placeTB(){const C=document.querySelector('#app .hd, #app .rtop, #app>a:first-child, #app .hero3');let L=14,T=12;
- if(C){const c=absP(C),M=C.querySelector('.b');L=Math.max(8,c.x);if(C.classList.contains('hero3'))T=12;else if(M){const m=absP(M);T=m.y+(m.h-46)/2}else T=Math.max(12,c.y)}
+ if(C){const c=absP(C),M=C.querySelector('.b');L=Math.max(8,c.x);if(C.classList.contains('hero3')){T=12;const P=C.parentElement;if(P){const pp=absP(P),pl=parseFloat(getComputedStyle(P).paddingLeft)||0;L=Math.max(8,Math.min(L,pp.x+pl))}}else if(M){const m=absP(M);T=m.y+(m.h-46)/2}else T=Math.max(12,c.y)}
  th.style.left=L+'px';th.style.top=T+'px';qs.style.left=(L+54)+'px';qs.style.top=T+'px';const nb=document.getElementById('nb');if(nb){nb.style.left=(L+(qs.style.display=='none'?54:108))+'px';nb.style.top=T+'px'}
  const sp0=document.querySelector('.stp');if(sp0){sp0.style.left=L+'px';sp0.style.top=(T+54)+'px'}}
 window.placeTB=placeTB;addEventListener('resize',placeTB);document.fonts&&document.fonts.ready.then(placeTB);
