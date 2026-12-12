@@ -360,7 +360,7 @@ const dlJson=(name,obj)=>{const u=URL.createObjectURL(new Blob([JSON.stringify(o
 const MYQ_EX=[{id:'s0_1',l:'ا',q:'ما الحيوان الذي يُلقّب بملك الغابة؟',a:['أسد','اسد','الأسد','الاسد'],h:'تشبه: جسد'},{id:'s1_1',l:'ب',q:'ما الحشرة التي تمتص الدم؟',a:['بعوضة','بعوض','البعوضة'],h:'تطير بالليل'},{q:'كم عدد أيام الأسبوع؟',a:['سبعة','7']}];
 function dblTap(b,label,fn){if(!b.dataset.c){b.dataset.c=1;const o=b.innerHTML;b.textContent=label;setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.innerHTML=o}},3000);return}fn()}
 /* ===== الأصدقاء والدعوات والإشعارات ===== */
-const NT={req:{},inv:{},fr:{},un:[],ws:{},panel:null};
+const NT={req:{},inv:{},fr:{},adm:{c:{},b:{},s:{}},un:[],ws:{},panel:null};
 const nbBtn=(()=>{const b=document.createElement('button');b.id='nb';b.title='الإشعارات';b.style.display='none';b.innerHTML='🔔<span class=nbc></span>';document.body.appendChild(b);b.onclick=()=>notifPanel();return b})();
 const sentK=()=>'lh_sent_'+(ME?ME.id:'');
 const sentL=()=>{try{const a=JSON.parse(localStorage.getItem(sentK())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
@@ -368,13 +368,21 @@ const sentS=a=>{try{localStorage.setItem(sentK(),JSON.stringify(a.filter(x=>SNOW
 const kindTxt=x=>(x.kind=='wheel'?'للعجلة':x.kind=='quiz'?'لتحدي الأسئلة':'لجلسة تحدي الخلية')+(x.title?` «${esc(x.title)}»`:'');
 function toast(html,btn,fn){let w=document.getElementById('tstw');if(!w){w=document.createElement('div');w.id='tstw';document.body.appendChild(w)}const t=document.createElement('div');t.className='tst';t.innerHTML=`<div>${html}</div>${btn?`<button class="b sm">${btn}</button>`:''}<button class=rx>✕</button>`;w.appendChild(t);
  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),250)};if(btn)t.querySelector('.b').onclick=()=>{kill();fn&&fn()};t.querySelector('.rx').onclick=kill;setTimeout(kill,7000)}
-function nbCount(){return Object.keys(NT.req).length+Object.values(NT.inv).filter(x=>!x.st||(x.go&&!x.used)).length}
+/* تنبيهات المشرف: تعليق / ملاحظة / سؤال مقترح جديد (الدائرة الحمراء على أيقونة الإشعارات) */
+const ADM_SEEN={c:'lh_adm_c_',b:'lh_adm_b_',s:'lh_adm_s_'},ADM_SRC={c:'t',b:'t',s:'q'};
+function admSeen(t){try{return +localStorage.getItem(ADM_SEEN[t]+(ME?ME.id:''))||0}catch(e){return 0}}
+function admNew(t){if(!ME||!isAdmin()||!NT.adm)return 0;const f=ADM_SRC[t],s=admSeen(t);return Object.values(NT.adm[t]||{}).filter(x=>x&&x[f]&&(x.ts||0)>s&&x.u!==ME.id).length}
+function admCount(){return admNew('c')+admNew('b')+admNew('s')}
+function admMark(t,O){if(!ME||!isAdmin())return;let m=admSeen(t);Object.values(O||NT.adm[t]||{}).forEach(x=>{if(x&&(x.ts||0)>m)m=x.ts});try{localStorage.setItem(ADM_SEEN[t]+ME.id,String(m))}catch(e){}nbUpd()}
+function admBlock(){if(!ME||!isAdmin())return'';const T=[['c','💬','تعليق جديد','تعليقات جديدة'],['b','📮','ملاحظة جديدة','ملاحظات جديدة'],['s','📥','سؤال مقترح جديد','أسئلة مقترحة جديدة']],H=T.map(([t,e,o,m])=>{const n=admNew(t);return n?`<a href="#adm" class=nti data-adm="${t}" style="text-decoration:none;color:inherit"><div><b>${e} ${n}</b> <span class=mut>${n==1?o:m}</span></div><span class=mut>فتح ›</span></a>`:''}).join('');return H?`<div class=ntl>🛡 للمشرف</div>${H}`:''}
+function nbCount(){return Object.keys(NT.req).length+Object.values(NT.inv).filter(x=>!x.st||(x.go&&!x.used)).length+admCount()}
 function nbUpd(){const n=nbCount(),c=nbBtn.querySelector('.nbc');c.textContent=n||'';c.style.display=n?'grid':'none';if(NT.panel&&NT.panel.isConnected)panelDraw()}
-function notifStart(){NT.un.forEach(u=>{try{u()}catch(e){}});NT.un=[];NT.req={};NT.inv={};NT.fr={};Object.values(NT.ws).forEach(u=>{try{u()}catch(e){}});NT.ws={};
+function notifStart(){NT.un.forEach(u=>{try{u()}catch(e){}});NT.un=[];NT.req={};NT.inv={};NT.fr={};NT.adm={c:{},b:{},s:{}};Object.values(NT.ws).forEach(u=>{try{u()}catch(e){}});NT.ws={};
  if(!ME||!db){nbBtn.style.display='none';nbUpd();window.placeTB&&placeTB();return}nbBtn.style.display='grid';const t0=SNOW();let f1=1,f2=1;
  NT.un.push(db.col('freq/'+ME.id).on(o=>{const nw=f1?[]:Object.keys(o).filter(k=>!NT.req[k]);f1=0;NT.req=o||{};nbUpd();nw.forEach(k=>toast(`👋 <b>${esc(o[k].n)}</b> يبغى يضيفك صديق`,'افتح',notifPanel))}));
  NT.un.push(db.col('inv/'+ME.id).on(o=>{o=o||{};const old=NT.inv;NT.inv=o;nbUpd();document.querySelectorAll('.ipop').forEach(e=>{const y=o[e.dataset.k];if(!y||(e.querySelector('#ipa')&&y.st)||(e.querySelector('#ipg')&&y.used))e.remove()});if(f2){f2=0;return}Object.keys(o).forEach(k=>{const x=o[k],p=old[k];if(!p&&!x.st)invPop(k,x.go?1:0);else if(p&&!p.go&&x.go)invPop(k,1)})}));
  NT.un.push(db.col('fr/'+ME.id).on(o=>{NT.fr=o||{};window._frDraw&&window._frDraw();window._fpDraw&&window._fpDraw()}));
+ if(isAdmin()){[['c','cm'],['b','fb'],['s','sug']].forEach(([t,p])=>NT.un.push(db.col(p).on(o=>{NT.adm[t]=o||{};nbUpd()})))}
  sentWatch();window.placeTB&&placeTB()}
 async function frSend(phRaw){if(!ME)return'login';const p=normPhone(phRaw);if(!/^05\d{8}$/.test(String(phRaw).trim())||!p)return'bad';const id=await phId(p);if(id===ME.id)return'self';if(NT.fr[id])return'already';if(NT.req[id]){await frAccept(id);return'accepted'}await db.doc('freq/'+id+'/'+ME.id).set({n:ME.n,ts:SNOW()});return'sent'}
 async function frAccept(fid){const x=NT.req[fid];if(!x)return;await db.doc('fr/'+ME.id+'/'+fid).set({n:x.n,ts:SNOW()});await db.doc('fr/'+fid+'/'+ME.id).set({n:ME.n,ts:SNOW()});await db.doc('freq/'+ME.id+'/'+fid).set(null);try{await db.doc('freq/'+fid+'/'+ME.id).set(null)}catch(e){}}
@@ -398,11 +406,13 @@ function panelDraw(){const c=NT.panel&&NT.panel.querySelector('.ntp');if(!c)retu
  c.innerHTML=`<div class=row style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">🔔 الإشعارات</h2><button class="b g sm" id=ntx style="flex:none;width:auto">✕</button></div>
  ${R.length?`<div class=ntl>طلبات الصداقة</div>`+R.map(([k,x])=>`<div class=nti><div><b>${esc(x.n)}</b><div class=mut>يبغى يضيفك صديق</div></div><div class=mqa><button class="b sm" data-fa="${k}">قبول</button><button class="b g sm" data-fd="${k}">رفض</button></div></div>`).join(''):''}
  ${I.length?`<div class=ntl>الدعوات</div>`+I.map(([k,x])=>`<div class=nti><div style="min-width:0"><b>${esc(x.fn)}</b><div class=mut>يدعوك ${kindTxt(x)}</div>${x.st&&!x.go?`<div class="mut nst">✅ قبلت · ${x.kind=='wheel'?'انضاف اسمك':'بانتظار بداية المباراة'}</div>`:''}</div><div class=mqa>${!x.st?`<button class="b sm" data-ia="${k}">قبول</button><button class="b g sm" data-id="${k}">رفض</button>`:x.go?`<button class="b sm" data-ig="${k}">📱 ادخل</button><button class="b g sm" data-ix="${k}">✕</button>`:`<button class="b g sm" data-ix="${k}">✕</button>`}</div></div>`).join(''):''}
- ${!R.length&&!I.length?'<p class=mut style="text-align:center;margin:18px 0">ما فيه إشعارات للحين</p>':''}
+ ${admBlock()}
+ ${!R.length&&!I.length&&!admCount()?'<p class=mut style="text-align:center;margin:18px 0">ما فيه إشعارات للحين</p>':''}
  <a href="#login" class="b g" id=ntf style="width:100%;margin-top:10px">👥 أصدقائي وإضافة صديق</a>`;
  c.querySelector('#ntx').onclick=()=>{NT.panel.remove();NT.panel=null};c.querySelector('#ntf').onclick=()=>{NT.panel.remove();NT.panel=null};
  const on=(a,f)=>c.querySelectorAll(`[${a}]`).forEach(b=>b.onclick=async()=>{b.disabled=true;try{await f(b.getAttribute(a))}catch(e){b.disabled=false}});
- on('data-fa',frAccept);on('data-fd',frDecline);on('data-ia',k=>invAnswer(k,1));on('data-id',k=>invAnswer(k,0));on('data-ig',k=>invGo(k));on('data-ix',k=>db.doc('inv/'+ME.id+'/'+k).set(null))}
+ on('data-fa',frAccept);on('data-fd',frDecline);on('data-ia',k=>invAnswer(k,1));on('data-id',k=>invAnswer(k,0));on('data-ig',k=>invGo(k));on('data-ix',k=>db.doc('inv/'+ME.id+'/'+k).set(null));
+ c.querySelectorAll('[data-adm]').forEach(a=>a.onclick=e=>{const t=a.dataset.adm;try{sessionStorage.setItem('lh_adm_tab',t)}catch(x){}NT.panel.remove();NT.panel=null;if(location.hash=='#adm'){e.preventDefault();window._admTab&&window._admTab(t)}})}
 function friendPick(title,onPick,taken){if(!ME){const o=shell(`<div class=card style="max-width:420px;width:100%;margin:auto;text-align:center"><h2 style="justify-content:center">👥 الأصدقاء</h2><p class=mut>عشان تدعو أصدقائك لازم تسجّل دخول برقم جوالك.</p><div class=pcol><a href="#login" class=b id=fpl>تسجيل الدخول</a><button class="b g" id=fpx>إلغاء</button></div></div>`);o.querySelector('#fpx').onclick=()=>o.remove();o.querySelector('#fpl').onclick=()=>o.remove();return}
  const sent=new Set(),o=shell('<div class="card fpk" style="max-width:440px;width:100%;margin:auto"></div>'),c=o.querySelector('.fpk');o.onclick=e=>{if(e.target==o)o.remove()};
  const draw=()=>{const F=Object.entries(NT.fr).sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n),'ar')),tk=new Set((taken||(()=>[]))());
