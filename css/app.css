@@ -1126,3 +1126,8 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @media(min-width:701px){body[data-pg=""] .hcm .hcmg,body[data-pg=""] .hcm .hcmm,body[data-pg=""] .hcm .hshr{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important}}
 .hshr{padding:34px 24px!important;gap:18px!important}.hshr b{font-size:clamp(24px,2.4vw,34px)!important;display:block}.hshr .mut{font-size:clamp(16px,1.5vw,20px)!important;margin-top:6px}.hshb{gap:14px!important}.hshb .b{font-size:clamp(18px,1.6vw,22px)!important;padding:16px 34px!important;min-width:180px!important}
 .hshb .b{font-size:17px!important;padding:11px 26px!important;min-width:140px!important}
+@media(min-width:900px){[data-sk=hive] body[data-pg=""] #app::after{grid-row:1 / span 4!important}
+ [data-sk=hive] body[data-pg=""] #app>.hcm{grid-column:1 / -1!important;max-width:100%!important}}
+[data-sk=hive] body[data-pg=""] .hacts{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:480px!important;margin:12px 0 0!important}
+[data-sk=hive] body[data-pg=""] .hact{width:100%!important;flex:none!important;border-radius:18px!important;aspect-ratio:auto!important;min-height:0!important;justify-content:flex-start!important;text-align:start!important;padding:12px 16px!important}
+[data-sk=hive] body[data-pg=""] .hrow{justify-content:flex-start;max-width:480px}
