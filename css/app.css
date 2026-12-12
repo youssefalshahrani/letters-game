@@ -1028,3 +1028,11 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwhome+.kwp{padding-top:0;min-height:calc(100vh - 210px);min-height:calc(100dvh - 210px)}
 .kwpbt{display:flex;flex-direction:column;gap:8px;margin-top:4px}.kwpbt .b{width:100%;box-sizing:border-box;text-align:center;justify-content:center}
 .hrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 4px}.hrow .rsm{margin:0!important}.hrow:empty{display:none}
+/* kalam write screen: fit one screen */
+.kwwa{height:calc(100vh - 130px);height:calc(100dvh - 130px);min-height:420px!important;max-width:1280px;margin:0 auto;padding-bottom:20px}
+.kwwa1{padding:24px!important}.kwwa1 .mut{font-size:clamp(16px,2.4vh,24px)}
+.kwwan{font-size:clamp(56px,min(8vw,15vh),150px)}.kwwas{font-size:clamp(20px,min(2.4vw,4vh),34px)}
+.kwwaq{padding:18px!important;gap:10px;min-height:0}.kwwqr{width:auto;height:min(34vh,280px);aspect-ratio:1;padding:10px;box-sizing:border-box}.kwwqr svg,.kwwqr img,.kwwqr canvas{width:100%!important;height:100%!important}.kwwaq .mut{font-size:clamp(14px,2vh,20px)}
+.kwwac{padding:14px!important;gap:14px}.kwwac b{font-size:clamp(40px,min(5vw,9vh),80px)}.kwwac span{font-size:clamp(18px,min(2vw,3.4vh),28px)}
+.kwwa2{min-height:0}
+@media(max-width:760px){.kwwa{height:auto}}
