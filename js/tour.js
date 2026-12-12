@@ -44,7 +44,7 @@ function tourStart(){if(document.querySelector('.tw'))return;const n=CARDS.lengt
  o.querySelector('.twx').onclick=()=>close(cur<n-1);o.querySelector('.twp').onclick=()=>go(cur-1);o.querySelector('.twnx').onclick=()=>{if(cur==n-1)close(0,'#');else go(cur+1)};
   o.querySelectorAll('[data-twgo]').forEach(b=>b.onclick=()=>close(0,b.dataset.twgo));
  o.querySelectorAll('[data-twsk]').forEach(b=>b.onclick=()=>{const v=b.dataset.twsk;document.documentElement.dataset.sk=v;LS.s('lh_skin',v);LS.s('lh_skin_ts',String(Date.now()));o.querySelectorAll('[data-twsk]').forEach(x=>x.classList.toggle('on',x===b))});
- o.querySelectorAll('[data-twtm]').forEach(b=>b.onclick=()=>{const v=b.dataset.twtm;document.documentElement.dataset.theme=v;LS.s('lh_theme',v)})}
+ o.querySelectorAll('[data-twtm]').forEach(b=>b.onclick=()=>{const v=b.dataset.twtm;document.documentElement.dataset.theme=v;LS.s('lh_theme',v);LS.s('lh_theme_ts',String(Date.now()+(window._sto||0)))})}
 
 /* ===== تلميحات الصفحات ===== */
 const TIPS={
