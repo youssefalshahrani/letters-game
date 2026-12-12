@@ -1205,3 +1205,7 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @media(max-width:520px){.twb{height:min(640px,84vh)!important}}
 .twb{height:min(540px,86vh)!important}@media(max-width:520px){.twb{height:min(560px,78vh)!important}}
 .admTmd{display:flex;margin-bottom:10px}.admTmd button{flex:1}
+.twb{width:min(600px,100%)!important;height:min(500px,84vh)!important}@media(max-width:520px){.twb{height:min(560px,80vh)!important}}
+@media(min-width:640px){.twl{display:grid!important;grid-template-columns:1fr 1fr}.twli{align-items:flex-start!important}}
+.twb{height:min(470px,84vh)!important}@media(max-width:520px){.twb{height:min(585px,84vh)!important}}
+@media(min-width:521px){.twb{height:min(490px,86vh)!important}}
