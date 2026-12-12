@@ -10,7 +10,7 @@ const kwNames=t=>{const o=[];String(t||'').split(/[\n,،]+/).map(x=>x.trim()).fi
 const KWC=['#FFFFFF','#C9BCFF','#F2C14E','#A9C8FF','#FF9DB5','#B8F0C9','#FFD6A5','#E4E4E4'];
 function kalam(code,role){document.body.dataset.role=role||'';
  if(!code)return kwSetup();
- if(role=='x'||role=='v')return kwView(code);
+ if(role=='x'||role=='v')return kwView(code);if(role=='me')return kwMinePg(code);
  let S=null,CM={},cmK=null,cmU=null,tk=null;
  const watchCM=()=>{if(role=='p')return;const rk=S&&S.rk;if(!rk||rk===cmK)return;cmK=rk;CM={};if(cmU)cmU();cmU=kwCRef(code,rk).on(o=>{CM=o||{};paint()});unsub.push(()=>cmU&&cmU())};
  const paint=()=>{if(!S){app.innerHTML='<div class=card>الجلسة '+esc(code)+' غير موجودة.</div><a href="#"><button class="b g">← القائمة</button></a>';return}
@@ -65,6 +65,9 @@ function kwSpinD(S){if(kwSty(S)=='classic'){const L=kwShuf(S.pool&&S.pool.length
  const ch=[...app.querySelectorAll('.kwpc')],up=()=>{const c=ch[i];if(c){c.classList.add('up');ch.forEach(x=>{if(x!==c)x.classList.add('dim')})}};
  if(late)return up();
  let k=0;const sh=()=>Promise.all(ch.map(c=>c.animate([{translate:'0 0',rotate:'0deg'},{translate:`${(Math.random()-.5)*160}px ${(Math.random()-.5)*110}px`,rotate:`${(Math.random()-.5)*60}deg`},{translate:'0 0',rotate:'0deg'}],{duration:900,easing:'ease-in-out'}).finished)).then(()=>{if(++k<3)return sh();up()});sh()}
+const kwMine=code=>{try{return JSON.parse(localStorage.getItem('lh_kwmine_'+code)||'{}')}catch(e){return{}}};
+function kwMinePg(code){const M=kwMine(code),L=Object.values(M).sort((a,b)=>(a.ts||0)-(b.ts||0));
+ app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#k-${esc(code)}-p"><button class="b g">← رجوع للعبة</button></a><h1>📝 كلامي</h1></div><div class=kwp style="min-height:0;padding-top:0;justify-content:flex-start"><div class=mut style="text-align:center">اللي كتبته في هذي الجلسة، محفوظ على جوالك بس</div>${L.length?L.map((x,i)=>`<div class="card kwnote" style="--i:${i};--r:0deg;background:${KWC[(i+1)%8]};color:#111"><b style="display:block;font-size:20px;margin-bottom:4px">لـ ${esc(x.n||'')}</b>«${esc(x.t)}»</div>`).join(''):'<div class=card style="text-align:center">ما كتبت شي للحين</div>'}</div>`}
 function kwDisplay(code,S,CM){const ph=kwPhase(S),n=Object.values(CM).filter(x=>x&&x.t).length,pu=kwLink(code,'p');
  let h='';
  if(ph=='idle')h=`<div class=kwdi><div class=kwtt>💬 كلام من القلب</div><div class=mut style="font-size:22px">امسحوا الباركود وجهّزوا كلامكم</div><div class=kwqrb>${kwQR(pu,6)}</div></div>`;
@@ -72,7 +75,8 @@ function kwDisplay(code,S,CM){const ph=kwPhase(S),n=Object.values(CM).filter(x=>
  else if(ph=='write')h=`<div class=kwwa><div class="card kwwa1"><div class=mut>طلعت العجلة على</div><div class="kwwan kwpop">${esc(S.cur)}</div><div class=kwwas>اكتبوا له كلمة من جوالاتكم</div></div><div class=kwwa2><div class="card kwwaq"><div class=kwwqr>${kwQR(pu,6)}</div><div class=mut>امسح وابدأ اكتب</div></div><div class="card kwwac"><b>${n}</b><span>كتبوا<small>للحين</small></span></div></div></div>`;
  else{const L=S.show||[];h=`<div class=kwshow><div class=kwsh><span class=mut>طلعت العجلة على</span><div class=kwbig2>${esc(S.cur)}</div></div>${L.length?`<div class=kwwall>${L.map((t,i)=>`<div class="card kwnote" style="--i:${i};--r:${[-3,2,-1,3,-2,1,2,-2][i%8]}deg;background:${KWC[i%8]}">«${esc(t)}»</div>`).join('')}</div>`:'<div class=kwsub>ما أحد كتب له 😅</div>'}</div>`}
  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div>${h}`}
-function kwPhone(code,S){const ph=kwPhase(S),vw=(S.arch||[]).length?`<a href="#k-${code}-v" class="b g" style="width:100%;margin-top:12px">📖 كل الكلام</a>`:'';
+function kwPhone(code,S){try{localStorage.setItem('lh_kwp',code)}catch(e){}gReg('kwp',code,'كلام من القلب');const ph=kwPhase(S),nm=Object.keys(kwMine(code)).length,vw=`<div class=kwpbt>${nm?`<a href="#k-${code}-me" class="b g">📝 كلامي (${nm})</a>`:''}${(S.arch||[]).length?`<a href="#k-${code}-v" class="b g">📖 كل الكلام</a>`:''}</div>`;
+ const _r=()=>{if(!app.querySelector('.kwhome'))app.insertAdjacentHTML('afterbegin','<div class="wd hd kwhome" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div>')};setTimeout(_r);
  if(ph=='show'){const L=S.show||[];app.innerHTML=`<div class=kwp><div class="card kwpn"><div class=mut>الكلام اللي انكتب لـ</div><div class=kwnm>${esc(S.cur)}</div></div>${L.length?`<div class=kwpl>${L.map((t,i)=>`<div class="card kwnote" style="--i:${i};--r:0deg;background:${KWC[i%8]}">«${esc(t)}»</div>`).join('')}</div>`:'<div class=card style="text-align:center">ما أحد كتب له 😅</div>'}<div class=mut style="text-align:center">بعدها تلف العجلة على اللي بعده</div>${vw}</div>`;return}
  if(ph!='write'){app.innerHTML=`<div class="kwp kwmid"><div class="card" style="text-align:center"><div class=big>🎡</div><div class=q>${ph=='spin'?'العجلة تلف…':'انتظر الاسم الجاي'}</div><div class=mut>أول ما يطلع اسم تكتب له على طول</div></div>${vw}</div>`;return}
  const rk=S.rk,k='lh_kwm_'+code+'_'+rk;let mine='';try{mine=localStorage.getItem(k)||''}catch(e){}
@@ -81,7 +85,7 @@ function kwPhone(code,S){const ph=kwPhase(S),vw=(S.arch||[]).length?`<a href="#k
  <textarea id=kwt rows=5 placeholder="اكتب هنا…" aria-label="كلمتك">${esc(mine)}</textarea><div class=mut id=kwl style="text-align:start">${mine.length} حرف${''} · ما يظهر اسمك</div>
  <button class=b id=kws style="width:100%;font-size:22px;padding:16px">أرسل</button></div>`;
  const t=$('#kwt');t.focus();t.oninput=()=>{$('#kwl').textContent=t.value.length+' حرف · ما يظهر اسمك'};
- $('#kws').onclick=async()=>{const v=t.value.trim().slice(0,KW_LEN);if(!v)return t.focus();const b=$('#kws');b.disabled=true;try{localStorage.setItem(k,v)}catch(e){}window._kwEd=null;await kwMy(code,rk).set({t:v,ts:SNOW()});kwPhone(code,S)}}
+ $('#kws').onclick=async()=>{const v=t.value.trim().slice(0,KW_LEN);if(!v)return t.focus();const b=$('#kws');b.disabled=true;try{localStorage.setItem(k,v);const mk='lh_kwmine_'+code,M=JSON.parse(localStorage.getItem(mk)||'{}');M[rk]={n:S.cur,t:v,ts:Date.now()};localStorage.setItem(mk,JSON.stringify(M))}catch(e){}window._kwEd=null;await kwMy(code,rk).set({t:v,ts:SNOW()});kwPhone(code,S)}}
 const kwLoad=src=>new Promise((res,rej)=>{if(document.querySelector(`script[data-v="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.dataset.v=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 const kwLibs=async()=>{await kwLoad('js/vendor/html2canvas.min.js');await kwLoad('js/vendor/jspdf.umd.min.js');await kwLoad('js/vendor/jszip.min.js');try{await document.fonts.ready}catch(e){}};
 const kwDate=t=>{try{return new Date(t||Date.now()).toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'})}catch(e){return''}};
