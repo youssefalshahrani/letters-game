@@ -131,6 +131,9 @@ function qFor(l,ex){let a=allQ().filter(q=>norm(q.l)==norm(l));const b=a.filter(
 const QPRE=/^\s*سؤال تبدأ إجابته بحرف الـ?\s*\(?[^)]*\)?\s*[:：]\s*/;function qStrip(t){return String(t||'').replace(QPRE,'')}function qWithL(t,L){const d=L=='ا'?'أ':L;return d?'سؤال تبدأ إجابته بحرف الـ('+d+'): '+qStrip(t):qStrip(t)}
 function qTxt(S){if(!S||!S.q)return'';const i=S.sel!=null?S.sel:S.psel,L=(i!=null&&S.cells[i]?S.cells[i].l:S.q.l)||'';return qWithL(S.q.q,L)}
 function hintOf(q){if(!q)return'';if(q.h)return q.h;const c=[...String(q.a[0]||'').replace(/\s+/g,'')];if(!c.length)return'';return 'عدد حروف الإجابة: '+c.length+(c.length>2?' · وتنتهي بحرف «'+c[c.length-1]+'»':'')}
+/* iOS/Android: الكيبورد ما يفتح إلا من لمسة؛ نمسكه بحقل مخفي ثابت وننقل التركيز للحقل الجديد */
+function kbHold(){let h=document.getElementById('kbh');if(!h){h=document.createElement('input');h.id='kbh';h.setAttribute('aria-hidden','true');h.tabIndex=-1;h.autocomplete='off';h.style.cssText='position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;pointer-events:none';document.body.appendChild(h)}try{h.focus({preventScroll:true})}catch(e){h.focus()}}
+function kbTo(el){if(!el)return;try{el.focus({preventScroll:true})}catch(e){el.focus()}try{const n=el.value.length;el.setSelectionRange(n,n)}catch(e){}}
 const isBlk=(S,i)=>!!(S&&S.blk&&S.blk.t===i&&SNOW()<S.blk.u);
 function hlog(S,e){if(!S||!S.q)return;S.hl=S.hl||[];let h=S.hl[S.hl.length-1];if(!h||h.k!==S.q.k){const i=S.sel!=null?S.sel:S.psel,L=(i!=null&&S.cells[i]?S.cells[i].l:S.q.l)||'';h={k:S.q.k,l:L,q:qStrip(S.q.q),a:(S.q.a||[])[0]||'',t0:S.q.k,ev:[]};S.hl.push(h);if(S.hl.length>60)S.hl.shift()}
  if(e){e.at=e.at||SNOW();if(e.e=='bz'&&h.ev.some(x=>x.e=='bz'&&x.t===e.t&&Math.abs(x.at-e.at)<50))return h;h.ev.push(e)}return h}
