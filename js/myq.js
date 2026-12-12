@@ -1,8 +1,8 @@
 /* لعبة الحروف — أسئلتي + لوحة المراجعة */
 
-function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=null;
- const rd=()=>({l:$('#ml').value,q:$('#mq').value,a:$('#ma').value,h:$('#mh').value});
- const draw=()=>{const L=myQ(),E=ed?L.find(x=>x.id===ed):null,F=fd||(E?{l:E.l||'',q:E.q,a:E.a.join('، '),h:E.h||''}:{l:'',q:'',a:'',h:''}),by={};L.forEach(x=>(by[x.l||'']=by[x.l||'']||[]).push(x));
+function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=null,curL='',lsEd=null;
+ const rd=()=>({l:$('#ml').value,q:$('#mq').value,a:$('#ma').value,h:$('#mh').value,ls:$('#mls')?$('#mls').value:''});
+ const draw=()=>{const LS=myLists();if(curL&&curL!='_n'&&!LS.some(x=>x.id===curL))curL='';const LA=myQ(),L=LA.filter(x=>!curL||(curL=='_n'?!x.ls:x.ls===curL)),E=ed?LA.find(x=>x.id===ed):null,F=fd||(E?{l:E.l||'',q:E.q,a:E.a.join('، '),h:E.h||'',ls:E.ls||''}:{l:'',q:'',a:'',h:'',ls:curL&&curL!='_n'?curL:''}),by={};L.forEach(x=>(by[x.l||'']=by[x.l||'']||[]).push(x));
   const keys=LET.filter(l=>by[l]).concat(by['']?['']:[]),adm=isAdmin();
   app.innerHTML=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>📝 أسئلتي</h1></div>
   <p class=mut style="margin:0 0 14px">${ME?'أسئلتك محفوظة في حسابك.':'أسئلتك محفوظة على هذا الجهاز (<a href="#login">سجّل دخول</a> عشان تلقاها في أي جهاز).'} وقبل أي جلسة تختار: أسئلة اللعبة، أو تخلطها بأسئلتك، أو أسئلتك بس.</p>
@@ -10,15 +10,16 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
   <div class=mqg><div class=card id=mqf><h2>${E?'✏️ تعديل سؤال':'➕ إضافة سؤال'}</h2>
    <div class="row qadd" style="flex-wrap:nowrap;align-items:flex-start"><div style="width:104px;flex:none">الحرف<select id=ml><option value="">بدون</option>${LET.map(l=>`<option ${F.l==l?'selected':''}>${l}</option>`).join('')}</select></div><div style="flex:1;min-width:0">السؤال<input id=mq autocomplete=off placeholder="ما الحشرة التي تمتص الدم؟" value="${esc(F.q)}"></div></div>
    الإجابات المقبولة <span class=mut>(افصل بينها بفاصلة)</span><input id=ma autocomplete=off placeholder="بعوضة، بعوض" value="${esc(F.a)}">
-   تلميح <span class=mut>(اختياري)</span><input id=mh autocomplete=off value="${esc(F.h)}">
+   تلميح <span class=mut>(اختياري)</span><input id=mh autocomplete=off value="${esc(F.h)}">${LS.length?`القائمة<select id=mls><option value="">بدون قائمة</option>${LS.map(x=>`<option value="${x.id}" ${F.ls==x.id?'selected':''}>${esc(x.t)}</option>`).join('')}</select>`:''}
    <div class=mut style="font-size:12px;margin:-4px 0 10px">بدون حرف يعني السؤال يطلع في تحدي الأسئلة بس. وما تحتاج تكتب «سؤال تبدأ إجابته بحرف…»، تنضاف لحالها.</div>
    ${warn?`<div class=mqw>${warn}</div>`:''}
    <div class=row><button class=b id=msv style="flex:1">${E?'حفظ التعديل':'إضافة'}</button>${E?'<button class="b g" id=mcx>إلغاء</button>':''}</div></div>
   <div class=card><h2>📂 رفع ملف JSON</h2><div class=mut style="margin-bottom:8px">الأسئلة اللي في الملف تنضاف على أسئلتك، والمكرر ما ينضاف.</div><input type=file id=mjf accept=".json,application/json">${rep?`<div class=mqr>${rep}</div>`:''}
    <div class=row style="margin-top:6px"><button class="b g sm" id=mtut>📖 ${tut?'إخفاء الشرح':'طريقة كتابة الملف'}</button><button class="b g sm" id=mex>⬇ نزّل مثال</button>${L.length?'<button class="b g sm" id=mexp>⬇ تصدير أسئلتي</button>':''}</div>
    ${tut?`<div class=mtut><p>الملف قائمة أسئلة، وكل سؤال فيه:</p><ul><li><code>id</code> رقم السؤال <span class=mut>(اختياري)</span></li><li><code>q</code> السؤال</li><li><code>a</code> الإجابات المقبولة، أكثر من وحدة عشان الكتابات المختلفة</li><li><code>l</code> الحرف اللي تبدأ فيه الإجابة <span class=mut>(اختياري، بدونه يطلع في تحدي الأسئلة بس)</span></li><li><code>h</code> تلميح <span class=mut>(اختياري)</span></li></ul><pre dir=ltr>${esc(JSON.stringify(MYQ_EX,null,1))}</pre><p class=mut>هذي نفس صيغة ملف <code>questions.json</code> حق اللعبة، فتقدر تنسخ منه وتعدّل. و<code>id</code> اختياري، ولو كتبت «سؤال تبدأ إجابته بحرف الـ(…):» في بداية السؤال تنشال لحالها لأن اللعبة تضيفها.</p></div>`:''}</div></div>
-  <div class=card><div class="row mqh"><h2 style="margin:0;flex:1">أسئلتي (${L.length})</h2>${L.length?`<input id=mfl placeholder="بحث" autocomplete=off><button class="b g sm" id=msa>💡 اقترح الكل للعبة</button><button class="b g sm" id=mda>حذف الكل</button>`:''}</div>
-   ${L.length?keys.map(l=>`<div class=mqk><span class=l>${l||'بدون حرف'}</span>${by[l].map(x=>`<div class="ql mqi" data-t="${esc(nm(x.q+' '+x.a.join(' ')))}"><div style="min-width:0"><div>${esc(x.q)}</div><div class=mut>${esc(x.a.join('، '))}${x.h?' · 💡 '+esc(x.h):''}</div></div><div class=mqa><button class="b g sm" data-me="${x.id}" title="تعديل">✏️</button><button class="b g sm" data-ms="${x.id}" ${x.sg?'disabled':''}>${x.sg?'✓ انقترح':'💡 اقترح'}</button><button class="b g sm" data-md="${x.id}" title="حذف">✕</button></div></div>`).join('')}</div>`).join(''):'<p class=mut style="margin:10px 0 0">ما أضفت أسئلة للحين. ابدأ من النموذج فوق أو ارفع ملف.</p>'}</div>
+  <div class="card mqls"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">🗂 قوائم الأسئلة</h2><button class="b g sm" id=mlnew>＋ قائمة جديدة</button></div><div class=mut style="margin-bottom:10px">سوّ قائمة لكل موضوع (رياضة، عائلة، دوام…) وقبل أي جولة تختار القائمة اللي تبغاها.</div>${lsEd!=null?`<div class=row style="margin-bottom:10px;flex-wrap:nowrap"><input id=mlt maxlength=40 placeholder="اسم القائمة" value="${esc(lsEd?((LS.find(x=>x.id===lsEd)||{}).t||''):'')}" style="margin:0;flex:1"><button class="b sm" id=mlsv>حفظ</button><button class="b g sm" id=mlcx>إلغاء</button></div>`:''}<div class=qlp>${[['','الكل',LA.length]].concat(LS.map(x=>[x.id,x.t,LA.filter(q=>q.ls===x.id).length])).concat(LS.length&&LA.some(q=>!q.ls)?[['_n','بدون قائمة',LA.filter(q=>!q.ls).length]]:[]).map(([id,t,c])=>`<button type=button data-cl="${id}" class="${curL==id?'on':''}">${esc(t)} <small>${c}</small></button>`).join('')}</div>${curL&&curL!='_n'?`<div class=row style="margin-top:10px;gap:8px"><button class="b g sm" id=mlren>✏️ تغيير الاسم</button><button class="b g sm" id=mldel>✕ حذف القائمة</button></div>`:''}</div>
+  <div class=card><div class="row mqh"><h2 style="margin:0;flex:1">${curL?esc(curL=='_n'?'بدون قائمة':qlName(curL)):'أسئلتي'} (${L.length})</h2>${L.length?`<input id=mfl placeholder="بحث" autocomplete=off><button class="b g sm" id=msa>💡 اقترح الكل للعبة</button><button class="b g sm" id=mda>حذف الكل</button>`:''}</div>
+   ${L.length?keys.map(l=>`<div class=mqk><span class=l>${l||'بدون حرف'}</span>${by[l].map(x=>`<div class="ql mqi" data-t="${esc(nm(x.q+' '+x.a.join(' ')))}"><div style="min-width:0"><div>${esc(x.q)}</div><div class=mut>${esc(x.a.join('، '))}${x.h?' · 💡 '+esc(x.h):''}${!curL&&x.ls&&qlName(x.ls)?` · 🗂 ${esc(qlName(x.ls))}`:''}</div></div><div class=mqa><button class="b g sm" data-me="${x.id}" title="تعديل">✏️</button><button class="b g sm" data-ms="${x.id}" ${x.sg?'disabled':''}>${x.sg?'✓ انقترح':'💡 اقترح'}</button><button class="b g sm" data-md="${x.id}" title="حذف">✕</button></div></div>`).join('')}</div>`).join(''):'<p class=mut style="margin:10px 0 0">ما أضفت أسئلة للحين. ابدأ من النموذج فوق أو ارفع ملف.</p>'}</div>
   ${adm?'<p style="text-align:center"><a href="#adm" class=mut>🛡 لوحة التحكم</a></p>':''}`;
   const keep=()=>{fd=rd();draw()};
   $('#msv').onclick=()=>{const v=rd(),l=v.l,q=qStrip(v.q.trim()),a=v.a.split(/[,،]/).map(x=>x.trim()).filter(Boolean),h=v.h.trim();
@@ -26,15 +27,21 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
    const L=myQ(),k=JSON.stringify([l,q,a,h]);
    if(L.some(x=>x.id!==ed&&nm(x.q)==nm(q))){warn='هذا السؤال موجود عندك من قبل';return keep()}
    if(!startsL(a,l)&&wk!==k){warn=`ولا إجابة تبدأ بحرف «${l}». إذا متأكد اضغط ${ed?'حفظ':'إضافة'} مرة ثانية`;wk=k;return keep()}
-   if(ed){const x=L.find(x=>x.id===ed);if(x)Object.assign(x,{l,q,a,h,sg:0})}else L.unshift({id:qid(),l,q,a,h});
+   const ls=v.ls||'';if(ed){const x=L.find(x=>x.id===ed);if(x)Object.assign(x,{l,q,a,h,ls,sg:0})}else L.unshift({id:qid(),l,q,a,h,ls});
    if(myQSave(L)){ed=null;fd=null;warn=null;wk=null;draw();const f=$('#mq');f&&f.focus()}};
   $('#mq').onkeydown=$('#ma').onkeydown=$('#mh').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#msv').click()}};
   const cx=$('#mcx');if(cx)cx.onclick=()=>{ed=null;fd=null;warn=null;draw()};
+  document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{fd=rd();curL=b.dataset.cl;lsEd=null;draw()});
+  $('#mlnew').onclick=()=>{fd=rd();lsEd='';draw();$('#mlt').focus()};
+  const mr=$('#mlren');if(mr)mr.onclick=()=>{fd=rd();lsEd=curL;draw();$('#mlt').focus()};
+  const mc=$('#mlcx');if(mc)mc.onclick=()=>{fd=rd();lsEd=null;draw()};
+  const ms=$('#mlsv'),mt=$('#mlt');if(ms){const sv=()=>{const t=mt.value.trim().slice(0,40);if(!t)return mt.focus();const A=myLists();if(lsEd){const x=A.find(z=>z.id===lsEd);if(x)x.t=t}else{const id=qid('L');A.push({id,t});curL=id}myListsSave(A);fd=rd();if(!lsEd&&fd)fd.ls=curL;lsEd=null;draw()};ms.onclick=sv;mt.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();sv()}}}
+  const md=$('#mldel');if(md)md.onclick=()=>dblTap(md,'الأسئلة تبقى، بس القائمة تنحذف. اضغط مرة ثانية',()=>{const id=curL;myListsSave(myLists().filter(x=>x.id!==id));myQSave(myQ().map(x=>x.ls===id?Object.assign({},x,{ls:''}):x));curL='';fd=null;draw()});
   $('#mtut').onclick=()=>{fd=rd();tut=!tut;draw()};$('#mex').onclick=()=>dlJson('example-questions.json',MYQ_EX);
   const ex=$('#mexp');if(ex)ex.onclick=()=>dlJson('my-questions.json',myQ().map((x,i)=>{const o={id:'m'+(i+1)};if(x.l)o.l=x.l;o.q=x.q;o.a=x.a;if(x.h)o.h=x.h;return o}));
   $('#mjf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{fd=rd();let P;try{P=parseMyJson(JSON.parse(r.result))}catch(err){rep='❌ الملف مو JSON صحيح. افتح «طريقة كتابة الملف» وقارنه بالمثال';return draw()}
     if(!P.length){rep='❌ ما لقيت أسئلة صالحة في الملف. كل سؤال لازم يكون فيه q و a';return draw()}
-    const L=myQ(),seen=new Set(L.map(x=>nm(x.q)));let add=0,dup=0;P.forEach(x=>{const k=nm(x.q);if(seen.has(k)){dup++;return}seen.add(k);L.push({id:qid(),...x});add++});
+    const L=myQ(),seen=new Set(L.map(x=>nm(x.q)));let add=0,dup=0;P.forEach(x=>{const k=nm(x.q);if(seen.has(k)){dup++;return}seen.add(k);L.push({id:qid(),...x,ls:curL&&curL!='_n'?curL:''});add++});
     if(myQSave(L))rep=`✅ انضاف ${add} سؤال${dup?` · ${dup} مكرر ما انضاف`:''}`;draw()};r.readAsText(f,'utf-8')};
   const fl=$('#mfl');if(fl)fl.oninput=()=>{const t=nm(fl.value);document.querySelectorAll('.mqi').forEach(r=>r.style.display=!t||r.dataset.t.includes(t)?'':'none');document.querySelectorAll('.mqk').forEach(g=>g.style.display=[...g.querySelectorAll('.mqi')].some(r=>r.style.display!='none')?'':'none')};
   document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{ed=b.dataset.me;fd=null;warn=null;wk=null;draw();$('#mqf').scrollIntoView({behavior:'smooth',block:'start'});$('#mq').focus()});

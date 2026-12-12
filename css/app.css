@@ -1064,3 +1064,28 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwcur .kwcd,.kwmid .kwcd{min-height:0;padding:6px;gap:10px}
 .kwcur .kwcdm,.kwmid .kwcdm{font-size:20px}
 .kwcur .kwcdn,.kwmid .kwcdn{font-size:96px}
+.sqhm{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wzf{background:none!important;border-top:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:static}
+.wzo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wzo2 .wzo,.wzo3 .wzo{margin:0!important}
+.wzo2 .wzo{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 8px!important;position:relative}.wzo2 .wzok{position:absolute;top:8px;left:8px;width:24px;height:24px}
+
+/* chooser tiles: compact, readable, aligned */
+.kwpk,.xpk{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;box-sizing:border-box;margin-top:14px}
+.kwpk .kwpo,.xpk .kwpo{aspect-ratio:auto!important;min-height:0!important;flex-direction:row!important;justify-content:flex-start!important;text-align:start!important;gap:18px!important;padding:26px 24px!important}
+.kwpk .kwpo b,.xpk .kwpo b{font-size:clamp(22px,2.2vw,28px)}.kwpk .kwpo small,.xpk .kwpo small{font-size:clamp(15px,1.3vw,17px);line-height:1.6;margin-top:6px}
+.kwpk .kwpi,.xpk .kwpi{width:72px;height:72px;font-size:36px;border-radius:20px}
+@media(max-width:700px){.kwpk,.xpk{grid-template-columns:1fr!important}.kwpk .kwpo,.xpk .kwpo{padding:24px 20px!important}}
+.card.kws{box-sizing:border-box;margin-inline:auto!important}
+/* align page content with the header row (back button ↔ settings) */
+body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body:not([data-pg=""]) #app>.gtab,body:not([data-pg=""]) #app>.ssh,body:not([data-pg=""]) #app>.kwpbt{width:calc(var(--s)*2 + 14px);max-width:100%;margin-inline:auto;box-sizing:border-box}
+@media(max-width:760px){.kwwa{height:auto!important;min-height:0!important;padding:0 0 24px}.kwwa1{min-height:38vh;padding:22px!important}.kwwa2{gap:14px}.kwwaq{padding:20px!important}.kwwqr{height:auto!important;width:min(72vw,300px)!important;aspect-ratio:1}.kwwan{font-size:clamp(56px,16vw,110px)}.kwwac b{font-size:56px}}
+@media(max-width:700px){.hrow{flex-direction:column;align-items:stretch;padding:0 4px}.hrow .rsm{width:100%;box-sizing:border-box;justify-content:center;text-align:center}}
+.qlp{display:flex;flex-wrap:wrap;gap:8px}.qlp button{font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}.qlp button small{opacity:.6;margin-inline-start:4px}.qlp button.on{background:var(--g1);color:#fff;border-color:transparent}[data-sk=brutal] .qlp button{border:2px solid var(--bd)}
+
+.skw{display:flex;flex-direction:column;gap:14px;width:calc(var(--s)*2 + 14px);max-width:100%;margin:14px auto 0}
+.skc{display:flex;flex-direction:column;gap:12px;padding:22px!important;margin:0!important}.skc i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--tx) 8%,transparent) 25%,color-mix(in srgb,var(--tx) 16%,transparent) 50%,color-mix(in srgb,var(--tx) 8%,transparent) 75%);background-size:200% 100%;animation:skS 1.2s linear infinite}
+.skc i:first-child{width:40%;height:22px}.skc i:nth-child(2){width:90%}.skc i:nth-child(3){width:70%}
+@keyframes skS{from{background-position:200% 0}to{background-position:-200% 0}}
+.skn{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9998;display:flex!important;align-items:center;gap:12px;padding:12px 16px!important;margin:0!important;max-width:92vw;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.hshr{display:flex!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0!important}.hshb{display:flex;gap:8px}.hshb .b{min-width:110px;text-align:center;justify-content:center}
+.skn{width:min(520px,92vw);box-sizing:border-box;justify-content:space-between}.skn span{flex:1}.skn .b{white-space:nowrap}#app>.skw:first-child{margin-top:72px}
