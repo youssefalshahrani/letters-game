@@ -1027,3 +1027,4 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kxl .kwpg{display:flex;flex-direction:column;padding:56px 64px}.kxl .kwxc{flex:1;padding:26px 32px}.kxl .kwxcn{font-size:60px!important;margin-bottom:14px}.kxl .kwxl{font-size:26px!important;padding:16px 0!important}.kxl .kwxt{font-size:52px}
 .kwhome+.kwp{padding-top:0;min-height:calc(100vh - 210px);min-height:calc(100dvh - 210px)}
 .kwpbt{display:flex;flex-direction:column;gap:8px;margin-top:4px}.kwpbt .b{width:100%;box-sizing:border-box;text-align:center;justify-content:center}
+.hrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 4px}.hrow .rsm{margin:0!important}.hrow:empty{display:none}
