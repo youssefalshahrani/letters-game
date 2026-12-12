@@ -1191,3 +1191,6 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 [data-sk=brutal] .twhd .twi{border:2px solid var(--bd);box-shadow:3px 3px 0 var(--bd);background:var(--g1)}
 [data-sk=brutal] .twbar{border:2px solid var(--bd);height:10px}
 .sttour{flex-direction:column!important}.sttour .b{width:100%!important;flex:none!important;font-size:15px!important;padding:12px!important;white-space:nowrap}
+.hcmf>.hcmb{overflow:hidden}.hcmf.hcin>.hcmb{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hcmf.hcin>.hcmb input,.hcmf.hcin>.hcmb textarea{margin:0;width:100%;box-sizing:border-box}
+.admAn{display:flex;flex-wrap:wrap;gap:6px}.admAn button{flex:1 1 auto}
+.hcmg{align-items:start!important}
