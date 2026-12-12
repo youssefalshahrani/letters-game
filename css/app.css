@@ -876,3 +876,22 @@ a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-it
 [data-sk=tiles] .wzh,[data-sk=tiles] .wzpl,[data-sk=tiles] .wzl{color:var(--felt)}[data-sk=tiles] .wzh p,[data-sk=tiles] .wzpl span+span{color:var(--feltm)}
 [data-sk=tiles] .wzf{background:var(--bg)}
 [data-sk=rakaya] .wzf,[data-sk=aurora] .wzf{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* ===== ركايا: أزرار بدون إطار غامق ===== */
+[data-sk=rakaya] .b.g{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+[data-sk=rakaya] .b.g:hover{background:rgba(255,255,255,.18)}
+[data-sk=rakaya] .b::after{display:none}
+[data-sk=rakaya] .b.r{border:0}
+[data-sk=rakaya] .wzf{background:none!important;border-top:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-sk=rakaya] .wzc{border-color:rgba(255,255,255,.35)}
+[data-sk=rakaya] input,[data-sk=rakaya] select,[data-sk=rakaya] textarea{border:1px solid rgba(255,255,255,.22)}
+@media(max-width:759px){[data-sk=rakaya] .wzf{background:linear-gradient(180deg,transparent,var(--bg) 35%)!important}}
+.wzadd input:focus::placeholder{color:transparent}
+.wzo3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wzo3 .wzo{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 8px!important;position:relative}
+.wzo3 .wzot b{font-size:16px}.wzo3 .wzot small{font-size:12px}
+.wzo3 .wzok{position:absolute;top:8px;left:8px;width:24px;height:24px}
+.blkb{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px;padding:8px 14px;border-radius:14px;background:#D9534F;color:#fff;font-weight:800;font-size:clamp(16px,1.8vw,24px);box-shadow:inset 0 0 0 3px var(--c)}
+.blkn{display:inline-grid;place-items:center;min-width:1.8em;height:1.8em;border-radius:50%;background:#fff;color:#D9534F;font-size:1.2em;font-variant-numeric:tabular-nums}
+.sq.sqhid{position:relative}.sq.sqhid svg{filter:blur(18px);opacity:.25}
+.sqhm{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,2.4vw,34px);font-weight:800;z-index:2}
