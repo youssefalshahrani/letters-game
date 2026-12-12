@@ -1038,3 +1038,8 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 @media(max-width:760px){.kwwa{height:auto}}
 [data-sk=brutal] .kwpc{border:3px solid #111;box-shadow:4px 4px 0 #111}.kwpc{color:inherit}
 .kwwa{margin-top:24px!important;height:calc(100vh - 160px);height:calc(100dvh - 160px)}
+
+.xpk{display:grid;grid-template-columns:1fr 1fr;gap:14px}.xpk .kwpo{aspect-ratio:auto!important;min-height:220px}.xpk .kwpo{font:inherit;color:inherit;cursor:pointer;border:inherit}
+.xfrl{display:flex;flex-direction:column;gap:4px;margin:0!important;padding:10px 14px!important}.xfri{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}.xfri input{width:20px;height:20px;margin:0;accent-color:var(--g1)}
+/* full container width */
+.wz,.xset,.kwpk,.kws{max-width:none!important}

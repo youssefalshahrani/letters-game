@@ -28,17 +28,35 @@ function soloPage(){let E=null,st='home',qs=[],qi=0,res=[],t0=0,tick=null,fb=nul
   try{const d=await db.doc('lb/solo/'+id).get(),old=d.exists?d.data():null;if(soloBetter(me,old)){await db.doc('lb/solo/'+id).set(me);saved={best:1}}else{if(old&&old.n!==me.n)await db.doc('lb/solo/'+id).set(Object.assign({},old,{n:me.n}));saved={old}}}catch(e){saved={err:1}}if(st=='end')draw()}
  draw()}
 function xsetup(mode){
- const bell=mode=='bell';
- app.innerHTML=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>${bell?'🔔 الجرس':'💡 تحدي الأسئلة'}</h1></div>
- ${bell?'':`<a href="#xs" class="card xset sopn"><span class=sopi>🙋</span><span style="flex:1"><b>العب لوحدك</b><small>${SOLO_N} أسئلة وتدخل ترتيب الموقع كله</small></span><span class=sopa>←</span></a>`}<div class="card xset"><h2>${bell?'جولة جديدة':'جولة مع أصحابك'}</h2>اسم الجولة<input id=xn value="${bell?'الجرس':'تحدي الأسئلة'}">
- ${bell?'<p class=mut>الحكم يسأل بصوته، والمتسابقين يضغطون الجرس بس. أول واحد عنده 5 ثواني يجاوب، وبعدها الحكم يقرر صح ولا غلط.</p>':`<div style="margin:4px 0 6px">عدد الأسئلة</div><div class=cq id=xc>${[5,10,15,20].map(k=>`<button type=button data-k=${k} class="${k==10?'on':''}">${k}</button>`).join('')}</div><div style="margin:12px 0 6px">وقت كل سؤال</div><div class=cq id=xt><button type=button data-t=0 class=on>بدون وقت</button><button type=button data-t=10>10 ثواني</button></div><div id=qmw></div>`}
- <div class="mut xrule">النقاط: الإجابة الصح 10 · وأسرع ثلاثة يجاوبون صح ياخذون +3 / +2 / +1 · الغلط صفر</div>
- <button class=b id=xgo style="width:100%">إنشاء الجولة</button></div>`;
- let cnt=10,tl=0,qm='off';if($('#qmw')){$('#qmw').innerHTML=qmPick(qm,0);qmBind(v=>qm=v)}document.querySelectorAll('#xt [data-t]').forEach(b=>b.onclick=()=>{tl=+b.dataset.t;document.querySelectorAll('#xt button').forEach(x=>x.classList.toggle('on',x===b))});document.querySelectorAll('#xc [data-k]').forEach(b=>b.onclick=()=>{cnt=+b.dataset.k;document.querySelectorAll('#xc button').forEach(x=>x.classList.toggle('on',x===b))});
- $('#xgo').onclick=async()=>{$('#xgo').disabled=true;GQ=bell?null:gqFrom(qm);const qs=bell?[]:await xPickQs(cnt);GQ=null;if(!bell&&!qs.length){$('#xgo').disabled=false;return alert('ما لقيت أسئلة')}
-  const code=Math.random().toString(36).slice(2,7).toUpperCase();
-  const S={mode,name:($('#xn').value||'').trim()||(bell?'الجرس':'تحدي الأسئلة'),qs,n:bell?0:qs.length,bell,tl:bell?0:tl,ph:'lobby',qi:-1,P:{},A:{},rdy:{},kick:{},v:1,ts:SNOW()};
-  await db.doc('xg/'+code).set(S);try{localStorage.setItem('lh_xlast',code)}catch(e){}location.hash='x-'+code+'-ref'}}
+ const bell=mode=='bell',W={step:bell?2:1,name:bell?'الجرس':'تحدي الأسئلة',cnt:10,tl:0,qm:'off',inv:{fr:0,link:1,qr:1},sel:{}};
+ const steps=()=>bell?[2,5]:[1,2,3,4,5],NM=['طريقة اللعب','اسم الجولة','الأسئلة والوقت','مصدر الأسئلة','دعوة اللاعبين'];
+ const opt=(k,on,ic,t,d)=>`<button type=button class="card wzo${on?' on':''}" data-o="${k}"><span class=wzoi>${ic}</span><span class=wzot><b>${t}</b><small>${d}</small></span>${on?'<span class=wzok>✓</span>':''}</button>`;
+ function body(){const s=W.step;
+  if(s==1)return`<div class=wzh><h2>كيف تبغى تلعب؟</h2><p>لوحدك وتدخل ترتيب الموقع، أو جولة مع أصحابك</p></div><div class=xpk><a href="#xs" class="card kwpo"><span class=kwpi>🙋</span><span><b>لوحدك</b><small>${SOLO_N} أسئلة وتدخل ترتيب الموقع كله</small></span></a><button type=button class="card kwpo" id=xfr><span class=kwpi>👥</span><span><b>مع أصحابك</b><small>تسوي جولة وأصحابك يدخلون من جوالاتهم</small></span></button></div>`;
+  if(s==2)return`<div class=wzh><h2>اسم الجولة</h2><p>${bell?'الحكم يسأل بصوته، والمتسابقين يضغطون الجرس. أول واحد عنده ٥ ثواني يجاوب.':'يطلع للاعبين في جوالاتهم'}</p></div><label class=wzl>اسم الجولة<input id=wzn value="${esc(W.name)}" maxlength=40></label>`;
+  if(s==3)return`<div class=wzh><h2>الأسئلة والوقت</h2><p>كم سؤال، وكم وقت لكل سؤال</p></div><div class=wzl>عدد الأسئلة</div><div class=wzq>${[5,10,15,20].map(k=>`<button type=button class="b${W.cnt==k?'':' g'}" data-c=${k}>${k}</button>`).join('')}</div><div class=wzl>وقت كل سؤال</div>`+opt('t:0',W.tl==0,'♾️','بدون وقت','الحكم ينتقل للسؤال اللي بعده متى ما بغى')+opt('t:10',W.tl==10,'⏱️','10 ثواني','كل سؤال له ١٠ ثواني وبعدها يقفل')+`<div class="mut xrule">النقاط: الإجابة الصح 10 · وأسرع ثلاثة يجاوبون صح ياخذون +3 / +2 / +1 · الغلط صفر</div>`;
+  if(s==4)return`<div class=wzh><h2>مصدر الأسئلة</h2><p>من أسئلة اللعبة أو من أسئلتك اللي أضفتها</p></div>`+opt('q:off',W.qm=='off','📚','أسئلة اللعبة','آلاف الأسئلة من كل الحروف')+opt('q:mix',W.qm=='mix','🔀','اللعبة + أسئلتي','يخلط أسئلتك مع أسئلة اللعبة · عندك '+myQ().length)+opt('q:only',W.qm=='only','📝','أسئلتي بس','بس الأسئلة اللي أضفتها · عندك '+myQ().length)+`<a href="#m" class="b g wzmq">📝 تعديل أسئلتي</a>`;
+  if(s==5){const F=ME?Object.entries(NT.fr).sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n),'ar')):[];return`<div class=wzh><h2>كيف يدخلون اللاعبين؟</h2><p>اختر واحد أو أكثر. الرابط والباركود يطلعون لك بعد ما تنشئ الجولة</p></div>`
+   +opt('i:fr',W.inv.fr,'👥','من أصدقائي','يوصلهم إشعار ويدخلون على طول')+(W.inv.fr?`<div class="card xfrl">${!ME?'<p class=mut style="margin:0">لازم تسجّل دخول عشان تدعو أصدقائك. <a href="#login">تسجيل الدخول</a></p>':F.length?F.map(([id,f])=>`<label class=xfri><input type=checkbox data-f="${id}" ${W.sel[id]?'checked':''}><b>${esc(f.n)}</b></label>`).join(''):'<p class=mut style="margin:0">ما عندك أصدقاء للحين. <a href="#login">إضافة صديق</a></p>'}</div>`:'')
+   +opt('i:link',W.inv.link,'🔗','رابط','تنسخه أو ترسله في الواتساب')+opt('i:qr',W.inv.qr,'📱','باركود','يمسحونه من الشاشة')}}
+ function draw(){const S=steps(),k=S.indexOf(W.step),last=k==S.length-1;
+  app.innerHTML=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>${bell?'🔔 الجرس':'💡 تحدي الأسئلة'}</h1></div><div class=wz>${W.step==1?'':`<div class=wzp><div class=wzpl><span>الخطوة ${k+1} من ${S.length} · ${NM[W.step-1]}</span><span>${last?'جاهزين':NM[S[k+1]-1]+' ←'}</span></div><div class=wzpb>${S.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div></div>`}<div class=wzb>${body()}</div>${W.step==1?'':`<div class=wzf>${k?'<button type=button class="b g" id=wzb>السابق</button>':''}<button type=button class=b id=wzx>${last?'▶ إنشاء الجولة':'التالي'}</button></div>`}</div>`;
+  bind()}
+ function bind(){const ni=$('#wzn');if(ni)ni.oninput=()=>W.name=ni.value;
+  const fr=$('#xfr');if(fr)fr.onclick=()=>{W.step=2;draw()};
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{W.cnt=+b.dataset.c;draw()});
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const[t,v]=b.dataset.o.split(':');if(t=='t')W.tl=+v;if(t=='q')W.qm=v;if(t=='i')W.inv[v]=W.inv[v]?0:1;draw()});
+  document.querySelectorAll('[data-f]').forEach(b=>b.onchange=()=>{W.sel[b.dataset.f]=b.checked});
+  const bk=$('#wzb');if(bk)bk.onclick=()=>{const S=steps();W.step=S[S.indexOf(W.step)-1];draw()};
+  const nx=$('#wzx');if(nx)nx.onclick=async()=>{const S=steps(),k=S.indexOf(W.step);if(k<S.length-1){W.step=S[k+1];draw();scrollTo(0,0);return}
+   nx.disabled=true;GQ=bell?null:gqFrom(W.qm);const qs=bell?[]:await xPickQs(W.cnt);GQ=null;if(!bell&&!qs.length){nx.disabled=false;return alert('ما لقيت أسئلة')}
+   const code=Math.random().toString(36).slice(2,7).toUpperCase();
+   const St={mode,name:(W.name||'').trim()||(bell?'الجرس':'تحدي الأسئلة'),qs,n:bell?0:qs.length,bell,tl:bell?0:W.tl,ph:'lobby',qi:-1,P:{},A:{},rdy:{},kick:{},v:1,ts:SNOW(),invm:W.inv};
+   await db.doc('xg/'+code).set(St);try{localStorage.setItem('lh_xlast',code)}catch(e){}
+   if(W.inv.fr&&ME){for(const id of Object.keys(W.sel).filter(x=>W.sel[x]&&NT.fr[x])){try{await db.doc('inv/'+id+'/'+qid('i')).set({from:ME.id,fn:ME.n,kind:'quiz',title:St.name,go:'#x-'+code+'-p',ts:SNOW()})}catch(e){}}}
+   location.hash='x-'+code+'-ref'}}
+ draw()}
+
 async function xPickQs(cnt){await loadExtQuestions();try{const bd=await db.doc('bank/main').get();setBK(bd.exists?JSON.parse(JSON.stringify(bd.data())):null)}catch(e){}
  const all=allQ().slice().sort(()=>R()-.5),qs=[],used=new Set;
  for(const q of all){if(qs.length>=cnt)break;if(used.has(q.l))continue;used.add(q.l);qs.push({q:q.q,a:q.a,l:q.l})}
