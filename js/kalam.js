@@ -69,7 +69,7 @@ function kwDisplay(code,S,CM){const ph=kwPhase(S),n=Object.values(CM).filter(x=>
  let h='';
  if(ph=='idle')h=`<div class=kwdi><div class=kwtt>💬 كلام من القلب</div><div class=mut style="font-size:22px">امسحوا الباركود وجهّزوا كلامكم</div><div class=kwqrb>${kwQR(pu,6)}</div></div>`;
  else if(ph=='spin'){if(app.querySelector('.kwstg[data-rk="'+S.rk+'"]'))return;return kwSpinD(S)}
- else if(ph=='write')h=`<div class=kwdi><div class=mut style="font-size:22px">طلعت العجلة على</div><div class="kwbig kwpop">${esc(S.cur)}</div><div class=kwsub>اكتبوا له كلمة من جوالاتكم</div><div class=kwcnt><b>${n}</b> كتبوا</div><div class=kwqrs>${kwQR(pu,4)}</div></div>`;
+ else if(ph=='write')h=`<div class=kwwa><div class="card kwwa1"><div class=mut>طلعت العجلة على</div><div class="kwwan kwpop">${esc(S.cur)}</div><div class=kwwas>اكتبوا له كلمة من جوالاتكم</div></div><div class=kwwa2><div class="card kwwaq"><div class=kwwqr>${kwQR(pu,6)}</div><div class=mut>امسح وابدأ اكتب</div></div><div class="card kwwac"><b>${n}</b><span>كتبوا<small>للحين</small></span></div></div></div>`;
  else{const L=S.show||[];h=`<div class=kwshow><div class=kwsh><span class=mut>طلعت العجلة على</span><div class=kwbig2>${esc(S.cur)}</div></div>${L.length?`<div class=kwwall>${L.map((t,i)=>`<div class="card kwnote" style="--i:${i};--r:${[-3,2,-1,3,-2,1,2,-2][i%8]}deg;background:${KWC[i%8]}">«${esc(t)}»</div>`).join('')}</div>`:'<div class=kwsub>ما أحد كتب له 😅</div>'}</div>`}
  app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div>${h}`}
 function kwPhone(code,S){const ph=kwPhase(S),vw=(S.arch||[]).length?`<a href="#k-${code}-v" class="b g" style="width:100%;margin-top:12px">📖 كل الكلام</a>`:'';
