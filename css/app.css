@@ -966,3 +966,5 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwpl{display:flex;flex-direction:column;gap:10px}.kwpl .kwnote{margin:0!important;transform:none}
 .admEd input,.admEd select{margin:6px 0 0}
 [data-sk=brutal] .kwpo{border:3px solid var(--bd)!important;box-shadow:5px 5px 0 var(--bd)!important}
+
+.lgil{text-decoration:none;color:inherit;border-radius:14px;transition:.15s}.lgil:hover{background:color-mix(in srgb,var(--g1) 14%,transparent)}

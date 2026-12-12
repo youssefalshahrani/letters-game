@@ -278,7 +278,7 @@ function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
   if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>•••• ${esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
    <div style="text-align:start;margin-top:16px">الاسم<div class=row style="flex-wrap:nowrap"><input id=lgn value="${esc(ME.n)}" maxlength=30 style="margin:0;flex:1"><button class="b g" id=lgs style="flex:none">حفظ</button></div></div>
-   <div class=lgi><div><b>${myQ().length}</b><span class=mut>سؤال في «أسئلتي»</span></div><div><b id=lgsn>…</b><span class=mut>جلسة</span></div></div>
+   <div class=lgi><a href="#m" class=lgil><b>${myQ().length}</b><span class=mut>📝 أسئلتي</span></a><a href="#s" class=lgil><b id=lgsn>…</b><span class=mut>📂 جلساتي</span></a></div>
    <p class=mut style="margin:0 0 14px">كل شي محفوظ في حسابك، وتلقاه في أي جهاز تسجّل فيه بنفس الرقم.</p>
    <button class="b g" id=lgo style="width:100%">تسجيل الخروج</button></div>`+friendsCard();friendsBind();
    idxGet(IDXP()).then(a=>{const e=$('#lgsn');if(e)e.textContent=a.length});
@@ -289,7 +289,7 @@ function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
    ${nm?`<div class=lgph><span>رقم الجوال</span><b dir=ltr>${esc(F.p)}</b><button class="b g sm" id=lgch>تغيير</button></div>
    الاسم<input id=lgn maxlength=30 autocomplete=nickname placeholder="اسمك" value="${esc(F.n)}">`:`رقم الجوال<input id=lgp type=tel inputmode=numeric class=phin placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}"><div class="mut lgc10" id=lgpc>${F.p.length}/10</div>`}
    ${msg?`<div class=mqw>${msg}</div>`:''}<button class=b id=lgb style="width:100%">${nm?'إنشاء الحساب':'متابعة'}</button>
-   ${nm?'':'<p class=mut style="font-size:12px;margin:12px 0 0">لو عندك حساب بنفس الرقم يدخلك على طول. وأي أسئلة أو جلسات على هذا الجهاز تنتقل لحسابك.</p>'}</div>`;
+   ${nm?'':'<p class=mut style="font-size:12px;margin:12px 0 0">لو عندك حساب بنفس الرقم يدخلك على طول. وأي أسئلة أو جلسات على هذا الجهاز تنتقل لحسابك.</p>'}</div><a href="#m" class="b g" style="width:100%;max-width:520px;margin:12px auto 0;display:flex">📝 أسئلتي (على هذا الجهاز)</a>`;
   const fin=async(ph,n)=>{$('#lgb').disabled=true;$('#lgb').textContent='جارٍ الدخول…';
    try{const r=await doLogin(ph,n);msg='';ok=(r.back?'✅ أهلاً فيك من جديد يا '+esc(ME.n):'✅ أهلاً '+esc(ME.n)+'، انسوى حسابك')+(r.mq||r.ms?`<div class=mut style="font-weight:400">نقلت لحسابك ${r.mq?r.mq+' سؤال':''}${r.mq&&r.ms?' و':''}${r.ms?r.ms+' جلسة':''} من هذا الجهاز</div>`:'');stp='ph';draw()}
    catch(e){msg='ما قدرت أسجّل دخولك. تأكد من النت وجرّب مرة ثانية';draw()}};
