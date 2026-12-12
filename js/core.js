@@ -270,10 +270,13 @@ async function doLogin(ph,name){const id=await phId(ph);let prof=null;try{const 
  const seen=new Set(L.map(x=>nm(x.q)));let mq=0;gQ.forEach(x=>{const k=nm(x.q);if(!seen.has(k)){seen.add(k);L.push(x);mq++}});
  try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}if(mq)await db.doc('uq/'+id).set({list:L});
  let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null)}
- notifStart();return{back:!!prof,mq,ms}}
+ uReg(1);notifStart();return{back:!!prof,mq,ms}}
 function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSave();SID='';try{localStorage.removeItem('lh_sid')}catch(e){}TS=blankTS();tsLocal();notifStart()}
+function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return;sessionStorage.setItem('lh_ureg',ME.id)}catch(e){}const d=db.doc('ulist/main'),me={id:ME.id,n:ME.n,p4:ME.p4||''};
+ const f=o=>{o=(o&&typeof o=='object')?o:{};const x=o[me.id]||{};o[me.id]={n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()};return o};
+ (d.tx?d.tx(f):d.get().then(r=>d.set(f(r.exists?r.data():null)))).catch(()=>{})}
 async function acctPull(){if(!ME||!db)return;try{const d=await db.doc('uq/'+ME.id).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list))localStorage.setItem(myqKey(),JSON.stringify(o.list))}catch(e){}
- try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}}catch(e){}}
+ try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
 function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
   if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>•••• ${esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
@@ -282,7 +285,7 @@ function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
    <p class=mut style="margin:0 0 14px">كل شي محفوظ في حسابك، وتلقاه في أي جهاز تسجّل فيه بنفس الرقم.</p>
    <button class="b g" id=lgo style="width:100%">تسجيل الخروج</button></div>`+friendsCard();friendsBind();
    idxGet(IDXP()).then(a=>{const e=$('#lgsn');if(e)e.textContent=a.length});
-   $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}ok='✅ انحفظ الاسم';draw()};
+   $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}uReg(1);ok='✅ انحفظ الاسم';draw()};
    $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{doLogout();location.hash=''});return}
   const nm=stp=='nm';
   app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">${nm?'ما لقينا حساب بهذا الرقم. اكتب اسمك وننشئ لك حساب جديد.':'اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.'}</p>
