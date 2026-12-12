@@ -17,7 +17,7 @@ function kalam(code,role){document.body.dataset.role=role||'';
   if(role=='display')return kwDisplay(code,S,CM);if(role=='p')return kwPhone(code,S);kwHost(code,S,CM)};
  sub(kwRef(code),d=>{S=d;watchCM();paint()});
  clearInterval(window._kwT);let lastPh=null;window._kwT=setInterval(()=>{if(!location.hash.startsWith('#k-'+code)){clearInterval(window._kwT);return}if(S){const p=kwPhase(S);if(p!==lastPh){lastPh=p;paint()}}},250)}
-function wheelPick(){app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a><h1>🎡 العجلة العشوائية</h1></div><div class="wd kwpk"><h2 style="margin:0 0 4px">وش تبغى تسوي؟</h2>
+function wheelPick(){app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a><h1>🎡 العجلة العشوائية</h1></div><div class="wd kwpk">
  <a href="#w" class="card kwpo"><span class=kwpi>🎡</span><span><b>السحب العادي</b><small>تكتب الأسماء والعجلة تطلعهم وتوزعهم على فرق</small></span></a>
  <a href="#k" class="card kwpo"><span class=kwpi>💬</span><span><b>كلام من القلب</b><small>اللي يطلع اسمه، الحاضرين يكتبون له كلمة من جوالاتهم وتطلع على الشاشة</small></span></a></div>`}
 function kwSetup(){let last='';try{last=localStorage.getItem('lh_kw')||''}catch(e){}

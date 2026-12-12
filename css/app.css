@@ -959,8 +959,8 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwmine{margin:12px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 8%,transparent);font-weight:700;line-height:1.6}
 [data-sk=brutal] .kvn{border:3px solid #111!important;box-shadow:5px 5px 0 #111!important}
 
-.kwpk{display:flex;flex-direction:column;gap:12px;max-width:620px;margin:0 auto}
-.kwpo{display:flex!important;align-items:center;gap:16px;padding:20px!important;margin:0!important;text-decoration:none;color:inherit}
+.kwpk{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+.kwpo{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;aspect-ratio:1;gap:14px;padding:18px!important;margin:0!important;text-decoration:none;color:inherit}
 .kwpo b{display:block;font-size:22px}.kwpo small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .kwpi{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--g1) 20%,transparent);flex-shrink:0}
 .kwpl{display:flex;flex-direction:column;gap:10px}.kwpl .kwnote{margin:0!important;transform:none}
@@ -971,3 +971,5 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 
 .kwbtns{display:flex;flex-direction:column;gap:8px;margin-top:10px}.kwbtns>.b{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
 .kvall{flex-wrap:wrap}
+
+@media(max-width:420px){.kwpo{padding:12px!important;gap:10px}.kwpo b{font-size:18px}.kwpo small{font-size:12px}.kwpi{width:50px;height:50px;font-size:26px}}
