@@ -895,3 +895,14 @@ a.b,a.ssbtn,a.b:hover{text-decoration:none!important}.lgph{display:flex;align-it
 .blkn{display:inline-grid;place-items:center;min-width:1.8em;height:1.8em;border-radius:50%;background:#fff;color:#D9534F;font-size:1.2em;font-variant-numeric:tabular-nums}
 .sq.sqhid{position:relative}.sq.sqhid svg{filter:blur(18px);opacity:.25}
 .sqhm{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,2.4vw,34px);font-weight:800;z-index:2}
+
+/* ===== لوحة التحكم ===== */
+.admT{flex-wrap:wrap;margin-bottom:12px}
+.admL{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.admL button{min-width:40px;padding:6px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.admL button small{font-size:10px;color:var(--mut);font-weight:600}
+.admL button.on{background:var(--g1);color:#fff;border-color:var(--g1)}.admL button.on small{color:#fff}
+.admTag{font-size:11px;padding:2px 8px;background:var(--g1);color:#fff;vertical-align:middle}
+.admSk{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.admSw i{width:34px;height:34px;cursor:pointer}
+[data-sk=brutal] .admL button{border:2.5px solid var(--bd);box-shadow:2px 2px 0 var(--bd)}
