@@ -993,3 +993,4 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwwqr{background:#fff;border-radius:22px;padding:14px;width:min(80%,320px);line-height:0}.kwwqr svg,.kwwqr img,.kwwqr canvas{width:100%!important;height:auto!important}
 .kwwac{display:flex!important;align-items:center;justify-content:center;gap:18px;margin:0!important;padding:clamp(14px,2vw,26px)!important;border-radius:32px!important}.kwwac b{font-size:clamp(56px,7vw,110px);font-weight:900;color:var(--g1);line-height:1}.kwwac span{font-size:clamp(22px,2.4vw,36px);font-weight:800;display:flex;flex-direction:column}.kwwac small{color:var(--mut);font-size:.65em;font-weight:500}
 @media(max-width:760px){.kwwa{flex-direction:column}}
+.kwask{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}.kwaskc{width:min(380px,100%);text-align:center}.kwaskb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kwaskb .b{padding:18px 10px;font-size:18px}
