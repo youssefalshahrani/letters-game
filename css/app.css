@@ -994,3 +994,34 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kwwac{display:flex!important;align-items:center;justify-content:center;gap:18px;margin:0!important;padding:clamp(14px,2vw,26px)!important;border-radius:32px!important}.kwwac b{font-size:clamp(56px,7vw,110px);font-weight:900;color:var(--g1);line-height:1}.kwwac span{font-size:clamp(22px,2.4vw,36px);font-weight:800;display:flex;flex-direction:column}.kwwac small{color:var(--mut);font-size:.65em;font-weight:500}
 @media(max-width:760px){.kwwa{flex-direction:column}}
 .kwask{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}.kwaskc{width:min(380px,100%);text-align:center}.kwaskb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kwaskb .b{padding:18px 10px;font-size:18px}
+
+/* ===== export page per theme ===== */
+.kwpg .kwxc{background:var(--kc)}
+.kxl .kwpg{width:1123px;min-height:794px}.kxl .kwxls{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.kxd.kx-brutal .kwpg{background:#17150F;color:#FFF3D1}.kxd.kx-brutal .kwxt{border-color:#FFF3D1;box-shadow:5px 5px 0 #FFF3D1}.kxd.kx-brutal .kwxc{border-color:#FFF3D1;box-shadow:5px 5px 0 #FFF3D1;color:#111}
+.kx-brutal .kwxt{background:var(--a)}
+/* hive */
+.kx-hive .kwpg{background:#E8F2EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v31L28 62 2 47V16zM28 62v35' fill='none' stroke='%2310251A' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");color:#10251A}
+.kxd.kx-hive .kwpg{background-color:#0B1711;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 54 16v31L28 62 2 47V16zM28 62v35' fill='none' stroke='%23E6F2EA' stroke-opacity='.06' stroke-width='1.5'/%3E%3C/svg%3E");color:#E6F2EA}
+.kx-hive .kwxt{background:none;border:0;box-shadow:none;padding:0;color:var(--a);font-size:50px;font-weight:900}
+.kx-hive .kwxc{background:#fff;border:0;border-radius:26px;box-shadow:0 14px 34px -20px rgba(16,37,26,.4);border-inline-start:10px solid var(--a);color:#10251A}
+.kxd.kx-hive .kwxc{background:#13261C;color:#E6F2EA;box-shadow:0 14px 34px -20px rgba(0,0,0,.7)}
+.kx-hive .kwxl{border-top:1px solid rgba(127,160,140,.3)}
+/* aurora */
+.kx-aurora .kwpg{background:radial-gradient(55% 40% at 80% 0%,rgba(53,168,117,.35),transparent 70%),radial-gradient(50% 40% at 10% 10%,rgba(123,92,224,.32),transparent 70%),radial-gradient(50% 35% at 50% 100%,rgba(31,199,164,.28),transparent 70%),#EEF1F7;color:#10141F}
+.kxd.kx-aurora .kwpg{background:radial-gradient(55% 40% at 80% 0%,rgba(53,168,117,.45),transparent 70%),radial-gradient(50% 40% at 10% 10%,rgba(123,92,224,.5),transparent 70%),radial-gradient(50% 35% at 50% 100%,rgba(31,199,164,.35),transparent 70%),#06090E;color:#F1F5F2}
+.kx-aurora .kwxt{background:linear-gradient(120deg,var(--a),#7B5CE0);border:0;box-shadow:0 14px 40px -14px rgba(123,92,224,.6);border-radius:22px;padding:4px 26px 10px}
+.kx-aurora .kwxc{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 20px 50px -26px rgba(16,20,31,.45);color:#10141F}
+.kxd.kx-aurora .kwxc{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#F1F5F2}
+.kx-aurora .kwxl{border-top:1px solid rgba(127,127,160,.3)}
+/* tiles */
+.kx-tiles .kwpg{background:#1F4D3A;color:#F8ECD1}.kxd.kx-tiles .kwpg{background:#12301F}
+.kx-tiles .kwxt{background:#F8ECD1;color:#2B1D0E;border:0;border-radius:12px;box-shadow:0 6px 0 #C9B48A,0 12px 20px -8px rgba(0,0,0,.5)}
+.kx-tiles .kwxc{background:#F8ECD1;color:#2B1D0E;border:0;border-radius:14px;box-shadow:0 6px 0 #C9B48A,0 14px 24px -10px rgba(0,0,0,.5)}
+.kx-tiles .kwxcn{color:var(--a)}.kx-tiles .kwxl{border-top:2px dotted #C9B48A}
+/* rakaya */
+.kx-rakaya .kwpg{background:radial-gradient(70% 50% at 50% 0%,rgba(52,190,180,.25),transparent 70%),#001619;color:#F2F5F5}
+.kx-rakaya .kwxt{background:#fff;color:#033A40;border:0;border-radius:999px;box-shadow:none;padding:4px 30px 10px}
+.kx-rakaya .kwxc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;box-shadow:0 22px 50px -24px rgba(0,0,0,.7);color:#F2F5F5}
+.kx-rakaya .kwxl{border-top:1px solid rgba(255,255,255,.14)}
+.kxl .kwpg{display:flex;flex-direction:column;padding:56px 64px}.kxl .kwxc{flex:1;padding:26px 32px}.kxl .kwxcn{font-size:60px!important;margin-bottom:14px}.kxl .kwxl{font-size:26px!important;padding:16px 0!important}.kxl .kwxt{font-size:52px}
