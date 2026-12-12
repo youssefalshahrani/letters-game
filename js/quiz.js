@@ -34,7 +34,7 @@ function xsetup(mode){
  function body(){const s=W.step;
   if(s==1)return`<div class=wzh><h2>كيف تبغى تلعب؟</h2><p>لوحدك وتدخل ترتيب الموقع، أو جولة مع أصحابك</p></div><div class=xpk><a href="#xs" class="card kwpo"><span class=kwpi>🙋</span><span><b>لوحدك</b><small>${SOLO_N} أسئلة وتدخل ترتيب الموقع كله</small></span></a><button type=button class="card kwpo" id=xfr><span class=kwpi>👥</span><span><b>مع أصحابك</b><small>تسوي جولة وأصحابك يدخلون من جوالاتهم</small></span></button></div>`;
   if(s==2)return`<div class=wzh><h2>اسم الجولة</h2><p>${bell?'الحكم يسأل بصوته، والمتسابقين يضغطون الجرس. أول واحد عنده ٥ ثواني يجاوب.':'يطلع للاعبين في جوالاتهم'}</p></div><label class=wzl>اسم الجولة<input id=wzn value="${esc(W.name)}" maxlength=40></label>`;
-  if(s==3)return`<div class=wzh><h2>الأسئلة والوقت</h2><p>كم سؤال، وكم وقت لكل سؤال</p></div><div class=wzl>عدد الأسئلة</div><div class=wzq>${[5,10,15,20].map(k=>`<button type=button class="b${W.cnt==k?'':' g'}" data-c=${k}>${k}</button>`).join('')}</div><div class=wzl>وقت كل سؤال</div>`+'<div class=wzo2>'+opt('t:0',W.tl==0,'♾️','بدون وقت','الحكم ينتقل متى ما بغى')+opt('t:10',W.tl==10,'⏱️','10 ثواني','وبعدها يقفل السؤال')+'</div>'+`<div class="mut xrule">النقاط: الإجابة الصح 10 · وأسرع ثلاثة يجاوبون صح ياخذون +3 / +2 / +1 · الغلط صفر</div>`;
+  if(s==3)return`<div class=wzh><h2>الأسئلة والوقت</h2><p>كم سؤال، وكم وقت لكل سؤال</p></div><div class=wzl>عدد الأسئلة</div><div class=wzq>${[[5,'5'],[10,'10'],[15,'15'],[20,'20'],['inf','♾️ بلا حد']].concat(myQ().length?[['all','📝 كل أسئلتي']]:[]).map(([k,t])=>`<button type=button class="b${W.cnt==k?'':' g'}" data-c=${k}>${t}</button>`).join('')}</div>${W.cnt=='inf'?'<div class=mut style="margin:-4px 0 10px">الأسئلة تستمر لين تضغط «🏁 إنهاء الجولة»</div>':W.cnt=='all'?'<div class=mut style="margin:-4px 0 10px">كل أسئلتك (أو القائمة اللي تختارها في الخطوة الجاية)، وتقدر تنهي قبل متى ما بغيت</div>':''}<div class=wzl>وقت كل سؤال</div>`+'<div class=wzo2>'+opt('t:0',W.tl==0,'♾️','بدون وقت','الحكم ينتقل متى ما بغى')+opt('t:10',W.tl==10,'⏱️','10 ثواني','وبعدها يقفل السؤال')+'</div>'+`<div class="mut xrule">النقاط: الإجابة الصح 10 · وأسرع ثلاثة يجاوبون صح ياخذون +3 / +2 / +1 · الغلط صفر</div>`;
   if(s==4)return`<div class=wzh><h2>مصدر الأسئلة</h2><p>من أسئلة اللعبة أو من أسئلتك اللي أضفتها</p></div>`+'<div class=wzo3>'+opt('q:off',W.qm=='off','📚','أسئلة اللعبة','آلاف الأسئلة')+opt('q:mix',W.qm=='mix','🔀','اللعبة + أسئلتي','عندك '+myQ().length+' سؤال')+opt('q:only',W.qm=='only','📝','أسئلتي بس','عندك '+myQ().length+' سؤال')+'</div>'+(W.qm!='off'?qlPickH(W.ql):'')+`<a href="#m" class="b g wzmq">📝 تعديل أسئلتي</a>`;
   if(s==5){const F=ME?Object.entries(NT.fr).sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n),'ar')):[];return`<div class=wzh><h2>كيف يدخلون اللاعبين؟</h2><p>اختر واحد أو أكثر. الرابط والباركود يطلعون لك بعد ما تنشئ الجولة</p></div>`
    +opt('i:fr',W.inv.fr,'👥','من أصدقائي','يوصلهم إشعار ويدخلون على طول')+(W.inv.fr?`<div class="card xfrl">${!ME?'<p class=mut style="margin:0">لازم تسجّل دخول عشان تدعو أصدقائك. <a href="#login">تسجيل الدخول</a></p>':F.length?F.map(([id,f])=>`<label class=xfri><input type=checkbox data-f="${id}" ${W.sel[id]?'checked':''}><b>${esc(f.n)}</b></label>`).join(''):'<p class=mut style="margin:0">ما عندك أصدقاء للحين. <a href="#login">إضافة صديق</a></p>'}</div>`:'')
@@ -44,14 +44,14 @@ function xsetup(mode){
   bind()}
  function bind(){const ni=$('#wzn');if(ni)ni.oninput=()=>W.name=ni.value;
   const fr=$('#xfr');if(fr)fr.onclick=()=>{W.step=2;draw()};
-  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{W.cnt=+b.dataset.c;draw()});
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.dataset.c;W.cnt=isNaN(+v)?v:+v;if(v=='all'&&W.qm=='off')W.qm='only';draw()});
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const[t,v]=b.dataset.o.split(':');if(t=='t')W.tl=+v;if(t=='q')W.qm=v;if(t=='i')W.inv[v]=W.inv[v]?0:1;draw()});
   document.querySelectorAll('[data-f]').forEach(b=>b.onchange=()=>{W.sel[b.dataset.f]=b.checked});document.querySelectorAll('[data-ql]').forEach(b=>b.onclick=()=>{W.ql=b.dataset.ql;draw()});
   const bk=$('#wzb');if(bk)bk.onclick=()=>{const S=steps();W.step=S[S.indexOf(W.step)-1];draw()};
   const nx=$('#wzx');if(nx)nx.onclick=async()=>{const S=steps(),k=S.indexOf(W.step);if(k<S.length-1){W.step=S[k+1];draw();scrollTo(0,0);return}
-   nx.disabled=true;GQ=bell?null:gqFrom(W.qm,W.ql);const qs=bell?[]:await xPickQs(W.cnt);GQ=null;if(!bell&&!qs.length){nx.disabled=false;return alert('ما لقيت أسئلة')}
+   nx.disabled=true;GQ=bell?null:gqFrom(W.qm,W.ql);const inf=W.cnt=='inf'||W.cnt=='all',qs=bell?[]:await xPickQs(W.cnt=='inf'?300:W.cnt=='all'?5000:W.cnt);GQ=null;if(!bell&&!qs.length){nx.disabled=false;return alert('ما لقيت أسئلة')}
    const code=Math.random().toString(36).slice(2,7).toUpperCase();
-   const St={mode,name:(W.name||'').trim()||(bell?'الجرس':'تحدي الأسئلة'),qs,n:bell?0:qs.length,bell,tl:bell?0:W.tl,ph:'lobby',qi:-1,P:{},A:{},rdy:{},kick:{},v:1,ts:SNOW(),invm:W.inv};
+   const St={mode,name:(W.name||'').trim()||(bell?'الجرس':'تحدي الأسئلة'),qs,n:bell?0:qs.length,inf:!bell&&inf,bell,tl:bell?0:W.tl,ph:'lobby',qi:-1,P:{},A:{},rdy:{},kick:{},v:1,ts:SNOW(),invm:W.inv};
    await db.doc('xg/'+code).set(St);try{localStorage.setItem('lh_xlast',code)}catch(e){}
    if(W.inv.fr&&ME){for(const id of Object.keys(W.sel).filter(x=>W.sel[x]&&NT.fr[x])){try{await db.doc('inv/'+id+'/'+qid('i')).set({from:ME.id,fn:ME.n,kind:'quiz',title:St.name,go:'#x-'+code+'-p',ts:SNOW()})}catch(e){}}}
    location.hash='x-'+code+'-ref'}}
@@ -115,7 +115,7 @@ async function xgame(code,role){
   tl:()=>{if(S.mode!='quiz'||S.ph=='q')return;S.tl=S.tl?0:10;save()},
   hideA:()=>{hideA=!hideA;draw()},
   endAll:b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='اضغط مرة ثانية لإنهاء الجولة';setTimeout(()=>{if(b.isConnected){b.dataset.c='';draw()}},3000);return}if(S.ph!='end')statFin();S.ph='end';save()},
-  again:async keep=>{if(!keep)players().forEach(x=>S.P[x.p].sc=0);if(S.mode=='quiz'){S.qs=await xPickQs(S.n||10);S.n=S.qs.length}S.hist=[];toReady(0);save()}};
+  again:async keep=>{if(!keep)players().forEach(x=>S.P[x.p].sc=0);if(S.mode=='quiz'){S.qs=await xPickQs(S.inf?Math.max(300,S.n||0):(S.n||10));S.n=S.qs.length}S.hist=[];toReady(0);save()}};
  /* ---- الرسم ---- */
  const lb=(me,edit)=>{const r=rank();return r.length?`<div class=xlb>${r.map((x,i)=>`<div class="xrow${x.p===me?' me':''}"><b class=xk>${medal(i)}</b><span class=xn>${esc(x.n)}</span>${edit?`<span class=pts><button onclick="xF.adj('${x.p}',-1)">−</button><b>${x.sc||0}</b><button onclick="xF.adj('${x.p}',1)">+</button></span><button class=rx onclick="xF.kick('${x.p}',this)" title="حذف المتسابق">✕</button>`:`<b class=xs>${x.sc||0}</b>`}</div>`).join('')}</div>`:'<p class=mut style="margin:0">ما فيه متسابقين للحين</p>'};
  const resTable=(edit)=>{const ps=players(),A=S.A||{};const rows=ps.map(x=>({x,a:A[x.p]})).sort((u,v)=>((v.a&&v.a.ok)?1:0)-((u.a&&u.a.ok)?1:0)||((u.a&&u.a.at)||9e15)-((v.a&&v.a.at)||9e15));
