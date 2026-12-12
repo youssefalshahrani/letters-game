@@ -968,3 +968,6 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 [data-sk=brutal] .kwpo{border:3px solid var(--bd)!important;box-shadow:5px 5px 0 var(--bd)!important}
 
 .lgil{text-decoration:none;color:inherit;border-radius:14px;transition:.15s}.lgil:hover{background:color-mix(in srgb,var(--g1) 14%,transparent)}
+
+.kwbtns{display:flex;flex-direction:column;gap:8px;margin-top:10px}.kwbtns>.b{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.kvall{flex-wrap:wrap}
