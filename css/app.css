@@ -1175,3 +1175,6 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .twend{display:flex;flex-direction:column;gap:8px;margin:0!important}.twend[hidden],.twnx[hidden]{display:none!important}
 @media(max-width:520px){.tw{padding:10px;align-items:flex-end}.twb{max-height:92vh!important;padding:14px!important;border-radius:22px!important}.twhd h2{font-size:19px!important}.twc>p{font-size:15px!important}}
 .qrinv{width:100%;margin-top:6px}
+@media(min-width:701px){.wzo2l{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wzo2l .wzo{margin:0!important}}
+#wzma{display:none!important;flex:none;gap:6px;white-space:nowrap}#wzma.show{display:inline-flex!important;animation:fxin .2s}
+.fpadd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}.fpadd>div{overflow:hidden;display:flex;flex-direction:column;gap:8px}.fpadd.on{grid-template-rows:1fr;opacity:1;margin-top:12px}.fpadd .phin{margin:0;width:100%}.fpadd .b{width:100%;justify-content:center}
