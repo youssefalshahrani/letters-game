@@ -973,3 +973,5 @@ body[data-pg=k] #app{max-width:min(1400px,96vw)}
 .kvall{flex-wrap:wrap}
 
 @media(max-width:420px){.kwpo{padding:12px!important;gap:10px}.kwpo b{font-size:18px}.kwpo small{font-size:12px}.kwpi{width:50px;height:50px;font-size:26px}}
+
+.kwmid{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);justify-content:center;padding-top:60px;box-sizing:border-box}
