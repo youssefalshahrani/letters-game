@@ -96,7 +96,7 @@ function kwMinePg(code){const M=kwMine(code),L=Object.values(M).sort((a,b)=>(a.t
  app.innerHTML=`<div class="wd hd" style="text-align:start;margin-top:0"><a href="#k-${esc(code)}-p"><button class="b g">← رجوع للعبة</button></a><h1>📝 كلامي</h1></div><div class=kwp style="min-height:0;padding-top:0;justify-content:flex-start"><div class=mut style="text-align:center">اللي كتبته في هذي الجلسة، محفوظ على جوالك بس</div>${L.length?L.map((x,i)=>`<div class="card kwnote" style="--i:${i};--r:0deg;${kwPal().note(i+1)}"><b style="display:block;font-size:20px;margin-bottom:4px">لـ ${esc(x.n||'')}</b>«${esc(x.t)}»</div>`).join(''):'<div class=card style="text-align:center">ما كتبت شي للحين</div>'}</div>`}
 const kwShowMode=S=>(S&&S.shm=='wall'?'wall':'float');
 function kwShowH(S,big){const L=(S.show||[]).filter(Boolean),m=kwShowMode(S),P=kwPal(),note=(t,i)=>`<div class="card kwsn" style="${P.note(i)}">«${esc(t)}»</div>`;
- const hd=`<div class=kwsh2><div class=kwsnm>${esc(S.cur)}</div><div class=mut>${L.length?L.length+' '+(L.length==1?'كلمة':'كلمات')+' انكتبت له':'ما أحد كتب له 😅'}</div></div>`;
+ const hd=`<div class=kwsh2><div class=kwsnm>${esc(S.cur)}</div>${L.length?'':'<div class=mut>ما أحد كتب له 😅</div>'}</div>`;
  if(!L.length)return`<div class="kwsv${big?' big':''}">${hd}</div>`;
  const run=L.length>=3,dur=Math.max(14,L.length*(big?3.2:2.6));
  if(m=='wall'){const nc=big?(L.length>=6?3:2):2,C=Array.from({length:nc},()=>[]);L.forEach((t,i)=>C[i%nc].push([t,i]));if(run)C.forEach((c,k)=>{if(!c.length)C[k]=c=L.map((t,i)=>[t,i]);const b=c.slice();while(c.length<6)c.push(...b)});
