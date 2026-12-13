@@ -1,52 +1,52 @@
 {
   "rules": {
     "lh": {
-      ".read": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())",
+      ".read": "auth != null && (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists())",
       "cfg": {
         "$a": {
           ".read": true,
-          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+          ".write": "auth != null && (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists())"
         }
       },
       "bank": {
         "$a": {
           ".read": true,
-          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+          ".write": "auth != null && (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists())"
         }
       },
       "qfile": {
         "$a": {
           ".read": true,
-          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+          ".write": "auth != null && (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists())"
         }
       },
       "adm": {
         "$a": {
           ".read": "auth != null && auth.uid == $a",
-          ".write": "auth != null && ((auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()) || ($a == auth.uid && auth.token.email_verified == true && newData.exists() && root.child('lh/admkey/main').exists() && newData.val().beginsWith(root.child('lh/admkey/main').val().replace('}', '') + ',')))"
+          ".write": "auth != null && $a == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && auth.uid == $a && (!newData.exists() || (root.child('lh/admkey/main').exists() && newData.val().beginsWith(root.child('lh/admkey/main').val().replace('}', '') + ',')))"
         }
       },
       "admreq": {
         "$a": {
-          ".write": "auth != null && (auth.uid == $a || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+          ".write": "auth != null && (auth.uid == $a || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))"
         }
       },
       "cm": {
         ".read": true,
         "$a": {
-          ".write": "auth != null && (!data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())",
+          ".write": "auth != null && (!data.exists() || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "newData.isString() && newData.val().length < 4000"
         }
       },
       "fb": {
         "$a": {
-          ".write": "auth != null && (!data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())",
+          ".write": "auth != null && (!data.exists() || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "newData.isString() && newData.val().length < 6000"
         }
       },
       "sug": {
         "$a": {
-          ".write": "auth != null && (!data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())",
+          ".write": "auth != null && (!data.exists() || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "newData.isString() && newData.val().length < 6000"
         }
       },
@@ -54,7 +54,7 @@
         "$u": {
           ".read": "auth != null",
           "$k": {
-            ".write": "auth != null && (data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+            ".write": "auth != null && (data.exists() || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))"
           }
         }
       },
@@ -74,54 +74,54 @@
       "u": {
         "$a": {
           ".read": "auth != null",
-          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "!newData.isString() || newData.val().length < 400000"
         }
       },
       "uq": {
         "$a": {
-          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
-          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
+          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "!newData.isString() || newData.val().length < 400000"
         }
       },
       "sidx": {
         "$a": {
-          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
-          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
+          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "!newData.isString() || newData.val().length < 400000"
         }
       },
       "gidx": {
         "$a": {
-          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
-          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
+          ".write": "auth != null && ($a.length != 28 || $a == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           ".validate": "!newData.isString() || newData.val().length < 400000"
         }
       },
       "fr": {
         "$o": {
-          ".read": "auth != null && ($o.length != 28 || $o == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($o.length != 28 || $o == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           "$f": {
-            ".write": "auth != null && ($o.length != 28 || $o == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()) || (($f == auth.uid || $f.length != 28) && !newData.exists()) || ($f == auth.uid && root.child('lh/freq/' + auth.uid + '/' + $o).exists()) || ($f.length != 28 && root.child('lh/freq/' + $f + '/' + $o).exists()))",
+            ".write": "auth != null && ($o.length != 28 || $o == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()) || (($f == auth.uid || $f.length != 28) && !newData.exists()) || ($f == auth.uid && root.child('lh/freq/' + auth.uid + '/' + $o).exists()) || ($f.length != 28 && root.child('lh/freq/' + $f + '/' + $o).exists()))",
             ".validate": "!newData.isString() || newData.val().length < 2000"
           }
         }
       },
       "freq": {
         "$t": {
-          ".read": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           "$f": {
-            ".write": "auth != null && ($f == auth.uid || $t == auth.uid || $f.length != 28 || ($t.length != 28 && !newData.exists()) || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+            ".write": "auth != null && ($f == auth.uid || $t == auth.uid || $f.length != 28 || ($t.length != 28 && !newData.exists()) || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
             ".validate": "!newData.isString() || newData.val().length < 2000"
           }
         }
       },
       "inv": {
         "$t": {
-          ".read": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+          ".read": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
           "$k": {
-            ".write": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()) || !data.exists() || root.child('lh/fr/' + $t + '/' + auth.uid).exists())",
+            ".write": "auth != null && ($t.length != 28 || $t == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()) || !data.exists() || root.child('lh/fr/' + $t + '/' + auth.uid).exists())",
             ".validate": "!newData.isString() || newData.val().length < 4000"
           }
         }
@@ -130,7 +130,7 @@
         "solo": {
           ".read": "auth != null",
           "$id": {
-            ".write": "auth != null && ($id.length != 28 || $id == auth.uid || (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()))",
+            ".write": "auth != null && ($id.length != 28 || $id == auth.uid || (auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists()))",
             ".validate": "!newData.exists() || newData.val().matches(/\"c\":([0-9]|10),\"t\":[0-9]+[,}]/)"
           }
         },
@@ -146,7 +146,7 @@
         ".read": false,
         "$a": {
           ".read": false,
-          ".write": "auth != null && auth.token.email_verified == true && ((auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists()) || !data.exists())",
+          ".write": "auth != null && auth.uid == 'zkryTfp4J0TyJ1FJkNI3dkx64aD3' && (!data.exists() || root.child('lh/adm/zkryTfp4J0TyJ1FJkNI3dkx64aD3').exists())",
           ".validate": "newData.isString() && newData.val().matches(/^[{]\"k\":\"[0-9a-f]{64}\"[}]$/)"
         }
       },
