@@ -333,7 +333,11 @@ function route(){if(location.hash&&!/^#[A-Za-z0-9_-]*$/.test(location.hash)){his
  if(h[0]=='xs')return soloPage();if(h[0]=='x'||h[0]=='j')return h[1]?xgame(h[1],h[2]||'p'):xsetup(h[0]=='j'?'bell':'quiz');if(h[0]=='s')return sessPage();if(db&&SID&&(h[0]=='w'||h[0]=='t'))sub(db.doc('sess/'+SID),d=>{if(!d||SNOW()-_tsLocal<2500)return;const j=JSON.stringify(d);if(j===_tsLast)return;_tsLast=j;TS=Object.assign(blankTS(),d);tsLocal();route()});if(h[0]=='r')return roomPage(h[1],h.slice(2).join('-'));if(h[0]=='g')return game(h[1],h[2],h[3]);if(h[0]=='q'||h[0]=='m')return myqPage();if(h[0]=='adm')return admPage();if(h[0]=='login')return loginPage();if(h[0]=='h')return home();if(h[0]=='w')return wheel();if(h[0]=='k')return kalam(h[1],h[2]);if(h[0]=='wk')return wheelPick();if(h[0]=='t')return bracket();menu()}
 addEventListener('hashchange',route);
 /* ===== الحساب: رقم الجوال + الاسم (اختياري، بدون رمز) ===== */
-const ADM_ID='uf2ba654b3d349c3581f9b1a9';const isAdmin=()=>!!ME&&(ME.id===ADM_ID||ME.oid===ADM_ID);
+const ADM_ID='uf2ba654b3d349c3581f9b1a9',ROOT_UID='yuzi0dO4HdbPlOWYcYaQqIxLpk62',ADM_EMAILS=['youssef19work@gmail.com','youssefalshahrani13@gmail.com'];
+const admCached=()=>{try{const u=localStorage.getItem('lh_admu');return!!u&&(!window._auid||u===window._auid)}catch(e){return false}};
+const isAdmin=()=>window._admOK===true||(window._admOK!==false&&admCached())||(!!ME&&!ME.g&&ME.id===ADM_ID);
+async function admCheck(){const u=window._auid;if(!u||!db)return;const cu=window.firebase&&firebase.auth&&firebase.auth().currentUser;let ok=u===ROOT_UID||!!(cu&&cu.emailVerified&&ADM_EMAILS.includes(String(cu.email||'').toLowerCase()));if(!ok)try{const d=await db.doc('adm/'+u).get();ok=d.exists&&d.data()!=null}catch(e){ok=false}
+ const was=isAdmin();window._admOK=ok;try{if(ok)localStorage.setItem('lh_admu',u);else localStorage.removeItem('lh_admu')}catch(e){}if(was!==ok){window.placeTB&&placeTB();route()}}
 let ME=null;try{ME=JSON.parse(localStorage.getItem('lh_me')||'null')}catch(e){}
 const DEVK=(()=>{let d='';try{d=localStorage.getItem('lh_devk')||''}catch(e){}if(!d){d=Math.random().toString(36).slice(2,12);try{localStorage.setItem('lh_devk',d)}catch(e){}}return d})();
 const IDXP=()=>ME?'sidx/'+ME.id:'sidx/g_'+DEVK;
@@ -357,7 +361,7 @@ async function enterAcct(id,n,extra){let prof=null;try{const d=await db.doc('u/'
  const seen=new Set(L.map(x=>nm(x.q)));let mq=0;gQ.forEach(x=>{const k=nm(x.q);if(!seen.has(k)){seen.add(k);L.push(x);mq++}});
  try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}if(mq)await db.doc('uq/'+id).set({list:L,lists:myLists()});
  let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null).catch(()=>{})}
- uReg(1);notifStart();eIdxPut();return{back:!!prof,mq,ms}}
+ uReg(1);notifStart();eIdxPut();admCheck();return{back:!!prof,mq,ms}}
 async function migrateAcct(old,uid){const cp=async p=>{try{const d=await db.doc(p+'/'+old).get();if(d.exists){const t=await db.doc(p+'/'+uid).get();if(!t.exists)await db.doc(p+'/'+uid).set(d.data())}}catch(e){}};
  const prof=(await db.doc('u/'+old).get()).data()||{};
  await Promise.all(['uq','sidx','gidx'].map(cp));
@@ -391,7 +395,7 @@ function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSa
 function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return}catch(e){}const d=db.doc('u/'+ME.id),me={id:ME.id,n:ME.n,p4:ME.p4||''};
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
  d.tx(f).then(()=>{try{sessionStorage.setItem('lh_ureg',me.id)}catch(e){}}).catch(e=>console.warn('uReg',e))}
-async function acctPull(){if(ME&&ME.g&&window._auid&&window._auid!==ME.id){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('سجّل دخولك بقوقل مرة ثانية');return}eIdxPut();if(ME&&!ME.g&&db){try{const u=await db.doc('u/'+ME.id).get(),o=u.exists&&u.data();if(o&&o.moved){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('حسابك انتقل لقوقل، ادخل بحساب قوقل');return}}catch(e){}}const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
+async function acctPull(){admCheck();if(ME&&ME.g&&window._auid&&window._auid!==ME.id){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('سجّل دخولك بقوقل مرة ثانية');return}eIdxPut();if(ME&&!ME.g&&db){try{const u=await db.doc('u/'+ME.id).get(),o=u.exists&&u.data();if(o&&o.moved){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('حسابك انتقل لقوقل، ادخل بحساب قوقل');return}}catch(e){}}const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
  try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();window.tourAcct&&window.tourAcct(o);if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
 function loginPage(){let msg='',ok='',F={p:'',n:''},stp='g',GU=null;
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;

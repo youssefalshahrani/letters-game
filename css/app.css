@@ -1321,3 +1321,4 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .pill[style*="background:var(--g1)"],.buz[style*="background:var(--g1)"],[style*="background:var(--g1)"]{color:var(--bt,#fff)}
 [data-sk=brutal] .hero3 h1{-webkit-text-fill-color:var(--bt,#fff)}
 [data-sk=brutal] .mt3[style*="--c:var(--g1)"] .mtile,[data-sk=brutal] .mt3[style*="--c:var(--g1)"] .mtile .ji{color:var(--bt,#fff)}
+[data-sk=rakaya] .wnt .big,[data-sk=rakaya] .wnt .big .ji{color:var(--bt,#04140d)}
