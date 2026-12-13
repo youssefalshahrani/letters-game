@@ -76,11 +76,11 @@ function pageKey(){const h=(location.hash||'').replace(/^#/,'').split('-');const
 let tipBusy=false;
 function tipsRun(){if(tipBusy||document.querySelector('.tw,.ttip,.qo'))return;const k=pageKey();if(!LS.g('lh_tour')&&!['cellp','kphone','quizp'].includes(k))return;if(!k||!TIPS[k]||!TIPS[k].length||tipSeen(k))return;
  const L=TIPS[k].filter(([s])=>!s||(()=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0})());if(!L.length)return;
- tipBusy=true;markTip(k);let i=0;const o=document.createElement('div');o.className='ttip';o.innerHTML='<div class=tthole></div><div class="card ttb"><div class=ttt></div><div class=ttf><span class=ttn></span><button type=button class="b g sm ttx">تخطي التلميحات</button><button type=button class="b sm ttnx">التالي</button></div></div>';document.body.appendChild(o);
+ tipBusy=true;let i=0;const o=document.createElement('div');o.className='ttip';o.innerHTML='<div class=tthole></div><div class="card ttb"><div class=ttt></div><div class=ttf><span class=ttn></span><button type=button class="b g sm ttx">تخطي الشرح</button><button type=button class="b sm ttnx">التالي</button></div></div>';document.body.appendChild(o);
  const hole=o.querySelector('.tthole'),bx=o.querySelector('.ttb');
- const end=all=>{if(all)LS.s('lh_tips','all');o.remove();removeEventListener('resize',place);tipBusy=false};
- function place(){const [s,t]=L[i],e=s&&document.querySelector(s);o.querySelector('.ttt').textContent=t;o.querySelector('.ttn').textContent=(i+1)+' / '+L.length;o.querySelector('.ttnx').textContent=i==L.length-1?'تم 👍':'التالي';
-  if(!e){hole.style.cssText='left:50%;top:50%;width:0;height:0';bx.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%)';return}
+ const end=all=>{markTip(k);if(all)LS.s('lh_tips','all');o.remove();removeEventListener('resize',place);tipBusy=false;window.tipsAbort=null};window.tipsAbort=()=>{o.remove();removeEventListener('resize',place);tipBusy=false;window.tipsAbort=null};;
+ function place(){const [s,t]=L[i],e=s&&document.querySelector(s);o.querySelector('.ttt').textContent=t;o.querySelector('.ttn').textContent=(i+1)+' من '+L.length;o.querySelector('.ttnx').textContent=i==L.length-1?'تم 👍':'التالي';
+  if(!e){hole.style.cssText='left:50%;top:50%;width:0;height:0';bx.style.cssText=`left:50%;top:50%;transform:translate(-50%,-50%);width:${Math.min(360,innerWidth-24)}px`;return}
   const r=e.getBoundingClientRect(),p=8;hole.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px`;
   const bw=Math.min(340,innerWidth-24),below=r.bottom+14+150<innerHeight,top=below?r.bottom+14:Math.max(12,r.top-14-150),left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12);
   bx.style.cssText=`left:${left}px;top:${top}px;width:${bw}px;transform:none`}
