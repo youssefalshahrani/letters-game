@@ -132,7 +132,7 @@ function vFinal(t){t=(t||'').trim();if(!t)return;const a=document.getElementById
 function vUi(){const m=document.getElementById('vmic'),t=document.getElementById('vmt');if(!m||!t)return;m.classList.toggle('on',recOn);t.textContent=recOn?'🎤 تكلّم الحين…':'🎤 اضغط وتكلّم'}
 window._recEnd=vUi;window._recErr=e=>{vUi();const t=document.getElementById('vmt');if(t&&(e=='not-allowed'||e=='service-not-allowed'))t.textContent='🎤 اسمح للمايك من إعدادات المتصفح'};
 function recStop(){try{REC&&REC.stop()}catch(e){}recOn=false}
-const ANS_MS=()=>Math.round(Math.min(30,Math.max(1,+(window.LH_CFG||{}).ans||3.5))*1000),BLK_MS=()=>Math.round(Math.min(60,Math.max(0,(window.LH_CFG||{}).blk!=null?+window.LH_CFG.blk:7))*1000);
+const ANS_MS=()=>Math.round(Math.min(30,Math.max(1,+(window.LH_CFG||{}).ans||4))*1000),BLK_MS=()=>Math.round(Math.min(60,Math.max(0,(window.LH_CFG||{}).blk!=null?+window.LH_CFG.blk:7))*1000);
 const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
 const bank=()=>({list:parseQuestionsJson(EXT_Q)});
 const setBK=d=>{BK=d&&d.v==2?d:{mine:[],only:false,v:2}};
