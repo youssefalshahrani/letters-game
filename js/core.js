@@ -333,10 +333,13 @@ function route(){if(location.hash&&!/^#[A-Za-z0-9_-]*$/.test(location.hash)){his
  if(h[0]=='xs')return soloPage();if(h[0]=='x'||h[0]=='j')return h[1]?xgame(h[1],h[2]||'p'):xsetup(h[0]=='j'?'bell':'quiz');if(h[0]=='s')return sessPage();if(db&&SID&&(h[0]=='w'||h[0]=='t'))sub(db.doc('sess/'+SID),d=>{if(!d||SNOW()-_tsLocal<2500)return;const j=JSON.stringify(d);if(j===_tsLast)return;_tsLast=j;TS=Object.assign(blankTS(),d);tsLocal();route()});if(h[0]=='r')return roomPage(h[1],h.slice(2).join('-'));if(h[0]=='g')return game(h[1],h[2],h[3]);if(h[0]=='q'||h[0]=='m')return myqPage();if(h[0]=='adm')return admPage();if(h[0]=='login')return loginPage();if(h[0]=='h')return home();if(h[0]=='w')return wheel();if(h[0]=='k')return kalam(h[1],h[2]);if(h[0]=='wk')return wheelPick();if(h[0]=='t')return bracket();menu()}
 addEventListener('hashchange',route);
 /* ===== الحساب: رقم الجوال + الاسم (اختياري، بدون رمز) ===== */
-const ADM_ID='uf2ba654b3d349c3581f9b1a9',ROOT_UID='yuzi0dO4HdbPlOWYcYaQqIxLpk62',ADM_EMAILS=['youssef19work@gmail.com','youssefalshahrani13@gmail.com'];
+const ADM_ID='uf2ba654b3d349c3581f9b1a9',ROOT_UID='yuzi0dO4HdbPlOWYcYaQqIxLpk62';
 const admCached=()=>{try{const u=localStorage.getItem('lh_admu');return!!u&&(!window._auid||u===window._auid)}catch(e){return false}};
-const isAdmin=()=>window._admOK===true||(window._admOK!==false&&admCached())||(!!ME&&!ME.g&&ME.id===ADM_ID);
-async function admCheck(){const u=window._auid;if(!u||!db)return;const cu=window.firebase&&firebase.auth&&firebase.auth().currentUser;let ok=u===ROOT_UID||!!(cu&&cu.emailVerified&&ADM_EMAILS.includes(String(cu.email||'').toLowerCase()));if(!ok)try{const d=await db.doc('adm/'+u).get();ok=d.exists&&d.data()!=null}catch(e){ok=false}
+const isAdmin=()=>window._admOK===true||(window._admOK!==false&&admCached());
+async function admHash(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw)),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('lh-admin-v1'),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function admLogin(pw){const u=window._auid;if(!u||!ME||!ME.g)return'google';const h=await admHash(pw);try{await db.doc('adm/'+u).set({k:h,n:ME.n||'',ts:SNOW()});await admCheck();return isAdmin()?'ok':'bad'}catch(e){return'bad'}}
+async function admSetPw(pw){const h=await admHash(pw);await db.doc('admkey/main').set({k:h});const u=window._auid;if(u)await db.doc('adm/'+u).set({k:h,n:(ME&&ME.n)||'',ts:SNOW()}).catch(()=>{})}
+async function admCheck(){const u=window._auid;if(!u||!db)return;let ok=u===ROOT_UID;if(!ok)try{const d=await db.doc('adm/'+u).get();ok=d.exists&&d.data()!=null}catch(e){ok=false}
  const was=isAdmin();window._admOK=ok;try{if(ok)localStorage.setItem('lh_admu',u);else localStorage.removeItem('lh_admu')}catch(e){}if(was!==ok){window.placeTB&&placeTB();route()}}
 let ME=null;try{ME=JSON.parse(localStorage.getItem('lh_me')||'null')}catch(e){}
 const DEVK=(()=>{let d='';try{d=localStorage.getItem('lh_devk')||''}catch(e){}if(!d){d=Math.random().toString(36).slice(2,12);try{localStorage.setItem('lh_devk',d)}catch(e){}}return d})();
