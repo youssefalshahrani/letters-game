@@ -68,7 +68,7 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
 function admPage(){
  if(!isAdmin()){app.innerHTML=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>🛡 لوحة التحكم</h1></div><div class=card style="text-align:center"><div class=big>🔒</div><div class=q>هذي الصفحة للمشرف بس</div><div class=mut style="margin:8px 0 14px">سجّل دخول بحساب المشرف عشان تفتحها</div><a href="#login" class=b>👤 تسجيل الدخول</a></div>`;return}
  let ADR={},ADL={},adMsg='',tab='q',SG={},AP=[],QF=null,US={},uErr='',FR={},frErr='',cErr='',fErr='',CMS={},FBS={},CF={},ED={},edI=null,msg='',L='',srch='',lim=150,BASEQ=[],ld=false,gh='';try{const t0=sessionStorage.getItem('lh_adm_tab');if(t0&&'qsucbtf'.includes(t0)){tab=t0;sessionStorage.removeItem('lh_adm_tab')}}catch(e){}window._admTab=t=>{tab=t;msg='';draw()};
- const SKN=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف'],['rakaya','ركايا']],CLR=['#35A875','#3E8FD6','#D6823E','#B05FD1','#D65F7A','#C9A227','#2FB0B8','#7B8BE0','#8EB83A','#D6674A'];
+ const SKN=[['brutal','نيو بروتال'],['hive','خلية النحل'],['aurora','الشفق'],['tiles','قطع الحروف']],CLR=['#35A875','#3E8FD6','#D6823E','#B05FD1','#D65F7A','#C9A227','#2FB0B8','#7B8BE0','#8EB83A','#D6674A'];
  const fmt=t=>{try{return new Date(t).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'})}catch(e){return''}};
  const all=()=>BASEQ.filter(x=>!(ED[x.id]&&ED[x.id].del)).map(x=>Object.assign({src:'b'},x,ED[x.id]||{},{ed:!!ED[x.id]})).concat(AP.map((x,i)=>Object.assign({src:'a',ai:i},x)));
  const pend=()=>Object.keys(ED).length+AP.length;
