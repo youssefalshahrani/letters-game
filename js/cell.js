@@ -105,7 +105,7 @@ async function game(code,role,t){document.body.dataset.role=role||'';
    const z=$('#bz');if(z&&S.q)z.onclick=()=>{const vm=vmOn();if(vm){window._vPend=null;recStart(vText,vFinal)}else kbHold();prK=S.q.k+':'+(S.v||0);z.disabled=true;z.textContent='⏳';b.set({t:SNOW(),q:S.q.k,r:S.rd||0,v:vm?1:0})};
    const ai=$('#ai');if(ai){ai.value=draft;ai.oninput=()=>{draft=ai.value};const go=()=>{const v=ai.value.trim();if(!v||!S.q)return;recStop();window._vPend=null;sent={k:S.q.k,text:v};draft='';ad.set({q:S.q.k,text:v,ts:SNOW()});pl()};ai.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}};$('#as').onclick=go;window._vGo=go;
     if(vmOn()){if(window._vPend){ai.value=draft=window._vPend;window._vPend=null;setTimeout(go,150)}else if(!recOn)recStart(vText,vFinal);const mb=$('#vmic');if(mb)mb.onclick=()=>{recStart(vText,vFinal);vUi()};vUi()}else kbTo(ai)}
-   {const ap=document.getElementById('app');if(ap&&!ap.querySelector('.vmbar')&&me!=null&&me>=0)ap.insertAdjacentHTML('beforeend',`<div class=vmbar>${SRC?`<span>طريقة الإجابة</span><div class=seg><button type=button data-vm=0 class="${vmOn()?'':'on'}">✍️ كتابة</button><button type=button data-vm=1 class="${vmOn()?'on':''}">🎤 صوت</button></div>`:'<span class=mut>🎤 الإجابة بالصوت ما يدعمها هذا المتصفح</span>'}</div>`);ap&&ap.querySelectorAll('[data-vm]').forEach(x=>x.onclick=()=>{try{localStorage.setItem('lh_vm',x.dataset.vm)}catch(e){}if(x.dataset.vm=='1'){try{recStart(()=>{},()=>{});setTimeout(recStop,300)}catch(e){}}else recStop();ap.querySelectorAll('[data-vm]').forEach(y=>y.classList.toggle('on',y===x));pl()})}
+   if(me!=null&&me>=0){vmBarPut(document.getElementById('app'),pl);vmAsk(pl)}
    const nxs=$('#nxs'),nxl=$('#nxl');if(nxs){nxs.onclick=()=>{nxs.disabled=true;nxd.set({k:S.ek||0,v:'same',ts:SNOW()})};nxl.onclick=()=>{nxl.disabled=true;nxd.set({k:S.ek||0,v:'list',ts:SNOW()})}}
    const evt=$('#evt');if(evt)evt.onclick=()=>{const v=(S.ve||[]).includes(me)?0:1;evt.disabled=true;ed.set({k:S.ek||0,v,ts:SNOW()})};
    const cfy=$('#cfy'),cfn=$('#cfn');if(cfy){cfy.onclick=pkSend;cfn.onclick=()=>{cf=null;pl()}}
@@ -203,7 +203,7 @@ async function game(code,role,t){document.body.dataset.role=role||'';
      S.show=true;beep(1);if(S.win==t)S.fx.win=1;
      S.buzzBy=null;S.buzzAt=null;S.sel=null;S.q=null;S.tried=[];S.queue=[];S.pass=false;S.dur=ANS_MS();S.turn=(t+1)%n;S.ph=null;
      if(S.win==null){S.ph='pick';S.picker=t;S.pk=SNOW()}}
-   else{beep(0);if(!S.blkUsed){S.blkUsed=true;S.blk={t,u:SNOW()+2000+BLK_MS(),d:BLK_MS()}}else{S.lw=t;S.lwu=SNOW()+12000}S.turn=(t+1)%n;const fe=SNOW()+2000;S.fxEnd=fe;
+   else{beep(0);if(!S.blkUsed){S.blkUsed=true;S.blk={t,u:SNOW()+2000+BLK_MS(),d:BLK_MS()}}S.turn=(t+1)%n;const fe=SNOW()+2000;S.fxEnd=fe;
      const qu=(S.queue||[]).filter(j=>j!==t&&j<n&&!isBlk(S,j)&&!lwOn(S,j));
      if(qu.length){S.buzzBy=qu[0];S.queue=qu.slice(1);S.buzzAt=fe;S.ack=false;S.pass=true;S.dur=durFor(S,qu[0])}
      else{S.buzzBy=null;S.buzzAt=null;S.queue=[];S.pass=true;S.dur=ANS_MS();S.rd=(S.rd||0)+1}}
