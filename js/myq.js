@@ -121,8 +121,8 @@ function admPage(){
   document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{const k=b.dataset.sv,l=$('#el').value,q=qStrip(($('#eq').value||'').trim()),a=($('#ea').value||'').split(/[|,،]/).map(x=>x.trim()).filter(Boolean),h=($('#eh').value||'').trim();if(!q||!a.length)return;b.disabled=true;
    if(k[0]=='a'){const i=+k.slice(1);AP=AP.map((x,j)=>j==i?Object.assign({},x,{l,q,a,h}):x);await db.doc('bank/approved').set({list:AP})}else{ED=Object.assign({},ED,{[k.slice(1)]:{l,q,a,h}});await db.doc('bank/edits').set(ED)}edI=null;msg='';draw()});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>dblTap(b,'متأكد؟',async()=>{const k=b.dataset.del;if(k[0]=='a'){const i=+k.slice(1);AP=AP.filter((_,j)=>j!=i);await db.doc('bank/approved').set({list:AP})}else{ED=Object.assign({},ED,{[k.slice(1)]:{del:1}});await db.doc('bank/edits').set(ED)}draw()}));
-  const ght=$('#ght');if(ght)ght.onchange=()=>{gh=ght.value.trim();try{localStorage.setItem('lh_ghtok',gh)}catch(e){}draw()};
-  const ghx=$('#ghx');if(ghx)ghx.onclick=()=>{gh='';try{localStorage.removeItem('lh_ghtok')}catch(e){}draw()};
+  const ght=$('#ght');if(ght)ght.onchange=()=>{gh=ght.value.trim();try{sessionStorage.setItem('lh_ghtok',gh)}catch(e){}draw()};
+  const ghx=$('#ghx');if(ghx)ghx.onclick=()=>{gh='';try{sessionStorage.removeItem('lh_ghtok')}catch(e){}draw()};
   const ghs=$('#ghs');if(ghs)ghs.onclick=async()=>{if(!gh){msg='❌ حط مفتاح GitHub أول';return draw()}ghs.disabled=true;ghs.textContent='⏳ جاري الحفظ…';try{await ghSave();msg='✅ انحفظت التعديلات في questions.json. الموقع يتحدّث خلال دقيقة أو دقيقتين';}catch(e){msg='❌ ما قدرت أحفظ: '+esc(e.message||'')}draw()};
   document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{b.disabled=true;const k=b.dataset.ok,x=SG[k];if(!x)return;if(x.u)sendRep(x.u,x.q,'✅ وافقنا على سؤالك وانضاف للعبة، شكراً لك!').catch(()=>{});AP=AP.concat([{id:qid('p'),l:normL(x.l),q:qStrip(x.q),a:x.a||[],h:x.h||''}]);await db.doc('bank/approved').set({list:AP});await db.doc('sug/'+k).set(null)});
   document.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>dblTap(b,'متأكد؟',async()=>{{const x=SG[b.dataset.no];if(x&&x.u)sendRep(x.u,x.q,'شكراً على اقتراحك 🙏 ما انضاف هالمرة، جرّب تقترح سؤال ثاني.').catch(()=>{})}await db.doc('sug/'+b.dataset.no).set(null)}));
@@ -152,7 +152,7 @@ function admPage(){
   const put=await fetch(`https://api.github.com/repos/${GHR}/contents/${GHP}`,{method:'PUT',headers:H,body:JSON.stringify({message:`Admin: update questions (${Object.keys(ED).length} edits, ${AP.length} added)`,content:btoa(bin),sha:meta.sha,branch:'main'})});
   if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error(e.message||('GitHub '+put.status))}
   await db.doc('bank/edits').set(null);await db.doc('bank/approved').set({list:[]});ED={};AP=[];BASEQ=arr}
- try{gh=localStorage.getItem('lh_ghtok')||''}catch(e){}
+ try{gh=sessionStorage.getItem('lh_ghtok')||''}catch(e){}
  draw();
  loadExtQuestions().then(()=>{try{BASEQ=bank().list.slice()}catch(e){BASEQ=parseQuestionsJson(EXT_Q)}ld=true;draw()});
  unsub.push(db.col('sug').on(o=>{SG=o||{};draw()}));unsub.push(db.col('admreq').on(o=>{ADR=o||{};draw()}));unsub.push(db.col('adm').on(o=>{ADL=o||{};draw()}));unsub.push(db.col('cm').on((o,e)=>{CMS=o||{};cErr=e?(e.code||String(e)):'';draw()}));unsub.push(db.col('fb').on((o,e)=>{FBS=o||{};fErr=e?(e.code||String(e)):'';draw()}));unsub.push(db.col('u').on((o,e)=>{US=o||{};uErr=e?(e.code||String(e)):'';draw()}));unsub.push(db.col('fr').on((o,e)=>{FR=o||{};frErr=e?(e.code||String(e)):'';draw()}));

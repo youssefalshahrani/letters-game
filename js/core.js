@@ -195,7 +195,10 @@ for(const[a,b]of NB(r,c))if(a>=0&&b>=0&&a<N&&b<N&&cells[a*N+b].o===o)s.push([a,b
 function mk(name,teams,buzz){const g=mk0(name,teams,buzz);const ci=teams.length==3?HC.findIndex(c=>c[0]==0&&c[1]==0):Math.floor(g.cells.length/2),q=qFor(g.cells[ci].l);if(q){toReady(g,ci)}return g}
 function mk0(name,teams,buzz){buzz=true;const ls=allQ().map(q=>q.l).filter((x,i,a)=>x&&a.indexOf(x)==i).sort(()=>R()-.5);if(!ls.length)ls.push('ا');return{ek:SNOW(),name,teams,buzz,cells:Array.from({length:teams.length==3?HC.length:N*N},(_,i)=>({l:ls[i%ls.length],o:null})),sel:null,q:null,show:false,block:{},buzzBy:null,win:null,turn:0,v:1,rel:false}}
 async function save(c,s){s.v=(s.v||0)+1;await db.doc('games/'+c).set(s)}
-function sub(ref,fn){unsub.push(ref.onSnapshot(s=>fn(s.exists?JSON.parse(JSON.stringify(s.data())):null)))}
+/* حماية: الألوان تنحط داخل style، فما نقبل إلا ألوان صحيحة عشان ما ينحقن كود من بيانات معدّلة */
+const safeC=c=>typeof c=='string'&&/^(#[0-9a-fA-F]{3,8}|var\(--[\w-]+\)|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\))$/.test(c.trim())?c.trim():'#888';
+const safeS=d=>{try{if(d&&Array.isArray(d.teams))d.teams.forEach(T=>{if(T&&typeof T=='object'){T.c=safeC(T.c);if(typeof T.n!='string')T.n=String(T.n==null?'':T.n)}})}catch(e){}return d};
+function sub(ref,fn){unsub.push(ref.onSnapshot(s=>fn(s.exists?safeS(JSON.parse(JSON.stringify(s.data()))):null)))}
 function clear(){unsub.forEach(u=>u());unsub=[]}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 const nm=s=>norm(s).toLowerCase().replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N} ]/gu,'').replace(/^ال/,'').trim();
