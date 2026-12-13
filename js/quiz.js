@@ -147,6 +147,7 @@ async function xgame(code,role){
   if(isP)return drawP();
   if(!isRef){window._qr=null;window.qrSync&&qrSync();app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xdsp"><div class="card xst xstD">${stage(false)}</div></div>${S.ph=='rev'?rkOv():''}`;window._hlR=draw;return}
   window._qr=isRef?qrCard:null;window.qrSync&&qrSync();
+  if(isRef&&S&&S.ph=='lobby'){let k='lh_qra_x'+code,sn=0;try{sn=sessionStorage.getItem(k);sessionStorage.setItem(k,'1')}catch(e){}if(!sn)setTimeout(()=>{if(window._qr===qrCard&&!document.querySelector('.qo,.tw'))window.qrOpen&&qrOpen()},600)}
   app.innerHTML=`<div class="wd rtop" style="text-align:start;margin-top:0"><a href="#"><button class="b g">← القائمة</button></a></div><div class="wd xgrid"><div><div class="card xst"><div class=xnm>${esc(S.name)}</div>${stage(isRef)}</div>${isRef?refCtl():''}</div><div class=card><h2>🏆 الترتيب</h2>${lb(null,isRef)}</div></div>${isRef?xhCard():''}`;window._hlR=draw}
  function xhCard(){const H=(S.H||[]).slice().reverse();if(!H.length)return'';const op=window._hlo||(window._hlo={});
   return `<div class="card wd hlc"><div class=hlhd><b>📜 سجل الأسئلة</b><span class=mut>${H.length} سؤال · الوقت من لحظة ظهور السؤال</span></div>${H.map((h,ix)=>{const k='x'+h.k,o=op[k]!=null?op[k]:ix==0,nOk=h.A.filter(a=>a.ok).length;
