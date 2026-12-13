@@ -1316,3 +1316,5 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font-weight:700}
 .lgmv{border:1px dashed var(--ac,#888);border-radius:14px;padding:12px;margin:0 0 14px;display:grid;gap:8px;text-align:start}
+:root[data-sk=rakaya]{--g1:#E6EEEE!important;--g2:#CFDCDC!important;--glow:rgba(230,238,238,.3)!important;--bt:#04140d!important}
+[data-sk=rakaya] .stac{display:none!important}
