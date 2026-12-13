@@ -2,11 +2,24 @@
   "rules": {
     "lh": {
       ".read": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())",
-
-      "cfg":   { "$a": { ".read": true, ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())" } },
-      "bank":  { "$a": { ".read": true, ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())" } },
-      "qfile": { "$a": { ".read": true, ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())" } },
-
+      "cfg": {
+        "$a": {
+          ".read": true,
+          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+        }
+      },
+      "bank": {
+        "$a": {
+          ".read": true,
+          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+        }
+      },
+      "qfile": {
+        "$a": {
+          ".read": true,
+          ".write": "auth != null && (auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+        }
+      },
       "adm": {
         "$a": {
           ".read": "auth != null && auth.uid == $a",
@@ -14,9 +27,10 @@
         }
       },
       "admreq": {
-        "$a": { ".write": "auth != null && (auth.uid == $a || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())" }
+        "$a": {
+          ".write": "auth != null && (auth.uid == $a || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+        }
       },
-
       "cm": {
         ".read": true,
         "$a": {
@@ -39,7 +53,9 @@
       "rep": {
         "$u": {
           ".read": "auth != null",
-          "$k": { ".write": "auth != null && (data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())" }
+          "$k": {
+            ".write": "auth != null && (data.exists() || auth.uid == 'yuzi0dO4HdbPlOWYcYaQqIxLpk62' || root.child('lh/adm/' + auth.uid).exists())"
+          }
         }
       },
       "stats": {
@@ -49,12 +65,17 @@
           ".validate": "newData.isString() && newData.val().length < 20"
         }
       },
-
       "$c": {
         "$a": {
           ".read": "auth != null",
           ".write": "auth != null",
           ".validate": "!newData.isString() || newData.val().length < 400000"
+        }
+      },
+      "eidx": {
+        "$a": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.val() == '{\"u\":\"' + auth.uid + '\"}') || (data.exists() && data.val() == '{\"u\":\"' + auth.uid + '\"}'))"
         }
       }
     }
