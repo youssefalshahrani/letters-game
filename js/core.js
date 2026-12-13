@@ -361,7 +361,7 @@ function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSa
 function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return}catch(e){}const d=db.doc('u/'+ME.id),me={id:ME.id,n:ME.n,p4:ME.p4||''};
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
  d.tx(f).then(()=>{try{sessionStorage.setItem('lh_ureg',me.id)}catch(e){}}).catch(e=>console.warn('uReg',e))}
-async function acctPull(){if(!ME||!db)return;try{const d=await db.doc('uq/'+ME.id).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list))localStorage.setItem(myqKey(),JSON.stringify(o.list));if(o&&Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}catch(e){}
+async function acctPull(){const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
  try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();window.tourAcct&&window.tourAcct(o);if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
 function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
@@ -396,7 +396,8 @@ function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
 const MYQ_K='lh_myq';
 const myqKey=()=>ME?MYQ_K+'_'+ME.id:MYQ_K;function myQ(){try{const a=JSON.parse(localStorage.getItem(myqKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 const qlKey=()=>myqKey()+'_lists';function myLists(){try{const a=JSON.parse(localStorage.getItem(qlKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-let _uqT=null;function uqPush(){if(ME&&db){const id=ME.id;clearTimeout(_uqT);_uqT=setTimeout(()=>db.doc('uq/'+id).set({list:myQ(),lists:myLists()}).catch(()=>{}),400)}}
+let _uqT=null;const uqPath=()=>ME?'uq/'+ME.id:(typeof DEVK!='undefined'&&DEVK?'uq/g_'+DEVK:'');
+function uqPush(){const p=uqPath();if(p&&db){clearTimeout(_uqT);_uqT=setTimeout(()=>db.doc(p).set({list:myQ(),lists:myLists(),ts:SNOW()}).catch(()=>{}),400)}}
 function myQSave(a){try{localStorage.setItem(myqKey(),JSON.stringify(a))}catch(e){alert('ما قدرت أحفظ الأسئلة على الجهاز');return false}uqPush();return true}
 function myListsSave(a){try{localStorage.setItem(qlKey(),JSON.stringify(a))}catch(e){return false}uqPush();return true}
 const qlName=id=>{const x=myLists().find(z=>z.id===id);return x?x.t:''};
