@@ -1314,3 +1314,5 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .xset{box-sizing:border-box;max-width:100%!important;min-width:0!important;overflow:hidden}
 .xset input,.xset .b,.sstart input,.sstart .b{box-sizing:border-box;max-width:100%;min-width:0}
 body[data-pg] #app{max-width:100vw;overflow-x:clip}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font-weight:700}
+.lgmv{border:1px dashed var(--ac,#888);border-radius:14px;padding:12px;margin:0 0 14px;display:grid;gap:8px;text-align:start}

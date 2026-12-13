@@ -333,7 +333,7 @@ function route(){document.querySelectorAll('body>.tmrTop').forEach(x=>x.remove()
  if(h[0]=='xs')return soloPage();if(h[0]=='x'||h[0]=='j')return h[1]?xgame(h[1],h[2]||'p'):xsetup(h[0]=='j'?'bell':'quiz');if(h[0]=='s')return sessPage();if(db&&SID&&(h[0]=='w'||h[0]=='t'))sub(db.doc('sess/'+SID),d=>{if(!d||SNOW()-_tsLocal<2500)return;const j=JSON.stringify(d);if(j===_tsLast)return;_tsLast=j;TS=Object.assign(blankTS(),d);tsLocal();route()});if(h[0]=='r')return roomPage(h[1],h.slice(2).join('-'));if(h[0]=='g')return game(h[1],h[2],h[3]);if(h[0]=='q'||h[0]=='m')return myqPage();if(h[0]=='adm')return admPage();if(h[0]=='login')return loginPage();if(h[0]=='h')return home();if(h[0]=='w')return wheel();if(h[0]=='k')return kalam(h[1],h[2]);if(h[0]=='wk')return wheelPick();if(h[0]=='t')return bracket();menu()}
 addEventListener('hashchange',route);
 /* ===== الحساب: رقم الجوال + الاسم (اختياري، بدون رمز) ===== */
-const ADM_ID='uf2ba654b3d349c3581f9b1a9';const isAdmin=()=>!!ME&&ME.id===ADM_ID;
+const ADM_ID='uf2ba654b3d349c3581f9b1a9';const isAdmin=()=>!!ME&&(ME.id===ADM_ID||ME.oid===ADM_ID);
 let ME=null;try{ME=JSON.parse(localStorage.getItem('lh_me')||'null')}catch(e){}
 const DEVK=(()=>{let d='';try{d=localStorage.getItem('lh_devk')||''}catch(e){}if(!d){d=Math.random().toString(36).slice(2,12);try{localStorage.setItem('lh_devk',d)}catch(e){}}return d})();
 const IDXP=()=>ME?'sidx/'+ME.id:'sidx/g_'+DEVK;
@@ -342,6 +342,31 @@ function normPhone(s){s=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨�
 async function phId(p){const t='lh-phone:'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return 'u'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return 'u'+(h>>>0).toString(36)}}
 const meSave=()=>{try{if(ME)localStorage.setItem('lh_me',JSON.stringify(ME));else localStorage.removeItem('lh_me')}catch(e){}};
 async function idxGet(p){try{const d=await db.doc(p).get(),o=d.exists&&d.data();return o&&Array.isArray(o.items)?o.items:[]}catch(e){return[]}}
+
+/* ===== الدخول بحساب قوقل + نقل الحسابات القديمة ===== */
+const gAuth=()=>window.firebase&&firebase.auth?firebase.auth():null;
+async function gSignIn(){const a=gAuth();if(!a)throw{code:'noauth'};const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});const r=await a.signInWithPopup(pr);window._auid=r.user.uid;return r.user}
+const isG=()=>!!(ME&&ME.g);
+async function enterAcct(id,n,extra){let prof=null;try{const d=await db.doc('u/'+id).get();prof=d.exists?d.data():null}catch(e){}
+ const gQ=myQ(),gIdx=await idxGet(IDXP());n=(prof&&prof.n)||n;
+ await db.doc('u/'+id).set(Object.assign({},prof||{},{n,c:(prof&&prof.c)||SNOW(),ts:SNOW()},extra?{g:extra.g?1:0,oid:extra.oid||(prof&&prof.oid)||''}:{}));
+ ME=Object.assign({id,n},extra&&extra.g?{g:1,em:extra.em||'',oid:(prof&&prof.oid)||extra.oid||''}:{});if(prof&&prof.p4)ME.p4=prof.p4;meSave();
+ let L=[];try{const d=await db.doc('uq/'+id).get(),o=d.exists&&d.data();L=o&&Array.isArray(o.list)?o.list:[]}catch(e){}
+ const seen=new Set(L.map(x=>nm(x.q)));let mq=0;gQ.forEach(x=>{const k=nm(x.q);if(!seen.has(k)){seen.add(k);L.push(x);mq++}});
+ try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}if(mq)await db.doc('uq/'+id).set({list:L,lists:myLists()});
+ let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null).catch(()=>{})}
+ uReg(1);notifStart();return{back:!!prof,mq,ms}}
+async function migrateAcct(old,uid){const cp=async p=>{try{const d=await db.doc(p+'/'+old).get();if(d.exists){const t=await db.doc(p+'/'+uid).get();if(!t.exists)await db.doc(p+'/'+uid).set(d.data())}}catch(e){}};
+ const prof=(await db.doc('u/'+old).get()).data()||{};
+ await Promise.all(['uq','sidx','gidx'].map(cp));
+ try{const fr=await colOnce('fr/'+old);for(const[f,v]of Object.entries(fr)){await db.doc('fr/'+uid+'/'+f).set(v).catch(()=>{});let back=null;try{const b=await db.doc('fr/'+f+'/'+old).get();back=b.exists?b.data():null}catch(e){}if(back){await db.doc('fr/'+f+'/'+uid).set(back).catch(()=>{});await db.doc('fr/'+f+'/'+old).set(null).catch(()=>{})}await db.doc('fr/'+old+'/'+f).set(null).catch(()=>{})}}catch(e){}
+ for(const c of['inv','freq']){try{const o=await colOnce(c+'/'+old);for(const[k,v]of Object.entries(o)){await db.doc(c+'/'+uid+'/'+k).set(v).catch(()=>{});await db.doc(c+'/'+old+'/'+k).set(null).catch(()=>{})}}catch(e){}}
+ try{const lq=localStorage.getItem(MYQ_K+'_'+old);if(lq&&!localStorage.getItem(MYQ_K+'_'+uid))localStorage.setItem(MYQ_K+'_'+uid,lq);const ll=localStorage.getItem(MYQ_K+'_'+old+'_lists');if(ll&&!localStorage.getItem(MYQ_K+'_'+uid+'_lists'))localStorage.setItem(MYQ_K+'_'+uid+'_lists',ll)}catch(e){}
+ await db.doc('u/'+old).set({n:prof.n||'',moved:uid,ts:SNOW()});
+ return prof}
+async function phOwner(ph){const id=await phId(ph);let d=null;try{const x=await db.doc('u/'+id).get();d=x.exists?x.data():null}catch(e){}return{id,prof:d}}
+const GI='<svg viewBox="0 0 48 48" width=20 height=20 style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const gErr=e=>{const c=e&&e.code||'';return c=='auth/popup-closed-by-user'||c=='auth/cancelled-popup-request'?'سكّرت نافذة قوقل قبل ما تكمّل':c=='auth/popup-blocked'?'المتصفح منع نافذة قوقل. اسمح بالنوافذ المنبثقة وجرّب':c=='auth/unauthorized-domain'?'الموقع مو مضاف في إعدادات قوقل':c=='auth/network-request-failed'?'تأكد من النت وجرّب مرة ثانية':'ما قدرت أدخلك بقوقل. جرّب مرة ثانية'};
 async function doLogin(ph,name){const id=await phId(ph);let prof=null;try{const d=await db.doc('u/'+id).get();prof=d.exists?d.data():null}catch(e){}
  const n=(prof&&prof.n)||name,gQ=myQ(),gIdx=await idxGet(IDXP());
  await db.doc('u/'+id).set({n,p4:ph.slice(-4),c:(prof&&prof.c)||SNOW(),ts:SNOW()});
@@ -359,23 +384,44 @@ async function delAccount(){if(!ME||!db)return;const id=ME.id,del=p=>db.doc(p).s
  for(const c of['freq','inv','rep']){try{const o=await colOnce(c+'/'+id);await Promise.all(Object.keys(o).map(k=>del(c+'/'+id+'/'+k)))}catch(e){}}
  try{const d=await db.doc('sidx/'+id).get(),it=d.exists&&d.data()&&d.data().items||[];await Promise.all(it.map(x=>x&&x.id?del('sess/'+x.id):0))}catch(e){}
  await Promise.all(['u/'+id,'uq/'+id,'sidx/'+id,'gidx/'+id].map(del))}
-async function fullLogout(delAcc){if(delAcc)await delAccount();ME=null;wipeLocal();location.replace(location.pathname.replace(/[^/]*$/,'')+'index.html');setTimeout(()=>location.reload(),300)}
+async function fullLogout(delAcc){if(delAcc)await delAccount();ME=null;wipeLocal();try{const a=gAuth();if(a&&a.currentUser&&!a.currentUser.isAnonymous)await a.signOut()}catch(e){}location.replace(location.pathname.replace(/[^/]*$/,'')+'index.html');setTimeout(()=>location.reload(),300)}
 function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSave();SID='';try{localStorage.removeItem('lh_sid')}catch(e){}TS=blankTS();tsLocal();notifStart()}
 function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return}catch(e){}const d=db.doc('u/'+ME.id),me={id:ME.id,n:ME.n,p4:ME.p4||''};
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
  d.tx(f).then(()=>{try{sessionStorage.setItem('lh_ureg',me.id)}catch(e){}}).catch(e=>console.warn('uReg',e))}
-async function acctPull(){const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
+async function acctPull(){if(ME&&!ME.g&&db){try{const u=await db.doc('u/'+ME.id).get(),o=u.exists&&u.data();if(o&&o.moved){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('حسابك انتقل لقوقل، ادخل بحساب قوقل');return}}catch(e){}}const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
  try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();window.tourAcct&&window.tourAcct(o);if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
-function loginPage(){let msg='',ok='',F={p:'',n:''},stp='ph';
+function loginPage(){let msg='',ok='',F={p:'',n:''},stp='g',GU=null;
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
-  if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>•••• ${esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
+  if(ME){app.innerHTML=hd+`<div class="card lgc"><div class=lgav>${esc([...(ME.n||'?').trim()][0]||'?')}</div><div class=lgn>${esc(ME.n)}</div><div class=mut dir=ltr>${ME.g?esc(ME.em||'حساب قوقل'):'•••• '+esc(ME.p4||'')}</div>${ok?`<div class=mqr>${ok}</div>`:''}
    <div style="text-align:start;margin-top:16px">الاسم<div class=row style="flex-wrap:nowrap"><input id=lgn value="${esc(ME.n)}" maxlength=30 style="margin:0;flex:1"><button class="b g" id=lgs style="flex:none">حفظ</button></div></div>
    <div class=lgi><a href="#m" class=lgil><b>${myQ().length}</b><span class=mut>📝 أسئلتي</span></a><a href="#s" class=lgil><b id=lgsn>…</b><span class=mut>📂 جلساتي</span></a></div>
-   <p class=mut style="margin:0 0 14px">كل شي محفوظ في حسابك، وتلقاه في أي جهاز تسجّل فيه بنفس الرقم.</p>
+   ${ME.g?'<p class=mut style="margin:0 0 14px">كل شي محفوظ في حسابك، وتلقاه في أي جهاز تدخل فيه بنفس حساب قوقل.</p>':`<div class=lgmv><b>🔐 انقل حسابك لقوقل</b><div class=mut>الدخول برقم الجوال بيتوقف. انقل حسابك لحساب قوقل وكل أسئلتك وجلساتك وأصدقاءك تنتقل معك.</div>${msg?`<div class=mqw>${msg}</div>`:''}<button class="b gbtn" id=lgmv>${GI}انقل حسابي لقوقل</button></div>`}
    <button class="b g" id=lgo style="width:100%">تسجيل الخروج</button><div class=mut style="font-size:12px;margin-top:6px;text-align:center">يمسح كل بيانات اللعبة من هذا الجهاز، وحسابك يبقى محفوظ</div><button class="b r" id=lgdel style="width:100%;margin-top:14px">🗑 حذف الحساب</button></div>`+friendsCard();friendsBind();
    idxGet(IDXP()).then(a=>{const e=$('#lgsn');if(e)e.textContent=a.length});
    $('#lgs').onclick=async()=>{const n=$('#lgn').value.trim();if(!n||n===ME.n)return;ME.n=n;meSave();try{const d=await db.doc('u/'+ME.id).get(),o=Object.assign({},d.exists?d.data():{},{n,ts:SNOW()});await db.doc('u/'+ME.id).set(o)}catch(e){}uReg(1);ok='✅ انحفظ الاسم';draw()};
+   const mv=$('#lgmv');if(mv)mv.onclick=async()=>{mv.disabled=true;mv.textContent='لحظة…';try{const u=await gSignIn(),old=ME.id;if(u.uid!==old){const pr=await migrateAcct(old,u.uid);await enterAcct(u.uid,pr.n||ME.n,{g:1,em:u.email||'',oid:old})}msg='';ok='✅ انتقل حسابك لقوقل. من الحين ادخل بقوقل';draw()}catch(e){msg=gErr(e);draw()}};
    $('#lgo').onclick=()=>dblTap($('#lgo'),'متأكد؟ اضغط مرة ثانية',()=>{$('#lgo').disabled=true;fullLogout(0)});$('#lgdel').onclick=()=>{const o=shell(`<div class=card style="max-width:420px;width:100%;margin:auto;text-align:center"><div class=big>🗑</div><h2 style="justify-content:center">حذف الحساب</h2><p>بينحذف حسابك وأسئلتك وقوائمك وجلساتك وأصدقاءك وإشعاراتك، وتنمسح كل بيانات اللعبة من هذا الجهاز. ما تقدر ترجعها.</p><p class=mut style="font-size:13px">اكتب <b>حذف</b> عشان تأكد</p><input id=dlc autocomplete=off style="text-align:center"><div class=pcol style="margin-top:12px"><button class="b r" id=dly>حذف الحساب نهائياً</button><button class="b g" id=dlx>إلغاء</button></div><div class=mut id=dlm></div></div>`);o.querySelector('#dlx').onclick=()=>o.remove();o.querySelector('#dly').onclick=async e=>{if(o.querySelector('#dlc').value.trim()!=='حذف'){o.querySelector('#dlm').textContent='اكتب كلمة «حذف» أول';return}e.currentTarget.disabled=true;o.querySelector('#dlm').textContent='جاري الحذف…';await fullLogout(1)}};return}
+  const gOk=async u=>{const ex=await db.doc('u/'+u.uid).get().then(d=>d.exists&&d.data()).catch(()=>null);
+   if(ex&&ex.n&&!ex.moved){const r=await enterAcct(u.uid,ex.n,{g:1,em:u.email||''});ok='✅ أهلاً فيك من جديد يا '+esc(ME.n)+(r.mq||r.ms?`<div class=mut style="font-weight:400">نقلت لحسابك ${r.mq?r.mq+' سؤال':''}${r.mq&&r.ms?' و':''}${r.ms?r.ms+' جلسة':''} من هذا الجهاز</div>`:'');return draw()}
+   GU=u;F.n=(u.displayName||'').slice(0,30);stp='mig';msg='';draw()};
+  if(stp=='g'){app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.</p>${msg?`<div class=mqw>${msg}</div>`:''}
+    <button class="b gbtn" id=lgg style="width:100%">${GI}الدخول بحساب قوقل</button>
+    <p class=mut style="font-size:12px;margin:12px 0 0">كان عندك حساب برقم الجوال؟ ادخل بقوقل وبعدها نسألك عن رقمك وننقل كل بياناتك.</p></div><a href="#m" class="b g" style="width:100%;max-width:520px;margin:12px auto 0;display:flex">📝 أسئلتي (على هذا الجهاز)</a>`;
+   $('#lgg').onclick=async e=>{const b=e.currentTarget;if(!db){msg='قاعدة البيانات مو مربوطة، تأكد من النت';return draw()}b.disabled=true;b.textContent='لحظة…';try{await gOk(await gSignIn())}catch(er){msg=gErr(er);draw()}};return}
+  if(stp=='mig'){app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><h2 style="margin-top:0">عندك حساب قديم برقم الجوال؟</h2><p class=mut>اكتب رقمك وننقل أسئلتك وجلساتك وأصدقاءك لحساب قوقل. الرقم ما ينحفظ.</p>
+    رقم الجوال<input id=lgp type=tel inputmode=numeric class=phin placeholder="05xxxxxxxx" autocomplete=tel value="${esc(F.p)}"><div class="mut lgc10" id=lgpc>${F.p.length}/10</div>
+    ${msg?`<div class=mqw>${msg}</div>`:''}<button class=b id=lgb style="width:100%">🔁 انقل حسابي</button>
+    <hr style="margin:18px 0;opacity:.2"><b>ما عندي، حساب جديد</b><div class=row style="flex-wrap:nowrap;margin-top:6px"><input id=lgn maxlength=30 autocomplete=nickname placeholder="اسمك" value="${esc(F.n)}" style="margin:0;flex:1"><button class="b g" id=lgnw style="flex:none">إنشاء</button></div></div>`;
+   const pf=$('#lgp');pf.oninput=()=>{let v=pf.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');if(/^(00)?9665/.test(v))v='0'+v.replace(/^(00)?966/,'');else if(/^5/.test(v))v='0'+v;v=v.slice(0,10);if(pf.value!==v)pf.value=v;F.p=v;$('#lgpc').textContent=v.length+'/10';$('#lgpc').classList.toggle('ok',/^05\d{8}$/.test(v))};pf.oninput();
+   $('#lgn').oninput=e=>F.n=e.target.value;
+   $('#lgb').onclick=async e=>{const b=e.currentTarget,ph=normPhone(F.p);if(!/^05\d{8}$/.test(F.p)||!ph){msg='رقم الجوال لازم يكون 10 أرقام ويبدأ بـ 05';return draw()}
+    b.disabled=true;b.textContent='جاري النقل…';try{const o=await phOwner(ph);
+     if(!o.prof||!o.prof.n){msg='ما لقيت حساب بهذا الرقم. تأكد منه، أو سوّ حساب جديد تحت';return draw()}
+     if(o.prof.moved){msg=o.prof.moved===GU.uid?'هذا الحساب منقول لحسابك من قبل':'هذا الرقم انتقل لحساب قوقل ثاني';if(o.prof.moved!==GU.uid)return draw()}
+     else await migrateAcct(o.id,GU.uid);
+     const r=await enterAcct(GU.uid,o.prof.n,{g:1,em:GU.email||'',oid:o.id});msg='';ok='✅ انتقل حسابك لقوقل يا '+esc(ME.n)+'. كل بياناتك معك';draw()}catch(er){msg='ما قدرت أنقل الحساب. تأكد من النت وجرّب مرة ثانية';draw()}};
+   $('#lgnw').onclick=async e=>{const n=F.n.trim();if(!n){msg='اكتب اسمك';return draw()}e.currentTarget.disabled=true;try{await enterAcct(GU.uid,n,{g:1,em:GU.email||''});ok='✅ أهلاً '+esc(ME.n)+'، انسوى حسابك';draw()}catch(er){msg='ما قدرت أسوي الحساب. جرّب مرة ثانية';draw()}};return}
   const nm=stp=='nm';
   app.innerHTML=hd+`<div class="card lgc" style="text-align:start"><p class=mut style="margin-top:0">${nm?'ما لقينا حساب بهذا الرقم. اكتب اسمك وننشئ لك حساب جديد.':'اختياري. بدون تسجيل، أسئلتك وجلساتك تنحفظ على هذا الجهاز بس. ومع التسجيل تلقاها في أي جهاز.'}</p>
    ${nm?`<div class=lgph><span>رقم الجوال</span><b dir=ltr>${esc(F.p)}</b><button class="b g sm" id=lgch>تغيير</button></div>
@@ -450,7 +496,7 @@ function notifStart(){NT.un.forEach(u=>{try{u()}catch(e){}});NT.un=[];NT.req={};
  NT.un.push(db.col('fr/'+ME.id).on(o=>{NT.fr=o||{};window._frDraw&&window._frDraw();window._fpDraw&&window._fpDraw()}));let f3=1;NT.un.push(db.col('rep/'+ME.id).on(o=>{o=o||{};const nw=f3?[]:Object.keys(o).filter(k=>!NT.rep[k]&&!o[k].rd);f3=0;NT.rep=o;nbUpd();nw.forEach(k=>toast('💬 <b>رد من صاحب اللعبة</b>','افتح',notifPanel))}));
  if(isAdmin()){[['c','cm'],['b','fb'],['s','sug']].forEach(([t,p])=>NT.un.push(db.col(p).on(o=>{NT.adm[t]=o||{};nbUpd()})))}
  sentWatch();window.placeTB&&placeTB()}
-async function frSend(phRaw){if(!ME)return'login';const p=normPhone(phRaw);if(!/^05\d{8}$/.test(String(phRaw).trim())||!p)return'bad';const id=await phId(p);if(id===ME.id)return'self';if(NT.fr[id])return'already';if(NT.req[id]){await frAccept(id);return'accepted'}await db.doc('freq/'+id+'/'+ME.id).set({n:ME.n,ts:SNOW()});return'sent'}
+async function frSend(phRaw){if(!ME)return'login';const p=normPhone(phRaw);if(!/^05\d{8}$/.test(String(phRaw).trim())||!p)return'bad';let id=await phId(p);try{const d=await db.doc('u/'+id).get(),o=d.exists&&d.data();if(o&&o.moved)id=o.moved}catch(e){}if(id===ME.id||id===ME.oid)return'self';if(NT.fr[id])return'already';if(NT.req[id]){await frAccept(id);return'accepted'}await db.doc('freq/'+id+'/'+ME.id).set({n:ME.n,ts:SNOW()});return'sent'}
 async function frAccept(fid){const x=NT.req[fid];if(!x)return;await db.doc('fr/'+ME.id+'/'+fid).set({n:x.n,ts:SNOW()});await db.doc('fr/'+fid+'/'+ME.id).set({n:ME.n,ts:SNOW()});await db.doc('freq/'+ME.id+'/'+fid).set(null);try{await db.doc('freq/'+fid+'/'+ME.id).set(null)}catch(e){}}
 async function frDecline(fid){await db.doc('freq/'+ME.id+'/'+fid).set(null)}
 async function frRemove(fid){await db.doc('fr/'+ME.id+'/'+fid).set(null);try{await db.doc('fr/'+fid+'/'+ME.id).set(null)}catch(e){}}
