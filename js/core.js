@@ -127,7 +127,7 @@ const durFor=(S,i)=>S&&S.vm&&S.vm[i]?ANSV_MS():ANS_MS();
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,recOn=false;
 const vmOn=()=>{try{return !!SRC&&localStorage.getItem('lh_vm')==='1'}catch(e){return false}};
 function recStart(onText,onFinal){if(!SRC)return false;try{if(REC){try{REC.onend=null;REC.abort()}catch(e){}}const r=new SRC();REC=r;r.lang='ar-SA';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;r.onresult=e=>{let t='',fin=false;for(let k=0;k<e.results.length;k++){t+=e.results[k][0].transcript;if(e.results[k].isFinal)fin=true}onText&&onText(t);if(fin&&onFinal)onFinal(t)};r.onend=()=>{if(REC===r){recOn=false;window._recEnd&&window._recEnd()}};r.onerror=e=>{if(REC===r){recOn=false;window._recErr&&window._recErr(e&&e.error)}};r.start();recOn=true;return true}catch(e){recOn=false;return false}}
-const vIn=()=>document.getElementById('ai')||document.getElementById('xai');
+const vIn=()=>document.getElementById('ai')||document.getElementById('xai')||document.getElementById('sai');
 function vText(t){const a=vIn();if(a){a.value=t;a.dispatchEvent(new Event('input'))}}
 function vFinal(t){t=(t||'').trim();if(!t)return;const a=vIn();if(a&&window._vGo){a.value=t;a.dispatchEvent(new Event('input'));window._vGo()}else window._vPend=t}
 function vUi(){const m=document.getElementById('vmic'),t=document.getElementById('vmt');if(!m||!t)return;m.classList.toggle('on',recOn);t.textContent=recOn?'🎤 تكلّم الحين…':'🎤 اضغط وتكلّم'}
