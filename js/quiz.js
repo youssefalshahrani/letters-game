@@ -11,9 +11,8 @@ function soloBoard(E,hi){const L=soloSort(E),me=soloPid(),ri=L.findIndex(v=>v.id
  const row=(v,i)=>`<div class="slr${i<10?' top':''}${i<3?' m'+(i+1):''}${v.id===me?' me':''}"><b class=slk>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span class=sln>${esc(v.n||'لاعب')}${v.id===me?' <small>(أنت)</small>':''}</span><span class=slc>${v.c}/${SOLO_N}</span><span class="mut slt">${fmtT(v.t)}</span></div>`;
  return `<div class="card slb"><div class=slh><b>🏆 ترتيب الناس</b><span class=mut>${L.length} لاعب · الأكثر صح، وبعدها الأسرع</span></div>${ri>=0?`<div class=slme>ترتيبك <b>#${ri+1}</b> من ${L.length}</div>`:hi?'':'<div class=slme>العب عشان يطلع ترتيبك</div>'}${L.length?`<div class=slt10>أفضل 10</div>${L.slice(0,10).map(row).join('')}${L.length>10?`<div class=slrest>باقي اللاعبين</div>${L.slice(10).map((v,k)=>row(v,k+10)).join('')}`:''}`:'<p class=mut style="margin:6px 0">ما أحد لعب للحين، كن الأول!</p>'}</div>`}
 function soloPage(){let E=null,st='home',qs=[],qi=0,res=[],t0=0,tick=null,fb=null,saved=null,nmv=ME?ME.n:(()=>{try{return localStorage.getItem('lh_solon')||''}catch(e){return''}})();
- unsub.push(db.col('lb/solo').on(o=>{E=o||{};if(st!='q')draw()}));
- const stop=()=>{clearInterval(tick);tick=null};unsub.push(stop);
  const hd=`<div class=hd><a href="#x"><button class="b g">← تحدي الأسئلة</button></a><h1>🙋 العب لوحدك</h1></div>`;
+ const stop=()=>{clearInterval(tick);tick=null};unsub.push(stop);
  function draw(){if(st=='home'){app.innerHTML=hd+`<div class="card sstart"><div class=ssh><h2>تحدي فردي</h2><p class=mut>${SOLO_N} أسئلة · ${QTL()} ثانية لكل سؤال · تنحفظ أفضل نتيجة لك</p></div>${ME?`<div class="mut ssme">تلعب باسم <b>${esc(ME.n)}</b></div>`:`<div class="ssnm${window._ssOpen?' on':''}"><div><label for=son>اسمك في الترتيب</label><input id=son maxlength=24 value="${esc(nmv)}" placeholder="اكتب اسمك" autocomplete=off></div></div>`}<button class=b id=sgo>▶ يلا ابدأ</button></div>`+(E?soloBoard(E):'<div class=card>جاري تحميل الترتيب…</div>');
    vmBarPut(app,draw);vmAsk(draw);
    const go=async()=>{$('#sgo').disabled=true;$('#sgo').textContent='جاري التجهيز…';GQ=null;qs=await xPickQs(SOLO_N);if(!qs.length){alert('ما لقيت أسئلة');return draw()}window._ssOpen=0;qi=0;res=[];next()};
@@ -30,6 +29,7 @@ function soloPage(){let E=null,st='home',qs=[],qi=0,res=[],t0=0,tick=null,fb=nul
  function answer(x,sk,to){if(fb)return;stop();const q=qs[qi],tx=String(x||'').trim(),ok=!sk&&!to&&nm(tx)!==''&&q.a.some(a=>nm(a)==nm(tx)),dt=Math.min(QTL()*1000,SNOW()-t0);res.push({ok,dt,x:tx});fb={ok,sk,to};draw();setTimeout(()=>{qi++;next()},ok?900:1800)}
  async function finish(){st='end';saved=null;draw();const c=res.filter(r=>r.ok).length,t=Math.round(res.reduce((a,r)=>a+r.dt,0)),me={n:ME?ME.n:nmv,c,t,ts:SNOW()},id=soloPid();
   try{const d=await db.doc('lb/solo/'+id).get(),old=d.exists?d.data():null;if(soloBetter(me,old)){await db.doc('lb/solo/'+id).set(me);saved={best:1}}else{if(old&&old.n!==me.n)await db.doc('lb/solo/'+id).set(Object.assign({},old,{n:me.n}));saved={old}}}catch(e){saved={err:1}}if(st=='end')draw()}
+ unsub.push(db.col('lb/solo').on(o=>{E=o||{};if(st!='q')draw()}));
  draw()}
 function xsetup(mode){
  const bell=mode=='bell',W={step:bell?2:1,name:bell?'الجرس':'تحدي الأسئلة',cnt:10,tl:0,qm:'off',ql:'',inv:{fr:0,link:1,qr:1},sel:{}};
