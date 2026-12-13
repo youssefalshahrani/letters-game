@@ -1284,3 +1284,14 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .vmaskg .b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px!important;width:100%}
 .vmaskg .big{font-size:34px;line-height:1}.vmaskg b{font-size:17px}.vmaskg small{font-size:12px;opacity:.8;line-height:1.5}
 .vmbar{margin:8px auto 12px!important}
+/* ترتيب الناس في الرئيسية */
+.hlb{width:var(--hw,100%);max-width:100%;margin:22px auto 0}
+.hlbc{display:flex;flex-direction:column;gap:10px;margin:0!important}
+.hlbh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.hlbh b{font-size:18px}
+.hlbl{display:flex;flex-direction:column;gap:6px}
+.hlbr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--tx) 6%,transparent);min-height:22px}
+.hlbk{font-size:20px;width:26px;text-align:center;color:var(--g1)}.hlbn{flex:1;font-weight:700}.hlbs{font-weight:800;color:var(--g1)}
+.hlbb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hlbb .b{justify-content:center;text-align:center}
+@media(max-width:520px){.hlbb{grid-template-columns:1fr}}
+.hlbr.hcsk i{display:block;height:12px;width:60%;border-radius:6px;background:color-mix(in srgb,var(--tx) 12%,transparent)}
+.hlbr:nth-child(1) .hlbk{color:#E0A400}.hlbr:nth-child(2) .hlbk{color:#9AA4AE}.hlbr:nth-child(3) .hlbk{color:#C47A3E}
