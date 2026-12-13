@@ -1295,3 +1295,18 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @media(max-width:520px){.hlbb{grid-template-columns:1fr}}
 .hlbr.hcsk i{display:block;height:12px;width:60%;border-radius:6px;background:color-mix(in srgb,var(--tx) 12%,transparent)}
 .hlbr:nth-child(1) .hlbk{color:#E0A400}.hlbr:nth-child(2) .hlbk{color:#9AA4AE}.hlbr:nth-child(3) .hlbk{color:#C47A3E}
+/* تحدي فردي: البداية والترتيب */
+.sstart{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;max-width:100%;overflow:hidden}
+.sstart *{box-sizing:border-box;max-width:100%}
+.ssh h2{margin:0 0 4px}.ssh p{margin:0;line-height:1.7}
+.ssnm{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ssnm>div{overflow:hidden;display:flex;flex-direction:column;gap:6px}.ssnm.on{grid-template-rows:1fr;opacity:1}
+.ssnm label{font-weight:700;font-size:14px}.ssnm input{margin:0;width:100%}.ssnm input.err{border-color:#d9534f!important}
+#sgo{width:100%;font-size:20px;padding:16px;justify-content:center}
+.slb .slme{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--g1) 14%,transparent);text-align:center}
+.slt10,.slrest{font-size:13px;font-weight:800;color:var(--mut);margin:10px 2px 6px}
+.slr.top{background:color-mix(in srgb,var(--g1) 9%,transparent);border-radius:12px;margin-bottom:4px;border-bottom:0!important}
+.slr.m1 .slk{color:#E0A400}.slr.m2 .slk{color:#9AA4AE}.slr.m3 .slk{color:#C47A3E}
+.slr.m1,.slr.m2,.slr.m3{background:color-mix(in srgb,var(--g1) 16%,transparent)}
+.slr.me{outline:2px solid var(--g1);outline-offset:-2px;border-radius:12px}
+.slr{padding-inline:10px}
