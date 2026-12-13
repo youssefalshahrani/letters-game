@@ -1209,3 +1209,29 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @media(min-width:640px){.twl{display:grid!important;grid-template-columns:1fr 1fr}.twli{align-items:flex-start!important}}
 .twb{height:min(470px,84vh)!important}@media(max-width:520px){.twb{height:min(585px,84vh)!important}}
 @media(min-width:521px){.twb{height:min(490px,86vh)!important}}
+/* نتيجة الإجابة: الخلفية تتلون بدون ما تغطي اللعبة */
+.fxbg{position:fixed;inset:0;z-index:-1;pointer-events:none;animation:fxbg 1.9s ease-out forwards}
+.fxbg.ok{--fc:53,168,117}.fxbg.no{--fc:217,83,79}
+.fxbg{background:radial-gradient(ellipse at center,rgba(var(--fc),.22) 0%,rgba(var(--fc),.45) 70%,rgba(var(--fc),.6) 100%);box-shadow:inset 0 0 120px 30px rgba(var(--fc),.55)}
+@keyframes fxbg{0%{opacity:0}10%{opacity:1}65%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fxbg{animation-duration:1.2s}}
+/* مؤقت الإجابة فوق مثل الإشعار */
+.tmrTop{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:70;margin:0!important;border-radius:999px!important;padding:8px 22px!important;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);animation:tmrin .3s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:94vw}
+@keyframes tmrin{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+.shwb{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+/* لوحة الحكم مكان الخلية لما تكون مخفية */
+.g2>.refpn{margin:0!important;align-self:start}
+@media(min-width:900px){.g2>.refpn .pgrid{grid-template-columns:1fr 1fr}}
+.kwsig{margin:10px 0!important;padding:12px 14px!important;display:flex;flex-direction:column;gap:10px;text-align:start}
+.kwsgl{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.kwsgl input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--g1)}
+.kwsgl b{display:block;font-size:15px}.kwsgl small{display:block;color:var(--mut);font-size:13px;line-height:1.6}
+.kwsig #kwsn{margin:0;width:100%;box-sizing:border-box}
+.admRq{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--g1) 12%,transparent)}
+.admRqi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admRqi span{flex:1;min-width:160px}
+.admMan{flex-basis:100%;margin-top:4px}.admMan summary{cursor:pointer;color:var(--mut);font-size:13px}.admMan .row{display:flex;gap:6px;margin-top:6px}.admMan input{flex:1;margin:0}
+/* شرح: مربعات أكبر ومسافة بين العنوان والنص */
+.twli{padding:12px 14px!important;gap:12px!important}.twli>span{font-size:24px!important;width:30px}.twli b{font-size:16px!important;margin-bottom:5px}.twli small{font-size:14px!important;line-height:1.65}
+/* الرئيسية في الجوال: بطاقات اكتب رأيك والملاحظات بعرض كامل */
+@media(max-width:700px){.hcmg{display:grid!important;grid-template-columns:1fr!important;width:100%!important}.hcmg>.hcmf{width:100%!important;max-width:none!important;margin-inline:0!important;justify-self:stretch!important}}
+@media(max-width:520px){.twb{height:min(700px,88vh)!important}}
+.fxbg{background:radial-gradient(ellipse at center,rgba(var(--fc),.12) 0%,rgba(var(--fc),.32) 70%,rgba(var(--fc),.5) 100%)}
