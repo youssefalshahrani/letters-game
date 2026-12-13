@@ -1236,3 +1236,4 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 @media(max-width:520px){.twb{height:min(700px,88vh)!important}}
 .fxbg{background:radial-gradient(ellipse at center,rgba(var(--fc),.12) 0%,rgba(var(--fc),.32) 70%,rgba(var(--fc),.5) 100%)}
 @media(max-width:520px){.twb{height:min(600px,76vh)!important}}
+@media(max-width:520px){.tw{align-items:center!important;padding:12px!important}}
