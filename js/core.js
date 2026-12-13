@@ -139,7 +139,8 @@ const setBK=d=>{BK=d&&d.v==2?d:{mine:[],only:false,v:2}};
 let BK={mine:[],only:false,v:2};
 let GQ=null,APPQ=[];function allQ(){const s=bank().list.concat(APPQ);if(GQ&&Array.isArray(GQ.cq)&&GQ.cq.length)return GQ.qm=='only'?GQ.cq:s.concat(GQ.cq);return s}
 function qFor(l,ex){let a=allQ().filter(q=>norm(q.l)==norm(l));const b=a.filter(q=>q.id!=ex);if(b.length)a=b;return a.length?pick(a):null}
-const QPRE=/^\s*سؤال تبدأ إجابته بحرف الـ?\s*\(?[^)]*\)?\s*[:：]\s*/;function qStrip(t){return String(t||'').replace(QPRE,'')}function qWithL(t,L){const d=L=='ا'?'أ':L;return d?'سؤال تبدأ إجابته بحرف الـ('+d+'): '+qStrip(t):qStrip(t)}
+const QPRE=/^\s*سؤال تبدأ إجابته بحرف الـ?\s*\(?[^)]*\)?\s*[:：]\s*/;function qStrip(t){return String(t||'').replace(QPRE,'')}const qL=q=>{if(!q)return'';if(q.l)return q.l;const a=String((Array.isArray(q.a)?q.a[0]:q.a)||'').trim();const c=a.charAt(0);return/[أإآ]/.test(c)?'ا':c};
+function qWithL(t,L){const d=L=='ا'?'أ':L;return d?'سؤال تبدأ إجابته بحرف الـ('+d+'): '+qStrip(t):qStrip(t)}
 function qTxt(S){if(!S||!S.q)return'';const i=S.sel!=null?S.sel:S.psel,L=(i!=null&&S.cells[i]?S.cells[i].l:S.q.l)||'';return qWithL(S.q.q,L)}
 function hintOf(q){if(!q)return'';if(q.h)return q.h;const c=[...String(q.a[0]||'').replace(/\s+/g,'')];if(!c.length)return'';return 'عدد حروف الإجابة: '+c.length+(c.length>2?' · وتنتهي بحرف «'+c[c.length-1]+'»':'')}
 /* iOS/Android: الكيبورد ما يفتح إلا من لمسة؛ نمسكه بحقل مخفي ثابت وننقل التركيز للحقل الجديد */
