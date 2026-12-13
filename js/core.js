@@ -121,6 +121,17 @@ window.__boot=1;(function(){var b=document.getElementById('skn');if(b&&!document
 const SKEL=(n)=>`<div class="skw skel">${'<div class="card skc"><i></i><i></i><i></i></div>'.repeat(n||3)}</div>`;
 (function(){let t0=0,shown=false;setInterval(()=>{const s=document.querySelector('.skel');if(!s){t0=0;if(shown){const b=document.getElementById('skn');if(b)b.remove();shown=false}return}if(!t0)t0=Date.now();if(!shown&&Date.now()-t0>5000){shown=true;const b=document.createElement('div');b.id='skn';b.className='card skn';b.innerHTML='<span>⏳ التحميل طوّل شوي… جرّب تحدّث الصفحة</span><button class="b sm" onclick="location.reload()">🔄 حدّث الصفحة</button>';document.body.appendChild(b)}},500)})();
 try{window.LH_CFG=window.LH_CFG||JSON.parse(localStorage.getItem('lh_cfg')||'{}')}catch(e){window.LH_CFG={}}
+const ANSV_MS=()=>Math.round(Math.min(30,Math.max(1,+(window.LH_CFG||{}).ansv||2))*1000);
+const durFor=(S,i)=>S&&S.vm&&S.vm[i]?ANSV_MS():ANS_MS();
+/* تحويل الكلام لنص في جوال الفريق */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,recOn=false;
+const vmOn=()=>{try{return !!SRC&&localStorage.getItem('lh_vm')==='1'}catch(e){return false}};
+function recStart(onText,onFinal){if(!SRC)return false;try{if(REC){try{REC.onend=null;REC.abort()}catch(e){}}const r=new SRC();REC=r;r.lang='ar-SA';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;r.onresult=e=>{let t='',fin=false;for(let k=0;k<e.results.length;k++){t+=e.results[k][0].transcript;if(e.results[k].isFinal)fin=true}onText&&onText(t);if(fin&&onFinal)onFinal(t)};r.onend=()=>{if(REC===r){recOn=false;window._recEnd&&window._recEnd()}};r.onerror=e=>{if(REC===r){recOn=false;window._recErr&&window._recErr(e&&e.error)}};r.start();recOn=true;return true}catch(e){recOn=false;return false}}
+function vText(t){const a=document.getElementById('ai');if(a){a.value=t;a.dispatchEvent(new Event('input'))}}
+function vFinal(t){t=(t||'').trim();if(!t)return;const a=document.getElementById('ai');if(a&&window._vGo){a.value=t;a.dispatchEvent(new Event('input'));window._vGo()}else window._vPend=t}
+function vUi(){const m=document.getElementById('vmic'),t=document.getElementById('vmt');if(!m||!t)return;m.classList.toggle('on',recOn);t.textContent=recOn?'🎤 تكلّم الحين…':'🎤 اضغط وتكلّم'}
+window._recEnd=vUi;window._recErr=e=>{vUi();const t=document.getElementById('vmt');if(t&&(e=='not-allowed'||e=='service-not-allowed'))t.textContent='🎤 اسمح للمايك من إعدادات المتصفح'};
+function recStop(){try{REC&&REC.stop()}catch(e){}recOn=false}
 const ANS_MS=()=>Math.round(Math.min(30,Math.max(1,+(window.LH_CFG||{}).ans||3.5))*1000),BLK_MS=()=>Math.round(Math.min(60,Math.max(0,(window.LH_CFG||{}).blk!=null?+window.LH_CFG.blk:7))*1000);
 const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
 const bank=()=>({list:parseQuestionsJson(EXT_Q)});

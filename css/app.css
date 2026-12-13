@@ -1241,3 +1241,10 @@ body:not([data-pg=""]) #app>.card:not(.wd),body:not([data-pg=""]) #app>.ssg,body
 .ttf{flex-wrap:wrap!important;gap:8px!important}.ttn{flex-basis:100%;white-space:nowrap;margin:0!important}
 .ttf .b{flex:1 1 0!important;min-width:0;white-space:nowrap;justify-content:center;font-size:14px!important;padding:9px 10px!important}
 .ttb{box-sizing:border-box;overflow:hidden}
+/* الإجابة بالصوت */
+.vmbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:560px;margin:16px auto 0;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.vmbar>span{font-weight:700;font-size:14px}.vmbar .seg{display:flex}.vmbar .seg button{padding:8px 14px}
+.vmic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:4px 0 8px;padding:14px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--tx) 30%,transparent);background:none;color:var(--tx);font:inherit;font-size:20px;cursor:pointer}
+.vmic.on{border-style:solid;border-color:#d9534f;background:rgba(217,83,79,.12)}
+.vdot{width:14px;height:14px;border-radius:50%;background:#888}.vmic.on .vdot{background:#d9534f;animation:vdot 1s infinite}
+@keyframes vdot{50%{transform:scale(1.5);opacity:.5}}
