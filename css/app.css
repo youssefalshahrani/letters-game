@@ -1327,6 +1327,12 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .vmal{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0 0;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:inherit;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
 .vmal small{display:block;font-weight:400;font-size:12px;opacity:.75}
 .vmal>i{flex:none;position:relative;width:46px;height:26px;border-radius:99px;background:rgba(127,127,127,.45);transition:background .2s}.vmal>i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}.vmal>i.on{background:#35A875}.vmal>i.on:after{inset-inline-start:23px}
+/* اختيار الأسئلة والألعاب الجاهزة */
+.pkq{margin-top:12px!important}.pkqh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.pkqh>b{flex:1 1 100%}.pkqh .b{flex:1 1 0;width:auto;min-height:44px}@media(min-width:640px){.pkqh>b{flex:1 1 0}.pkqh .b{flex:none}}
+.pkq .mlrs{max-height:50vh}.pkq .xfri{align-items:flex-start;min-height:44px;box-sizing:border-box}.pkq .xfri input{flex:none;margin-top:3px}.pkq .xfri span{min-width:0;overflow-wrap:anywhere}.pkq .xfri small{display:block}
+.prpt{margin:22px 0 10px;font-size:17px}.prps{display:grid;grid-template-columns:1fr;gap:12px}.prp{margin:0!important;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.prpn b{display:block;font-size:19px;overflow-wrap:anywhere}.prpn small{display:block;margin-top:4px}
+.prpb{display:flex;gap:8px}.prpb .b{flex:1 1 0;min-height:44px;padding:8px 6px;white-space:nowrap}
+@media(min-width:700px){.prps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ثواني الحكم */
 .tsts{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
 .tst{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--ln);border-radius:14px;font-weight:700;font-size:15px}

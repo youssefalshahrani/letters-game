@@ -387,12 +387,12 @@ const isG=()=>!!(ME&&ME.g);
 async function emId(em){const t='lh-email:'+String(em).trim().toLowerCase();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return 'e'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
 async function eIdxPut(){try{if(!ME||!ME.g||!ME.em||!db)return;const k=await emId(ME.em),d=await db.doc('eidx/'+k).get();if(!d.exists||!d.data()||d.data().u!==ME.id)await db.doc('eidx/'+k).set({u:ME.id})}catch(e){}}
 async function enterAcct(id,n,extra){let prof=null;try{const d=await db.doc('u/'+id).get();prof=d.exists?d.data():null}catch(e){}
- const gQ=myQ(),gIdx=await idxGet(IDXP());n=(prof&&prof.n)||n;
+ const gQ=myQ(),gLs=myLists(),gP=prepAll(),gIdx=await idxGet(IDXP());n=(prof&&prof.n)||n;
  await db.doc('u/'+id).set(Object.assign({},prof||{},{n,c:(prof&&prof.c)||SNOW(),ts:SNOW()},extra?{g:extra.g?1:0,oid:extra.oid||(prof&&prof.oid)||''}:{}));
  ME=Object.assign({id,n},extra&&extra.g?{g:1,em:extra.em||'',oid:(prof&&prof.oid)||extra.oid||''}:{});if(prof&&prof.p4)ME.p4=prof.p4;meSave();
- let L=[];try{const d=await db.doc('uq/'+id).get(),o=d.exists&&d.data();L=o&&Array.isArray(o.list)?o.list:[]}catch(e){}
+ let L=[],O={};try{const d=await db.doc('uq/'+id).get(),o=d.exists&&d.data();O=o||{};L=o&&Array.isArray(o.list)?o.list:[]}catch(e){}
  const seen=new Set(L.map(x=>nm(x.q)));let mq=0;gQ.forEach(x=>{const k=nm(x.q);if(!seen.has(k)){seen.add(k);L.push(x);mq++}});
- try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}if(mq)await db.doc('uq/'+id).set({list:L,lists:myLists()});
+ try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}const xl=acctMerge(O,gLs,gP);if(mq||xl)await db.doc('uq/'+id).set({list:L,lists:myLists(),prep:prepAll(),ts:SNOW()});
  let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null).catch(()=>{})}
  uReg(1);notifStart();eIdxPut();admCheck();return{back:!!prof,mq,ms}}
 async function migrateAcct(old,uid){const cp=async p=>{try{const d=await db.doc(p+'/'+old).get();if(d.exists){const t=await db.doc(p+'/'+uid).get();if(!t.exists)await db.doc(p+'/'+uid).set(d.data())}}catch(e){}};
@@ -407,12 +407,12 @@ async function phOwner(ph){const id=await phId(ph);let d=null;try{const x=await 
 const GI='<svg viewBox="0 0 48 48" width=20 height=20 style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const gErr=e=>{const c=e&&e.code||'';return c=='auth/popup-closed-by-user'||c=='auth/cancelled-popup-request'?'سكّرت نافذة قوقل قبل ما تكمّل':c=='auth/popup-blocked'?'المتصفح منع نافذة قوقل. اسمح بالنوافذ المنبثقة وجرّب':c=='auth/unauthorized-domain'?'الموقع مو مضاف في إعدادات قوقل':c=='auth/network-request-failed'?'تأكد من النت وجرّب مرة ثانية':'ما قدرت أدخلك بقوقل. جرّب مرة ثانية'};
 async function doLogin(ph,name){const id=await phId(ph);let prof=null;try{const d=await db.doc('u/'+id).get();prof=d.exists?d.data():null}catch(e){}
- const n=(prof&&prof.n)||name,gQ=myQ(),gIdx=await idxGet(IDXP());
+ const n=(prof&&prof.n)||name,gQ=myQ(),gLs=myLists(),gP=prepAll(),gIdx=await idxGet(IDXP());
  await db.doc('u/'+id).set({n,p4:ph.slice(-4),c:(prof&&prof.c)||SNOW(),ts:SNOW()});
  ME={id,n,p4:ph.slice(-4)};meSave();
- let L=[];try{const d=await db.doc('uq/'+id).get(),o=d.exists&&d.data();L=o&&Array.isArray(o.list)?o.list:[]}catch(e){}
+ let L=[],O={};try{const d=await db.doc('uq/'+id).get(),o=d.exists&&d.data();O=o||{};L=o&&Array.isArray(o.list)?o.list:[]}catch(e){}
  const seen=new Set(L.map(x=>nm(x.q)));let mq=0;gQ.forEach(x=>{const k=nm(x.q);if(!seen.has(k)){seen.add(k);L.push(x);mq++}});
- try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}if(mq)await db.doc('uq/'+id).set({list:L});
+ try{localStorage.setItem(myqKey(),JSON.stringify(L));localStorage.removeItem('lh_myq')}catch(e){}const xl=acctMerge(O,gLs,gP);if(mq||xl)await db.doc('uq/'+id).set({list:L,lists:myLists(),prep:prepAll(),ts:SNOW()});
  let ms=0;const gUse=gIdx.filter(it=>(it.teams&&it.teams.length)||it.names||it.done||it.cur);if(gIdx.length){if(gUse.length)await idxEdit(a=>gUse.forEach(it=>{if(!a.some(x=>x.id===it.id)){a.push(it);ms++}}));await db.doc('sidx/g_'+DEVK).set(null)}
  try{const gg=await gGet('gidx/g_'+DEVK);if(gg.length){const r=db.doc('gidx/'+id),d=await r.get(),o=(d.exists&&d.data()&&Array.isArray(d.data().items))?d.data():{items:[]};gg.forEach(it=>{if(!o.items.some(x=>x.t===it.t&&x.code===it.code))o.items.push(it)});await r.set(o);await db.doc('gidx/g_'+DEVK).set(null)}}catch(e){}
  uReg(1);notifStart();return{back:!!prof,mq,ms}}
@@ -428,7 +428,7 @@ function doLogout(){try{localStorage.removeItem(myqKey())}catch(e){}ME=null;meSa
 function uReg(force){if(!ME||!db)return;try{if(!force&&sessionStorage.getItem('lh_ureg')===ME.id)return}catch(e){}const d=db.doc('u/'+ME.id),me={id:ME.id,n:ME.n,p4:ME.p4||''};
  const f=o=>{const x=o||{};return{n:me.n,p4:me.p4||x.p4||'',c:x.c||SNOW(),ts:SNOW()}};
  d.tx(f).then(()=>{try{sessionStorage.setItem('lh_ureg',me.id)}catch(e){}}).catch(e=>console.warn('uReg',e))}
-async function acctPull(){admCheck();if(ME&&ME.g&&window._auid&&window._auid!==ME.id){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('سجّل دخولك بقوقل مرة ثانية');return}eIdxPut();if(ME&&!ME.g&&db){try{const u=await db.doc('u/'+ME.id).get(),o=u.exists&&u.data();if(o&&o.moved){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('حسابك انتقل لقوقل، ادخل بحساب قوقل');return}}catch(e){}}const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists))}else if(myQ().length||myLists().length)uqPush()}catch(e){}if(!ME)return;
+async function acctPull(){admCheck();if(ME&&ME.g&&window._auid&&window._auid!==ME.id){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('سجّل دخولك بقوقل مرة ثانية');return}eIdxPut();if(ME&&!ME.g&&db){try{const u=await db.doc('u/'+ME.id).get(),o=u.exists&&u.data();if(o&&o.moved){ME=null;try{localStorage.removeItem('lh_me')}catch(e){}if(typeof toast=='function')toast('حسابك انتقل لقوقل، ادخل بحساب قوقل');return}}catch(e){}}const P=uqPath();if(!P||!db)return;try{const d=await db.doc(P).get(),o=d.exists&&d.data();if(o&&Array.isArray(o.list)){localStorage.setItem(myqKey(),JSON.stringify(o.list));if(Array.isArray(o.lists))localStorage.setItem(qlKey(),JSON.stringify(o.lists));if(Array.isArray(o.prep))localStorage.setItem(prepKey(),JSON.stringify(o.prep));window._prepR&&window._prepR()}else if(myQ().length||myLists().length||prepAll().length)uqPush()}catch(e){}if(!ME)return;
  try{const p=await db.doc('u/'+ME.id).get(),o=p.exists&&p.data();window.tourAcct&&window.tourAcct(o);if(o&&o.n&&o.n!==ME.n){ME.n=o.n;meSave()}if(o&&o.p4&&!ME.p4){ME.p4=o.p4;meSave()}}catch(e){}uReg()}
 function loginPage(){let msg='',ok='',F={p:'',n:''},stp='g',GU=null;
  const draw=()=>{const hd=`<div class=hd><a href="#"><button class="b g">← القائمة</button></a><h1>👤 ${ME?'حسابي':'تسجيل الدخول'}</h1></div>`;
@@ -485,9 +485,14 @@ const MYQ_K='lh_myq';
 const myqKey=()=>ME?MYQ_K+'_'+ME.id:MYQ_K;function myQ(){try{const a=JSON.parse(localStorage.getItem(myqKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 const qlKey=()=>myqKey()+'_lists';function myLists(){try{const a=JSON.parse(localStorage.getItem(qlKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 let _uqT=null;const uqPath=()=>ME?'uq/'+ME.id:(typeof DEVK!='undefined'&&DEVK?'uq/g_'+DEVK:'');
-function uqPush(){const p=uqPath();if(p&&db){clearTimeout(_uqT);_uqT=setTimeout(()=>db.doc(p).set({list:myQ(),lists:myLists(),ts:SNOW()}).catch(()=>{}),400)}}
+function uqPush(){const p=uqPath();if(p&&db){clearTimeout(_uqT);_uqT=setTimeout(()=>db.doc(p).set({list:myQ(),lists:myLists(),prep:prepAll(),ts:SNOW()}).catch(()=>{}),400)}}
 function myQSave(a){try{localStorage.setItem(myqKey(),JSON.stringify(a))}catch(e){alert('ما قدرت أحفظ الأسئلة على الجهاز');return false}uqPush();return true}
 function myListsSave(a){try{localStorage.setItem(qlKey(),JSON.stringify(a))}catch(e){return false}uqPush();return true}
+/* ألعاب تحدي الأسئلة المحفوظة عشان تبدأ بعدين: تنحفظ مع أسئلة الحساب */
+const prepKey=()=>myqKey()+'_prep';function prepAll(){try{const a=JSON.parse(localStorage.getItem(prepKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function prepSave(a){try{localStorage.setItem(prepKey(),JSON.stringify(a))}catch(e){return false}uqPush();return true}
+/* عند الدخول: قوائم وألعاب الحساب + اللي كانت على الجهاز قبل الدخول */
+function acctMerge(O,gLs,gP){const un=(a,b)=>{const r=Array.isArray(a)?a.slice():[];b.forEach(x=>{if(!r.some(y=>y.id===x.id))r.push(x)});return r};try{localStorage.setItem(qlKey(),JSON.stringify(un(O.lists,gLs)));localStorage.setItem(prepKey(),JSON.stringify(un(O.prep,gP)));localStorage.removeItem(MYQ_K+'_lists');localStorage.removeItem(MYQ_K+'_prep')}catch(e){}return gLs.length+gP.length}
 const qlName=id=>{const x=myLists().find(z=>z.id===id);return x?x.t:''};
 /* سؤال بدون إجابة = سؤال تصويت، ما يطلع إلا في جولات التصويت */
 const hasA=x=>Array.isArray(x.a)&&x.a.length>0;
