@@ -1343,9 +1343,15 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vgrid .b{margin:0;width:100%;min-height:60px;padding:10px 8px;font-size:18px;overflow-wrap:anywhere}
 .vgrid .b.on{background:var(--g1)!important;color:var(--bt,#fff)!important;box-shadow:0 0 0 3px var(--tx)}
 @media(min-width:640px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1024px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.vopts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.vopts span{padding:8px 16px;border:1px solid var(--ln);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
-.xstD .vopts span{font-size:clamp(18px,2vw,30px)}
+/* سؤال التصويت على الجوال: في النص وبطول الكلام */
+.card.pq.vq{height:auto!important;min-height:76px!important;max-height:30vh;padding:14px 18px!important;justify-content:center!important;text-align:center!important}.card.pq.vq .q{text-align:center!important;margin:0}
+.vrq{font-size:clamp(17px,2vw,22px)!important;font-weight:500!important}.xstD .vrq{font-size:clamp(22px,2.4vw,38px)!important}
 .vwin{display:flex;flex-direction:column;align-items:center;gap:4px;margin:12px 0}.vwin b{font-size:clamp(32px,6vw,64px);line-height:1.25;overflow-wrap:anywhere;text-align:center}
 .vbars{display:flex;flex-direction:column;gap:6px;max-width:640px;margin:0 auto}.vbar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;overflow:hidden;background:rgba(127,127,127,.12);text-align:start}
 .vbar i{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(127,127,127,.22)}.vbar.top i{background:var(--g1);opacity:.45}.vbar span,.vbar b{position:relative;min-width:0;overflow-wrap:anywhere}
-.vend{display:flex;flex-direction:column;gap:6px;text-align:start}.vend .xrow{flex-wrap:wrap}.vend .xn{flex:1 1 180px}
+.vend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+.vsq{flex:0 1 calc(50% - 6px);box-sizing:border-box;min-width:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:22px;background:var(--card);border:1px solid var(--ln);text-align:center;overflow-wrap:anywhere;animation:vsqIn .6s cubic-bezier(.2,1.4,.4,1) var(--d) both,vsqUp 3.6s ease-in-out var(--f) infinite}
+.vsq span{font-size:clamp(14px,1.5vw,22px);font-weight:400;line-height:1.5}.vsq b{font-size:clamp(20px,2.4vw,38px);font-weight:700;line-height:1.3}
+@media(min-width:640px){.vend{gap:18px}.vsq{flex-basis:210px}.xstD .vsq{flex-basis:clamp(190px,18vw,320px)}}
+@keyframes vsqIn{from{opacity:0;scale:.6;rotate:-4deg}to{opacity:1;scale:1;rotate:0deg}}@keyframes vsqUp{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.vsq{animation:none}}
