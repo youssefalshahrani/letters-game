@@ -49,7 +49,7 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
 var W='أسد نمر فيل زرافة حصان جمل غزال ذئب ثعلب أرنب قطة كلب بطريق ببغاء صقر نسر حمامة دلفين حوت سمكة تمساح سلحفاة فراشة نحلة نملة تفاح موز برتقال عنب رمان تمر ليمون بطيخ فراولة مانجو زيتون خبز حليب عسل قهوة شاي ماء قمر شمس نجمة سحابة مطر برق رعد ثلج رياح جبل بحر نهر صحراء غابة وادي شلال جزيرة سماء كتاب قلم مدرسة مكتبة ساعة مفتاح كرسي طاولة نافذة باب سيارة طائرة قطار سفينة دراجة مطار ميناء جسر برج قلعة مسجد حديقة سوق مستشفى طبيب معلم مهندس طيار فلاح صياد ملك فارس كنز خريطة سيف درع تاج لؤلؤة ذهب فضة ألماس حديد زجاج ورق نار تراب هواء لون صوت ضوء ظل حلم ذكرى سلام صداقة شجاعة علم فن موسيقى شعر قصة لغز كرة لعبة ملعب بطل فريق'.split(' ');
 var host=document.createElement('div');host.id='bgw';host.setAttribute('aria-hidden','true');document.body.insertBefore(host,document.body.firstChild);
 var R=Math.random,rn=function(a,b){return a+R()*(b-a)},sg=function(){return R()<.5?-1:1};
-var n=Math.min(W.length,innerWidth<700?26:48);W.sort(function(){return R()-.5});
+var n=Math.min(W.length,innerWidth<700?10:48);W.sort(function(){return R()-.5});
 for(var i=0;i<n;i++){var e=document.createElement('span'),d=rn(16,38);
  e.textContent=W[i];if(R()<.3)e.className='a';
  var st=e.style;st.left=rn(0,94).toFixed(1)+'%';st.top=rn(0,96).toFixed(1)+'%';st.fontSize=Math.round(rn(16,38))+'px';

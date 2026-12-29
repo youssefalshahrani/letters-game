@@ -3,7 +3,12 @@
 window.SNOW=()=>Date.now()+(window._sto||0);
 const C=window.FIREBASE_CONFIG,ok=window.firebase&&C&&C.databaseURL&&!/PASTE/.test(C.databaseURL+(C.apiKey||''));
 if(!ok){window.claude={use:async()=>{throw new Error('firebase not configured')}};return}
-firebase.initializeApp(C);try{if(firebase.appCheck&&/\.github\.io$/.test(location.hostname)){const pv=new firebase.appCheck.ReCaptchaEnterpriseProvider('6LeKk0YuAAAAAIboo4mTxNmBrUEo2aVlM1iL8ivK'),gt=pv.getToken.bind(pv);/* لو الفحص علّق على جوال بطيء ما يوقف الدخول */pv.getToken=()=>Promise.race([gt(),new Promise((_,j)=>setTimeout(()=>j(new Error('appcheck-timeout')),5000))]);firebase.appCheck().activate(pv,true)}}catch(e){}const fdb=firebase.database(),R=p=>fdb.ref('lh/'+p);try{fdb.ref('.info/serverTimeOffset').on('value',x=>{window._sto=+x.val()||0})}catch(e){}
+firebase.initializeApp(C);
+/* صفحات اللعب ما تحتاج نافذة دخول قوقل، والمكتبة على الجوال تنتظرها قبل ما تدخل اللاعب. تتحمّل بس لو انطلبت */
+try{if(/^#[a-z]+-/.test(location.hash)){const pr=firebase.app()._delegate.container.getProvider('auth'),oi=pr.initialize.bind(pr);pr.initialize=o=>{const P=o&&o.options&&o.options.popupRedirectResolver;return oi(P?{...o,options:{...o.options,popupRedirectResolver:class extends P{get _shouldInitProactively(){return false}}}}:o)}}}catch(e){}
+/* فحص App Check يشتغل بعد ما يتصل اللاعب عشان ما يأخر دخوله. لو تفعّل الإلزام (Enforce) من فايربيس لازم يرجع قبل الاتصال */
+const appChk=()=>{try{if(firebase.appCheck&&/\.github\.io$/.test(location.hostname)){const pv=new firebase.appCheck.ReCaptchaEnterpriseProvider('6LeKk0YuAAAAAIboo4mTxNmBrUEo2aVlM1iL8ivK'),gt=pv.getToken.bind(pv);/* لو الفحص علّق على جوال بطيء ما يوقف الدخول */pv.getToken=()=>Promise.race([gt(),new Promise((_,j)=>setTimeout(()=>j(new Error('appcheck-timeout')),5000))]);firebase.appCheck().activate(pv,true)}}catch(e){}};if(!/^#[a-z]+-/.test(location.hash))appChk();const fdb=firebase.database(),R=p=>fdb.ref('lh/'+p);try{fdb.ref('.info/serverTimeOffset').on('value',x=>{window._sto=+x.val()||0})}catch(e){}
+if(/^#[a-z]+-/.test(location.hash))try{let on=0;fdb.ref('.info/connected').on('value',x=>{if(x.val()&&!on){on=1;setTimeout(appChk,8000)}})}catch(e){}
 const MAP={'<':'‹','>':'›','"':'″',"'":'’','`':'ʼ'},cs=t=>t.replace(/[<>"'`]/g,m=>MAP[m]),cl=x=>{if(typeof x=='string')return cs(x);if(Array.isArray(x))return x.map(cl);if(x&&typeof x=='object'){const o={};for(const k of Object.keys(x)){if(k=='__proto__'||k=='constructor'||k=='prototype')continue;o[cs(k)]=cl(x[k])}return o}return x};window.lhClean=cl;
 const dec=v=>{if(v==null)return null;try{return cl(JSON.parse(v))}catch(e){return null}};
 /* الاستماع يرجع لحاله لو انرفض قبل ما يكتمل الدخول (نت الجوال البطيء) */
