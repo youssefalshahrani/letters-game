@@ -1,6 +1,8 @@
 /* لعبة الحروف — أسئلتي + لوحة المراجعة */
 
-function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=null,curL='',lsEd=null,vq=0;try{vq=+localStorage.getItem('lh_mqv')||0}catch(e){}
+function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=null,curL='',lsEd=null,vq=0,vm=0,okm='';try{vq=+localStorage.getItem('lh_mqv')||0;vm=+localStorage.getItem('lh_mqm')||0}catch(e){}
+ /* سؤال تصويت من تكملته. واللي يبدأ بـ«مين» وما فيه «أكثر» (مين عصفور الشركة) يبقى زي ما هو */
+ const vMk=s=>{const t=s.trim().replace(/^متدرب\s*\/?\s*ـ*ب?[ةه]?\s+/,'').replace(/[\s؟?.]+$/,'');return t?(vqRest(t)||!/^مين\s/.test(t)?VQP+' '+(vqRest(t)||t):t)+'؟':''},vSp=s=>s.split(/[,،؛;\n]/).map(vMk).filter(Boolean),qN=n=>n==1?'سؤال واحد':n==2?'سؤالين':n<=10?n+' أسئلة':n+' سؤال',many=()=>vq&&vm&&!ed;
  const val=(s,k)=>$(s)?$(s).value:(fd||{})[k]||'',rd=()=>({l:val('#ml','l'),q:$('#mq').value,a:val('#ma','a'),h:val('#mh','h'),ls:$('#mls')?$('#mls').value:''});
  const draw=()=>{const LS=myLists();if(curL&&curL!='_n'&&!LS.some(x=>x.id===curL))curL='';const LA=myQ(),L=LA.filter(x=>!curL||(curL=='_n'?!x.ls:x.ls===curL)),E=ed?LA.find(x=>x.id===ed):null,F=fd||(E?{l:E.l||'',q:vq&&vqRest(E.q)||E.q,a:E.a.join('، '),h:E.h||'',ls:E.ls||''}:{l:'',q:'',a:'',h:'',ls:curL&&curL!='_n'?curL:''}),by={};L.forEach(x=>(by[x.l||'']=by[x.l||'']||[]).push(x));
   const keys=LET.filter(l=>by[l]).concat(by['']?['']:[]),adm=isAdmin();
@@ -9,12 +11,13 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
   ${old&&old.length?`<div class="card mqo"><b>لقيت ${old.length} سؤال من صفحة «إدارة الأسئلة» القديمة</b><div class=row style="margin-top:8px"><button class="b sm" id=moi>استيرادها لأسئلتي</button><button class="b g sm" id=mon>تجاهل</button></div></div>`:''}
   <div class=mqg><div class=card id=mqf><h2>${E?'✏️ تعديل سؤال':'➕ إضافة سؤال'}</h2>
    <div class="qlp mqv"><button type=button data-vq=0 class="${vq?'':'on'}">سؤال وجواب</button><button type=button data-vq=1 class="${vq?'on':''}">تصويت: مين أكثر</button></div>
-   ${vq?`<label for=mq class=mqvl>كمّل السؤال</label><div class=mqvp><b>${VQP}</b><input id=mq autocomplete=off placeholder="ينسى أغراضه" value="${esc(F.q)}"><b>؟</b></div>`:`<div class="row qadd" style="flex-wrap:nowrap;align-items:flex-start"><div style="width:104px;flex:none">الحرف<select id=ml><option value="">بدون</option>${LET.map(l=>`<option ${F.l==l?'selected':''}>${l}</option>`).join('')}</select></div><div style="flex:1;min-width:0">السؤال<input id=mq autocomplete=off placeholder="ما الحشرة التي تمتص الدم؟" value="${esc(F.q)}"></div></div>
+   ${vq&&!E?`<div class="qlp mqv"><button type=button data-vm=0 class="${vm?'':'on'}">سؤال واحد</button><button type=button data-vm=1 class="${vm?'on':''}">عدة أسئلة</button></div>`:''}
+   ${many()?`<label for=mq class=mqvl>اكتب التكملات وبينها فاصلة</label><textarea id=mq class=mqm rows=5 placeholder="ينسى أغراضه، يتأخر، يطلب قهوة">${esc(F.q)}</textarea><div class="mut mqn" id=mqn aria-live=polite></div>`:vq?`<label for=mq class=mqvl>كمّل السؤال</label><div class=mqvp><b>${VQP}</b><input id=mq autocomplete=off placeholder="ينسى أغراضه" value="${esc(F.q)}"><b>؟</b></div>`:`<div class="row qadd" style="flex-wrap:nowrap;align-items:flex-start"><div style="width:104px;flex:none">الحرف<select id=ml><option value="">بدون</option>${LET.map(l=>`<option ${F.l==l?'selected':''}>${l}</option>`).join('')}</select></div><div style="flex:1;min-width:0">السؤال<input id=mq autocomplete=off placeholder="ما الحشرة التي تمتص الدم؟" value="${esc(F.q)}"></div></div>
    الإجابات المقبولة <span class=mut>(اختياري، افصل بينها بفاصلة)</span><input id=ma autocomplete=off placeholder="بعوضة، بعوض" value="${esc(F.a)}">
    <div class=mut style="font-size:12px;margin:-4px 0 10px">بدون إجابة يصير سؤال تصويت 🗳 مثل «مين أكثر متدرب / بة كسول؟»، ويطلع في تحدي الأسئلة إذا اخترت «تصويت على الأسماء».</div>
    تلميح <span class=mut>(اختياري)</span><input id=mh autocomplete=off value="${esc(F.h)}">`}${LS.length?`القائمة<select id=mls><option value="">بدون قائمة</option>${LS.map(x=>`<option value="${x.id}" ${F.ls==x.id?'selected':''}>${esc(x.t)}</option>`).join('')}</select>`:''}
    ${vq?'':`<div class=mut style="font-size:12px;margin:-4px 0 10px">بدون حرف يعني السؤال يطلع في تحدي الأسئلة بس. وما تحتاج تكتب «سؤال تبدأ إجابته بحرف…»، تنضاف لحالها.</div>`}
-   ${warn?`<div class=mqw>${warn}</div>`:''}
+   ${warn?`<div class=mqw>${warn}</div>`:''}${okm?`<div class=mqr role=status>${okm}</div>`:''}
    <div class=row><button class=b id=msv style="flex:1">${E?'حفظ التعديل':'إضافة'}</button>${E?'<button class="b g" id=mcx>إلغاء</button>':''}</div></div>
   <div class=card><h2>📂 رفع ملف JSON</h2><div class=mut style="margin-bottom:8px">الأسئلة اللي في الملف تنضاف على أسئلتك، والمكرر ما ينضاف.</div><input type=file id=mjf accept=".json,application/json">${rep?`<div class=mqr>${rep}</div>`:''}
    <div class=row style="margin-top:6px"><button class="b g sm" id=mtut>📖 ${tut?'إخفاء الشرح':'طريقة كتابة الملف'}</button><button class="b g sm" id=mex>⬇ نزّل مثال</button>${L.length?'<button class="b g sm" id=mexp>⬇ تصدير أسئلتي</button>':''}</div>
@@ -24,15 +27,20 @@ function myqPage(){let ed=null,fd=null,warn=null,wk=null,tut=false,rep='',old=nu
    ${L.length?keys.map(l=>`<div class=mqk><span class=l>${l||'بدون حرف'}</span>${by[l].map(x=>`<div class="ql mqi" data-t="${esc(nm(x.q+' '+x.a.join(' ')))}"><div style="min-width:0"><div>${hasA(x)?esc(x.q):vqH(vqF(x.q))}</div><div class=mut>${hasA(x)?esc(x.a.join('، ')):'🗳 سؤال تصويت'}${x.h?' · 💡 '+esc(x.h):''}${!curL&&x.ls&&qlName(x.ls)?` · 🗂 ${esc(qlName(x.ls))}`:''}</div></div><div class=mqa>${LS.length?`<button class="b g sm" data-mv="${x.id}" title="نقل لقائمة">🗂</button>`:''}<button class="b g sm" data-me="${x.id}" title="تعديل">✏️</button>${hasA(x)?`<button class="b g sm" data-ms="${x.id}" ${x.sg?'disabled':''}>${x.sg?'✓ انقترح':'💡 اقترح'}</button>`:''}<button class="b g sm" data-md="${x.id}" title="حذف">✕</button></div></div>`).join('')}</div>`).join(''):'<p class=mut style="margin:10px 0 0">ما أضفت أسئلة للحين. ابدأ من النموذج فوق أو ارفع ملف.</p>'}</div>
   ${adm?'<p style="text-align:center"><a href="#adm" class=mut>🛡 لوحة التحكم</a></p>':''}`;
   const keep=()=>{fd=rd();draw()};
-  $('#msv').onclick=()=>{const v=rd();if(vq){const t=v.q.trim().replace(/^متدرب\s*\/?\s*ـ*ب?[ةه]?\s+/,'').replace(/[\s؟?]+$/,'');v.q=t?VQP+' '+(vqRest(t)||t)+'؟':'';v.a=v.h=v.l=''}const q=qStrip(v.q.trim()),a=v.a.split(/[,،]/).map(x=>x.trim()).filter(Boolean),l=a.length?v.l:'',h=v.h.trim();
+  const cnt=()=>{const b=$('#mqn');if(!b)return;const Q=vSp($('#mq').value);b.textContent=Q.length?`بينضاف ${qN(Q.length)}، أولها: ${Q[0]}`:`الموقع يضيف «${VQP}» لحاله قبل كل تكملة`};cnt();if(many())$('#mq').oninput=cnt;
+  const addMany=v=>{const Q=vSp(v.q);if(!Q.length){okm='';warn='اكتب التكملات وبينها فاصلة';return keep()}
+   const L=myQ(),k=q=>nm(vqF(q)),seen=new Set(L.map(x=>k(x.q))),N=Q.filter(q=>!seen.has(k(q))&&seen.add(k(q))),dup=Q.length-N.length;
+   if(!N.length){okm='';warn='كل هذي الأسئلة موجودة عندك من قبل';return keep()}
+   if(myQSave(N.map(q=>({id:qid(),l:'',q,a:[],h:'',ls:v.ls||''})).concat(L))){fd=null;warn=null;okm=`✅ انضاف ${qN(N.length)}${dup?` · ${dup} مكرر ما انضاف`:''}`;draw();okm='';$('#mq').focus()}};
+  $('#msv').onclick=()=>{const v=rd();if(many())return addMany(v);if(vq){v.q=vMk(v.q);v.a=v.h=v.l=''}const q=qStrip(v.q.trim()),a=v.a.split(/[,،]/).map(x=>x.trim()).filter(Boolean),l=a.length?v.l:'',h=v.h.trim();
    if(!q){warn=vq?'كمّل السؤال':'اكتب السؤال';return keep()}
    const L=myQ(),k=JSON.stringify([l,q,a,h]);
    if(L.some(x=>x.id!==ed&&nm(vqF(x.q))==nm(vqF(q)))){warn='هذا السؤال موجود عندك من قبل';return keep()}
    if(!startsL(a,l)&&wk!==k){warn=`ولا إجابة تبدأ بحرف «${l}». إذا متأكد اضغط ${ed?'حفظ':'إضافة'} مرة ثانية`;wk=k;return keep()}
    const ls=v.ls||'';if(ed){const x=L.find(x=>x.id===ed);if(x)Object.assign(x,{l,q,a,h,ls,sg:0})}else L.unshift({id:qid(),l,q,a,h,ls});
    if(myQSave(L)){ed=null;fd=null;warn=null;wk=null;draw();const f=$('#mq');f&&f.focus()}};
-  [$('#mq'),$('#ma'),$('#mh')].forEach(i=>{if(i)i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#msv').click()}}});
-  const setVq=n=>{vq=n;try{localStorage.setItem('lh_mqv',n)}catch(e){}};document.querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{const n=+b.dataset.vq;if(n==vq)return;fd=rd();warn=null;setVq(n);draw();$('#mq').focus()});
+  [$('#mq'),$('#ma'),$('#mh')].forEach(i=>{if(i&&i.tagName!='TEXTAREA')i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#msv').click()}}});
+  const setVq=n=>{vq=n;try{localStorage.setItem('lh_mqv',n)}catch(e){}};document.querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{const n=+b.dataset.vq;if(n==vq)return;fd=rd();warn=null;setVq(n);draw();$('#mq').focus()});document.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{const n=+b.dataset.vm;if(n==vm)return;fd=rd();warn=null;vm=n;try{localStorage.setItem('lh_mqm',n)}catch(e){}draw();$('#mq').focus()});
   const cx=$('#mcx');if(cx)cx.onclick=()=>{ed=null;fd=null;warn=null;draw()};
   document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{fd=rd();curL=b.dataset.cl;lsEd=null;draw()});
   const pick=(title,body,onBind)=>{const o=shell(`<div class="card mlpk" style="max-width:560px;width:100%;margin:auto"><div class=row style="justify-content:space-between;align-items:center"><h2 style="margin:0">${title}</h2><button class="b g sm" data-x style="flex:none;width:auto">✕</button></div>${body}</div>`);o.onclick=e=>{if(e.target==o||e.target.closest('[data-x]'))o.remove()};onBind(o);return o};
