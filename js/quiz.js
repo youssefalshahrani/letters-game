@@ -141,20 +141,22 @@ async function xgame(code,role){
  const vStage=p=>{const ph=S.ph,W=vWide();
   if(ph=='lobby')return p?vIn(vTi()+vCen('<div class=vwq>شويات ونبدا</div>')+vBeam+vBeam,'sw',S.ts):vIn(vTi()+vMid(`<div class=vjn>امسح وادخل</div><div class=vqr>${qrSvgX(link)}</div>`));
   if(ph=='ready')return vIn(vTi()+vMid('')+'<div class="vnm vov" role=timer aria-label="يبدأ بعد ثلاث ثواني"><b>3</b><b>2</b><b>1</b></div>','',S.rk);
-  if(ph=='q'&&wtNow())return vIn(vSq()+(vStill?vCen('<div class=vwq role=status>مين الأول؟</div>'):vMixH)+vBeam+vBeam,'sw',S.qAt);
+  if(ph=='q'&&wtNow())return vIn(vSq()+(vStill?vCen('<div class=vwq role=status>مين الأول؟</div>'):vEnv())+vBeam,'',S.qAt);
   if(ph=='q'){const t=S.tl?`<div class="vtm xcd" data-cd=tl>${Math.max(0,Math.ceil((S.qAt+S.tl*1000-SNOW())/1000))}</div>`:'',dv='<div class="vdv vov" aria-hidden=true>1</div>';
    if(!p)return vIn(vCen(vQ('',W?4.8:7.4)+t)+vBeam+dv,'dive',S.qAt);
    const A=(S.A||{})[me.p],mv=inbox&&inbox.a&&inbox.a.k===qkey()?inbox.a.o:A?A.o:null;return vIn(vQ('',W?3.6:7.4)+t+`<div class="vgr${S.opts.length>9?' c4':''}">${S.opts.map((o,i)=>`<button type=button class="${mv===i?'on':''}" data-vo="${i}" style="--i:${Math.min(i,14)};--f:${vFit(o,W?2.7:6.4,W?18:40)}" aria-pressed="${mv===i}">${esc(o)}</button>`).join('')}</div><div class=vhn>${mv==null?'اختر اسم واحد':'وصل صوتك، وتقدر تغيّره'}</div>`+dv,'dive',S.qAt)}
-  if(ph=='rev'){const{win}=tally();if(vMixing())return vIn(vSq()+vMixH+vBeam+vBeam,'sw',S.qAt);if(!win.length)return vIn(vSq()+vCen('<div class=vwq>ما أحد صوّت</div>'));
-   if(S.podAt)return vIn(vSq()+vBeam+vPod(),'pod',S.podAt);const n=win.length;
-   return vIn(vSq()+vCen(`<div class=vw1>${win.map(i=>`<b style="--f:${vFit(S.opts[i],(W?14:27)/(n>6?3.6:n>3?2.6:n>1?1.7:1),W?(n>1?40:86):86)}">${esc(S.opts[i])}</b>`).join('')}</div>`)+vBeam,'hit',S.revAt+(vStill?0:MXT))}
+  if(ph=='rev'){const{win}=tally();if(vMixing())return vIn(vSq()+vEnv()+vBeam,'go',S.revAt);if(!win.length)return vIn(vSq()+vCen('<div class=vwq>ما أحد صوّت</div>'));
+   if(S.podAt)return vIn(vSq()+vBeam+vPod(),'pod',S.podAt);return vIn(vSq()+vEnv(win)+vBeam,'ok',S.revAt+(vStill?0:MXT))}
   return ph=='end'?vEnd():''};
- /* الخلاط: أسماء تتبدّل بسرعة، وبعد الكشف تبطّي ثم يطلع الأول. كل الشاشات على نفس الساعة فيطلع نفس الاسم عند الكل */
- const MX=[190,220,260,310,380,470,600],MXT=2430,vStill=matchMedia('(prefers-reduced-motion:reduce)').matches,vMixing=()=>S.vote&&S.ph=='rev'&&!S.podAt&&!vStill&&tally().win.length>0&&SNOW()<S.revAt+MXT;
- const vMixH='<div class=vmx aria-hidden=true></div>';let mxT=0;
- const vMix=()=>{clearTimeout(mxT);const el=app.querySelector('.vmx');if(!el)return;const rev=S.ph=='rev',win=rev?tally().win:[],P=S.opts.map((_,i)=>i).filter(i=>!win.includes(i)),L=P.length?P:S.opts.map((_,i)=>i),h=k=>{let x=Math.imul(k^(k>>>13),0x5bd1e995);x^=x>>>15;return(x>>>0)%L.length};let last=null;
-  const step=()=>{if(!el.isConnected)return;const t=SNOW()-(rev?S.revAt:0);let k,d=170;if(rev){let a=0;k=0;while(k<MX.length&&t>=a+MX[k])a+=MX[k++];if(k>=MX.length)return draw();d=MX[k];k+=Math.floor(S.revAt/1000)}else k=Math.floor(t/170);
-   if(k!==last){last=k;let i=h(k);if(i==h(k-1))i=(i+1)%L.length;const n=S.opts[L[i]],W=vWide();el.innerHTML=`<b style="--f:${vFit(n,W?14:27,W?80:86)};--k:${Math.min(.3,d/1000)}s">${esc(n)}</b>`}mxT=setTimeout(step,30)};step()};
+ /* الظرف: يتمايل وقت الانتظار، ومع الكشف ينفتح وتطلع بطاقته، وبعد MXT ينكتب عليها الأول. الاسم ما يدخل الصفحة قبل وقته */
+ const MXT=3200,vStill=matchMedia('(prefers-reduced-motion:reduce)').matches,vMixing=()=>S.vote&&S.ph=='rev'&&!S.podAt&&!vStill&&tally().win.length>0&&SNOW()<S.revAt+MXT;let mxT=0;
+ const vEnv=win=>{const n=win?win.length:0,c=n>8?3:n>3?2:1,h=36/Math.ceil(n/c)/1.35;
+  return`<div class=vnv style="--ef:${vEl(S.qAt)}" ${win?'':'aria-hidden=true'}><div class=vnb></div><div class=vnc style="--c:${c}">${n?win.map(i=>`<b style="--f:${vFit(S.opts[i],Math.min(17,h),(56-(c-1)*3)/c)}">${esc(S.opts[i])}</b>`).join(''):''}</div><div class=vnp></div><div class=vna><span>؟</span></div></div>${win&&!vStill?'<canvas class=vcf aria-hidden=true></canvas>':''}`};
+ /* قصاصات خفيفة مع الاسم، محسوبة من وقت الكشف */
+ const vConf=()=>{const cv=app.querySelector('.vcf');if(!cv)return;const c=cv.getContext('2d'),C=['#f6e7c2','#fffaf0','#5fa3a4','#a9d3d2','#e0b85a'],R=i=>{const x=Math.sin(i*127.1+3.7)*43758.5;return x-Math.floor(x)},dp=Math.min(2,devicePixelRatio||1);
+  const fr=()=>{if(!cv.isConnected)return;const t=(SNOW()-S.revAt-MXT)/1000,w=cv.clientWidth,h=cv.clientHeight,W=vWide(),u=W?Math.min(w/200,h/112.5):Math.min(w/100,h*.0052);if(cv.width!=Math.round(w*dp)||cv.height!=Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,h);if(t>3.6)return cv.remove();
+   for(let i=0;t>0&&i<50;i++){const o=Math.max(0,Math.min(1,(3.6-t-R(i+7))/1.2)),a=R(i)*6.283,v=(45+R(i+99)*130)*u*(1-Math.exp(-2.2*t));if(!o)continue;c.save();c.globalAlpha=o;c.translate(w/2+Math.cos(a)*v*(W?1.24:.62),h/2+Math.sin(a)*v*.8+13*u*t*t);c.rotate(a+t*(R(i+5)-.5)*5);c.scale(1,Math.cos(t*3.5*R(i+3)+i));c.fillStyle=C[i%5];c.fillRect(-1.1*u,-.8*u,2.4*u,1.5*u);c.restore()}requestAnimationFrame(fr)};fr()};
+ const vMix=()=>{clearTimeout(mxT);if(vMixing())mxT=setTimeout(draw,S.revAt+MXT-SNOW()+20);vConf()};
  const vPaint=h=>{const o=app.querySelector('.vx'),y=o?o.scrollTop:0;app.innerHTML=`<div class="vx ${vWide()?'D':'P'}">${h}</div><a class=vbk href="#"><button class="b g">← القائمة</button></a>`;if(S&&S.ph=='end')vRoll();if(S)vMix();if(S&&S.ph=='q')app.querySelector('.vx').scrollTop=y};
  const drawV=P=>{vPaint(P?vStage(1):vIn(vMid('<div class=vwq>جاري التسجيل…</div>')));hotOff();
   document.querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{const o=+b.dataset.vo;if(S.ph!='q'||wtNow())return;put({a:{k:qkey(),o,at:SNOW()}});drawP()})};
