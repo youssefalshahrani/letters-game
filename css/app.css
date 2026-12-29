@@ -1383,7 +1383,8 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .D .vgr{grid-template-columns:repeat(3,minmax(0,1fr));width:calc(72*var(--u));gap:0 calc(3*var(--u));margin-top:3cqh}.D .vgr.c4{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(86*var(--u))}.D .vgr button{min-height:max(52px,5.6*var(--u))}.D .vhn{font-size:max(15px,1.7*var(--u))}
 .vgr button{border:0;border-bottom:1px solid #ffffff24;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(15px,var(--f)*var(--u));min-height:max(52px,16*var(--u));padding:6px 4px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;animation:vUp .45s calc((1.1 + var(--i)*.05 - var(--el))*1s) both}
 .vgr .on{color:#fff3d6;font-weight:800;border-color:#f6e7c2;background:linear-gradient(0deg,#f6e7c238,transparent)}.vgr button:disabled{opacity:.5}
-.vhn{margin-top:auto;padding-top:18px;font-size:max(15px,4*var(--u));color:#b8c9ca}
+.vi.ask{justify-content:center}.P .vgr button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2.5*var(--u))}
+.vhn{min-height:calc(1.6em + 18px);padding-top:18px;font-size:max(15px,4*var(--u));color:#b8c9ca}
 /* الأول على المنصة ونجوم الجولة */
 .vpd .r1 b,.vst b{font-weight:800;color:#fffaf0;text-shadow:0 0 .5em #f6e7c270}
 /* الظرف: ‏.go بدأ الكشف، ‏.ok انكتب الاسم. على العرض وحدته نص --u */
@@ -1398,6 +1399,13 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .ok .vna{display:none}.ok .vnc{box-shadow:0 0 calc(14*var(--u)) #f6e7c266;animation:vnBg 1.1s calc(var(--el)*-1s) cubic-bezier(.3,0,.2,1) both}@keyframes vnBg{from{transform:translateY(calc(var(--ri)*-1*var(--u)))}to{transform:translateY(calc(var(--up)*-1*var(--u))) scale(1.3)}}
 .ok :is(.vnb,.vnp){animation:vnDn .7s calc(var(--el)*-1s) cubic-bezier(.5,0,.8,.6) both}@keyframes vnDn{to{transform:translateY(70cqh) rotate(8deg);opacity:0}}@keyframes vnSo{from{transform:scale(.82);opacity:0}}
 .vcf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.go .vnv{animation:vnFl 3.2s calc(var(--ef)*-1s) ease-in-out infinite alternate,vnIn .7s calc(var(--el)*-1s) both}@keyframes vnIn{from{opacity:0}}
+/* شاشة الانتظار على العرض */
+.vlb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.vi.lob::after{display:none}
+.D .lob .vti{font-size:max(14px,1.7*var(--u))}.D .lob .vjn{font-size:calc(3*var(--u));margin-bottom:2.6cqh}.D .lob .vqr{width:calc(20*var(--u));padding:var(--u);border-radius:calc(1.4*var(--u))}
+.P .lob .vjn{font-size:calc(6.4*var(--u));margin-bottom:2cqh}.P .lob .vqr{width:calc(46*var(--u))}
+/* شاشة العرض بدون أزرار، وتطلع مع حركة الماوس أو اللمس */
+body[data-role=vd] :is(#th,#qs,#pf,#nb,.vbk){transition:opacity .35s}body[data-role=vd]:not(.vsh) :is(#th,#qs,#pf,#nb,.vbk):not(:focus-within,:focus-visible){opacity:0!important;pointer-events:none}body[data-role=vd]:not(.vsh) .vx{cursor:none}
 /* المنصة تطلع من تحت واسم الأول ينزل عليها */
 .vpd{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:center;gap:calc(1.4*var(--u));height:68%;--w:18}.P .vpd{gap:calc(2*var(--u));height:62%;--w:29}
 .vpd div{--h:56%;flex:0 1 calc(var(--w)*var(--u));min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;clip-path:inset(-60cqh -30cqw 0)}.vpd .r2{--h:36%}.vpd .r3{--h:25%}

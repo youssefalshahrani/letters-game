@@ -75,7 +75,7 @@ function pageKey(){const h=(location.hash||'').replace(/^#/,'').split('-');const
  if(a=='k'){if(!h[1])return'kset';if(h[2]=='p')return'kphone';if(h[2]=='v'||h[2]=='x')return'kview';if(!h[2])return'khost';return''}
  if(a=='t')return'teams3';if(a=='m'||a=='q')return'myq';if(a=='login')return'login';if(a=='s')return'sessions';return''}
 let tipBusy=false;
-function tipsRun(){if(tipBusy||document.querySelector('.tw,.ttip,.qo'))return;const k=pageKey();if(!LS.g('lh_tour')&&!['cellp','kphone','quizp'].includes(k))return;if(!k||!TIPS[k]||!TIPS[k].length||tipSeen(k))return;
+function tipsRun(){if(tipBusy||document.querySelector('.tw,.ttip,.qo'))return;const k=pageKey();if(!LS.g('lh_tour')&&!['cellp','kphone','quizp'].includes(k))return;if(!k||!TIPS[k]||!TIPS[k].length||tipSeen(k))return;if(k=='quizp'){if(document.querySelector('.vx'))return;if(document.querySelector('.skel'))return setTimeout(tipsRun,900)}/* التصويت ما يحتاج شرح */
  const L=TIPS[k].map(([s,t])=>[s&&(()=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0})()?s:null,t]);if(!L.length)return;
  tipBusy=true;let i=0;const o=document.createElement('div');o.className='ttip';o.innerHTML='<div class=tthole></div><div class="card ttb"><div class=ttt></div><div class=ttf><span class=ttn></span><button type=button class="b g sm ttx">تخطي الشرح</button><button type=button class="b sm ttnx">التالي</button></div></div>';document.body.appendChild(o);
  const hole=o.querySelector('.tthole'),bx=o.querySelector('.ttb');
