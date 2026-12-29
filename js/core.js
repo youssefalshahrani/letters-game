@@ -495,6 +495,8 @@ function prepSave(a){try{localStorage.setItem(prepKey(),JSON.stringify(a))}catch
 function acctMerge(O,gLs,gP){const un=(a,b)=>{const r=Array.isArray(a)?a.slice():[];b.forEach(x=>{if(!r.some(y=>y.id===x.id))r.push(x)});return r};try{localStorage.setItem(qlKey(),JSON.stringify(un(O.lists,gLs)));localStorage.setItem(prepKey(),JSON.stringify(un(O.prep,gP)));localStorage.removeItem(MYQ_K+'_lists');localStorage.removeItem(MYQ_K+'_prep')}catch(e){}return gLs.length+gP.length}
 const qlName=id=>{const x=myLists().find(z=>z.id===id);return x?x.t:''};
 /* سؤال بدون إجابة = سؤال تصويت، ما يطلع إلا في جولات التصويت */
+/* صيغة أسئلة التصويت: البداية ثابتة والمستخدم يكتب الباقي. vqRest يرجع الباقي لو السؤال من هذا النوع */
+const VQP='مين أكثر متدرب/ـة',vqRest=q=>{const m=String(q||'').trim().match(/^مين\s+[أا]كثر(?:\s+(?:متدرب\S*(?:\s*\/\s*ـ*[ةه])?|واحد[ةه]?|وحد[ةه]|شخص)(?=\s))?\s+(.+?)[\s؟?]*$/);return m?m[1]:''},vqF=q=>{const r=vqRest(q);return r?VQP+' '+r+'؟':q},vqH=q=>esc(q).replace('متدرب/ـة','<i style="font-style:normal;white-space:nowrap">متدرب/ـة</i>');
 const hasA=x=>Array.isArray(x.a)&&x.a.length>0;
 const myQA=()=>myQ().filter(hasA),myQV=()=>myQ().filter(x=>!hasA(x));
 function qlPickH(cur,cell,vote){const Ls=myLists();if(!Ls.length)return'';const Q=vote?myQV():myQA(),cnt=id=>Q.filter(x=>(!id||x.ls===id)&&(!cell||x.l)).length;

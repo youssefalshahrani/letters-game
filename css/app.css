@@ -1404,3 +1404,6 @@ body[data-pg] #app{max-width:100vw;overflow-x:clip}
 .vf{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px}.vf h1{display:block;margin:0 0 14px;text-align:center;font-size:clamp(32px,10vw,46px)}.vf label{font-size:19px;color:#b8c9ca}.vf input{margin:0;height:62px;font-size:21px;text-align:center}.vf .b{margin:8px 0 0;width:100%;height:62px;font-size:21px}
 @media(prefers-reduced-motion:reduce){.vi *{animation-duration:.01s!important}.sw .vbm{animation:none!important}.vdv{display:none!important}}
 @container (max-height:480px){.vi.end{height:auto}.end .vgs{flex:none;height:62cqh}.pod .vqq{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}}
+/* إضافة سؤال تصويت: البداية ثابتة وتكتب الباقي */
+.mqv{margin-bottom:14px}.mqv button{min-height:44px}.mqvl{display:block;margin-bottom:6px}
+.mqvp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-size:18px}.mqvp b{flex:none;white-space:nowrap;font-weight:700}.mqvp input{flex:1 1 180px;width:auto;min-width:0;margin:0;min-height:48px}
